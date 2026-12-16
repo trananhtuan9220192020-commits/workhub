@@ -2,7 +2,7 @@
 <html lang="vi" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133a34">
-<meta name="google" content="notranslate"><title>WorkHub 6.0 — Intelligent Workspace</title>
+<meta name="google" content="notranslate"><title>WorkHub 6.2 — Intelligent Workspace</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
@@ -794,6 +794,31 @@ body[data-theme=dark] .wh-day,body[data-theme=dark] .wh-day>summary{background:#
 .rfid-size-chip{display:inline-flex;min-width:34px;justify-content:center;padding:4px 9px;border-radius:8px;background:var(--pale);color:var(--ink)}
 .rfid-pick-qty{width:82px;min-height:36px;padding:5px 8px}
 .rfid-screen{display:grid;gap:16px}.rfid-screen .panel{min-width:0}.rfid-screen h2{margin:2px 0 4px}.rfid-screen h3{margin:0;font-size:15px}.rfid-subhead{margin:18px 0 10px}.rfid-screen input[type=search]{width:100%;min-height:43px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}.rfid-matches{margin-top:12px;max-height:420px;overflow:auto}.rfid-note{display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:14px 0;background:var(--pale);border:1px solid var(--line);border-radius:12px}.rfid-note span{font-size:12px;color:var(--muted)}.rfid-cell-input{width:120px;max-width:100%;min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}.rfid-cell-input.rfid-qty{width:76px}.rfid-summary{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin-top:14px;border-radius:11px;background:var(--pale)}.rfid-summary strong{font-size:20px;color:var(--green)}.rfid-screen .panel-head{gap:12px;flex-wrap:wrap}.rfid-screen .panel-head>.flex{flex-wrap:wrap}@media(max-width:700px){.rfid-screen .tablewrap{overflow-x:auto}.rfid-screen table{min-width:680px}.rfid-cell-input{width:100px}}
+
+/* RFID CSV: match WorkHub tokens in both themes. */
+.rfid-csv-panel{min-width:0}
+.rfid-csv-filters{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:12px;margin:12px 0;align-items:end}
+.rfid-csv-filters label{min-width:0}.rfid-csv-filters input,.rfid-csv-filters select{width:100%;min-width:0}
+.rfid-csv-resultline,.rfid-csv-product-head,.rfid-csv-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rfid-csv-resultline{margin:12px 0;color:var(--muted);font-size:13px}
+.rfid-csv-product{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px;background:var(--surface)}
+.rfid-csv-product-head{margin-bottom:10px}.rfid-csv-product-head b{flex:1;min-width:150px;overflow-wrap:anywhere}
+.rfid-csv-variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+label.rfid-csv-variant{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;background:var(--surface);margin:0;color:var(--ink)}
+label.rfid-csv-variant.is-picked{border-color:#13a480;background:color-mix(in srgb,#13a480 10%,var(--surface))}
+label.rfid-csv-variant.is-unavailable{cursor:not-allowed;opacity:.7}
+.rfid-csv-variant input[type=checkbox]{width:19px;height:19px;min-height:0;flex:none;accent-color:#159e89;margin:0}
+.rfid-csv-variant-main{flex:1;min-width:0}.rfid-csv-variant-main b,.rfid-csv-variant-main small,.rfid-csv-available small{display:block;overflow-wrap:anywhere}
+.rfid-csv-variant-main b{font-size:15px}.rfid-csv-variant-main small,.rfid-csv-available small,.rfid-csv-footer small,.rfid-csv-table td small{font-size:11px;color:var(--muted)}
+.rfid-csv-sku{font-variant-numeric:tabular-nums}.rfid-csv-available{text-align:right;max-width:40%;flex:none}
+.rfid-csv-available strong{font-size:21px;font-variant-numeric:tabular-nums;color:#087c67}.is-unavailable .rfid-csv-available strong{color:var(--muted)}
+body[data-theme=dark] .rfid-csv-available strong{color:#5bd8b5}body[data-theme=dark] .is-unavailable .rfid-csv-available strong{color:var(--muted)}
+.rfid-csv-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.rfid-csv-totals>div{border:1px solid var(--line);padding:12px;border-radius:12px;background:var(--surface);min-width:0}.rfid-csv-totals small{display:block;color:var(--muted);font-size:11px}.rfid-csv-totals b{font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.rfid-csv-totals .rfid-csv-total-em{border-color:#13a480;background:color-mix(in srgb,#13a480 12%,var(--surface))}
+.rfid-csv-table table{min-width:480px!important;table-layout:auto!important}.rfid-csv-table td small{display:block;white-space:normal}.rfid-csv-table td{white-space:normal!important;overflow-wrap:anywhere}.rfid-csv-count{text-align:right;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.rfid-csv-footer{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.rfid-csv-footer small{display:block}.rfid-csv-footer button{white-space:normal;max-width:100%}
+@media(max-width:620px){.rfid-csv-filters{grid-template-columns:1fr}.rfid-csv-totals{gap:6px}.rfid-csv-totals>div{padding:9px}.rfid-csv-footer button{width:100%}}
 
 </style>
 <style>
@@ -1622,6 +1647,27 @@ body #content .six-panel{border-radius:16px;padding:20px 22px;position:relative;
 
 body[data-theme=light] .navigation button[data-page]{--nav-tone:#475569}body[data-theme=light] .navigation button[data-page=dashboard]{--nav-tone:#087e68}body[data-theme=light] .navigation button[data-page=tasks],body[data-theme=light] .navigation button[data-page=reports]{--nav-tone:#5145cd}body[data-theme=light] .navigation button[data-page=stock]{--nav-tone:#1d4ed8}body[data-theme=light] .navigation button[data-page=count]{--nav-tone:#95600a}body[data-theme=light] .navigation button[data-page=transfers]{--nav-tone:#0369a1}body[data-theme=light] .navigation button[data-page=returns]{--nav-tone:#7544c8}body[data-theme=light] .navigation button[data-page=mistakes]{--nav-tone:#be123c}body[data-theme=light] .navigation button[data-page=chip]{--nav-tone:#be185d}body[data-theme=light] .navigation button[data-page=rfid]{--nav-tone:#047857}body[data-theme=light] .navigation button[data-page].active{background:color-mix(in srgb,var(--nav-tone) 13%,#fff)!important;color:#1f2937!important;box-shadow:inset 3px 0 var(--nav-tone)}body #content .six-report-table small.six-warntext{color:#8c5608!important;font-weight:650}body[data-theme=dark] #content .six-report-table small.six-warntext{color:#f8ce7c!important}
 .six-video-links{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:var(--six-soft)}.six-video-links>div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;font-size:12px}
+</style>
+<style id="rfid-62-quantity-style">
+/* RFID quantity adjustment and actionable warnings, both themes */
+.rfid-csv-panel{--rfc-danger:#a82a38;--rfc-warn:#8e5711;--rfc-ok:#087c67;--rfc-red-bg:#fff1f0;--rfc-red-line:#e4a1a7;--rfc-amber-line:#d5a153}
+body[data-theme=dark] .rfid-csv-panel{--rfc-danger:#ff9da9;--rfc-warn:#ffd08a;--rfc-ok:#5bd8b5;--rfc-red-bg:#42282f;--rfc-red-line:#9f4755;--rfc-amber-line:#b88743}
+.rfid-csv-panel .rfc-alert{background:var(--rfc-red-bg);border:1px solid var(--rfc-red-line);border-left:4px solid var(--rfc-danger);color:var(--rfc-danger);border-radius:10px;padding:10px 13px;margin:9px 0;overflow-wrap:anywhere}
+.rfid-csv-panel .rfc-alert b,.rfid-csv-panel .rfc-alert small{display:block;color:inherit!important}
+.rfid-csv-panel .rfc-alert small{font-size:12px;line-height:1.5;margin-top:3px}
+.rfid-csv-panel .rfc-danger{color:var(--rfc-danger)!important}
+.rfid-csv-panel .rfc-warn{color:var(--rfc-warn)!important}
+.rfid-csv-panel .rfc-ok{color:var(--rfc-ok)!important}
+.rfid-csv-panel .rfc-muted{color:var(--muted)!important}
+label.rfid-csv-variant.is-stock-warning{border-color:var(--rfc-red-line);background:var(--rfc-red-bg)}
+label.rfid-csv-variant.is-stock-warning.is-picked{border-color:var(--rfc-danger);box-shadow:inset 0 0 0 1px var(--rfc-danger)}
+.rfid-csv-panel .is-stock-warning .rfid-csv-available strong{color:var(--rfc-danger)!important}
+.rfid-csv-table table{min-width:610px!important}.rfid-csv-table td{vertical-align:middle}.rfid-csv-table th:nth-child(4){min-width:125px}
+.rfid-csv-panel input.rfc-quantity{width:104px;max-width:100%;min-height:42px;padding:7px 9px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.rfid-csv-panel input.rfc-quantity.rfc-danger{border-color:var(--rfc-red-line);background:var(--rfc-red-bg)}
+.rfid-csv-panel input.rfc-quantity.rfc-warn{border-color:var(--rfc-amber-line)}
+.rfid-csv-panel .rfc-qty-note{max-width:145px;margin-top:3px;line-height:1.35}
+
 </style>
 </head>
 <body>
@@ -3239,9 +3285,9 @@ async function clearAll(){if(cloudIsConnected()) {toast('Ngắt đăng nhập Go
 function normalizeHeader(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]/g,'')}
 const aliases={warehouse:['kho','khohang','tenkho','cuahang','location'],product:['sanpham','tensanpham','ten','product','productname'],variant:['bienthe','tenbienthe','phienbansanpham','variant'],sku:['sku','maphienbansanpham','maphienban','variantcode'],barcode:['barcode','mavach','barcodetheosanpham'],available:['khadung','tonkhadung','available'],stock:['ton','tonkho','soluongton','onhand','stock'],ordered:['dat','dathang','dadat','ordered'],incoming:['chonhap','dunhap','incoming'],saleDate:['ngaymoban','ngaybatdaubanhang','ngaylenke','opendate','launchdate','sellingdate']};
 function findHeader(rows){let best={index:-1,map:{},hits:0};for(let i=0;i<Math.min(rows.length,25);i++){const cells=rows[i]||[];const map={};for(let c=0;c<cells.length;c++){const h=normalizeHeader(cells[c]);for(const [key,names] of Object.entries(aliases)){if(!Object.hasOwn(map,key)&&names.includes(h))map[key]=c}}const hits=Object.keys(map).length;if(hits>best.hits)best={index:i,map,hits}}if(best.hits<3||best.map.product===undefined&&best.map.sku===undefined)throw new Error('Không nhận diện được cột tồn kho. File cần ít nhất Kho/Sản phẩm/SKU/Tồn theo mẫu Haravan.');return best}
-function parseQuantity(v){if(typeof v==='number')return Number.isFinite(v)?v:0;let s=String(v??'').trim().replace(/\s/g,'');if(!s)return 0;if(/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');else if(s.includes(',')&&!s.includes('.'))s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?n:0}
+function parseQuantity(v,missing=0){if(typeof v==='number')return Number.isFinite(v)?v:missing;let s=String(v??'').trim().replace(/\s/g,'');if(!s)return missing;if(/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');else if(s.includes(',')&&!s.includes('.'))s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?n:missing}
 function parseStockDate(v){if(v===null||v===undefined||v==='')return '';if(v instanceof Date&&!Number.isNaN(v.getTime()))return v.toISOString().slice(0,10);const raw=String(v).trim();if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return raw;const m=raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);if(m)return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;if(/^\d{5}(?:\.\d+)?$/.test(raw)){const d=new Date(Date.UTC(1899,11,30)+Math.floor(Number(raw))*86400000);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10)}const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10)}
-function parseStock(rows){const h=findHeader(rows);const result=[];for(let i=h.index+1;i<rows.length;i++){const row=rows[i];if(!row||!row.some(v=>v!==''&&v!==null&&v!==undefined))continue;const get=k=>h.map[k]===undefined?'':String(row[h.map[k]]??'').trim();const product=get('product'),sku=get('sku'),barcode=get('barcode');if(!product&&!sku&&!barcode)continue;const variant=get('variant'),parts=variant.toUpperCase().split(/\s*\/\s*|\s*\|\s*|\s*-\s*/);const size=parts.find(x=>['XS','S','M','L','XL','XXL','25','26','27','28','29','30','31','32'].includes(x))||'';const code=(product.match(/(\d{4})\s*$/)||[])[1]||'';result.push({warehouse:get('warehouse'),product,variant,sku,barcode,available:parseQuantity(get('available')),stock:parseQuantity(get('stock')),ordered:parseQuantity(get('ordered')),incoming:parseQuantity(get('incoming')),openDate:parseStockDate(get('saleDate')),size,code})}if(!result.length)throw new Error('Không tìm thấy dòng tồn hợp lệ trong file');if(result.length>150000)throw new Error('File quá lớn (trên 150.000 dòng); hãy chia nhỏ theo kho');return result}
+function parseStock(rows){const h=findHeader(rows);const result=[];for(let i=h.index+1;i<rows.length;i++){const row=rows[i];if(!row||!row.some(v=>v!==''&&v!==null&&v!==undefined))continue;const get=k=>h.map[k]===undefined?'':String(row[h.map[k]]??'').trim();const product=get('product'),sku=get('sku'),barcode=get('barcode');if(!product&&!sku&&!barcode)continue;const variant=get('variant'),parts=variant.toUpperCase().split(/\s*\/\s*|\s*\|\s*|\s*-\s*/);const size=parts.find(x=>['XS','S','M','L','XL','XXL','25','26','27','28','29','30','31','32'].includes(x))||'';const code=(product.match(/(\d{4})\s*$/)||[])[1]||'';result.push({warehouse:get('warehouse'),product,variant,sku,barcode,available:parseQuantity(get('available'),null),stock:parseQuantity(get('stock')),ordered:parseQuantity(get('ordered')),incoming:parseQuantity(get('incoming')),openDate:parseStockDate(get('saleDate')),size,code})}if(!result.length)throw new Error('Không tìm thấy dòng tồn hợp lệ trong file');if(result.length>150000)throw new Error('File quá lớn (trên 150.000 dòng); hãy chia nhỏ theo kho');return result}
 function parseCsv(text){text=text.replace(/^\uFEFF/,'');const first=(text.split(/\r?\n/,1)[0]||'');const count=d=>(first.match(new RegExp('\\'+d,'g'))||[]).length;const delim=count(';')>count(',')?';':count(',')>0?',':'\t';const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===delim&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}return rows}
 function loadJs(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Không tải được thư viện Excel. Kiểm tra mạng hoặc dùng CSV.'));document.head.appendChild(s)})}
 async function importStock(){const file=$('stockFile')?.files[0];if(!file){toast('Chọn file tồn Haravan trước',true);return}if(file.size>40*1024*1024){toast('File lớn hơn 40 MB, hãy xuất CSV hoặc chia nhỏ',true);return}const b=document.querySelector('[data-action="import-stock"]');if(b)b.disabled=true;$('stockInfo').textContent='Đang đọc file tồn…';try{let rows;if(/\.csv$/i.test(file.name))rows=parseCsv(await file.text());else{if(!window.XLSX)await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});let best=[];for(const name of wb.SheetNames.slice(0,12)){const a=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:true});try{const h=findHeader(a);if(h.hits>=3){best=a;break}}catch{}}if(!best.length)throw new Error('Không tìm thấy tab có các cột Kho / Sản phẩm / SKU / Tồn');rows=best}const arr=parseStock(rows);if(!confirm(`Đã đọc ${number(arr.length)} dòng tồn. Thay thế bản tồn cũ (${number(data.stock.length)} dòng) bằng file này?`))return;data.stock=arr;data.settings.stockUpdated=new Date().toLocaleString('vi-VN');await persist('stock');await persist('settings');stockQuery='';stockWarehouse='';stockFilterTouched=false;stockCompareSku='';stockSize='';render();toast(`Đã nhập ${number(arr.length)} dòng tồn kho`)}catch(e){toast('Lỗi đọc file: '+e.message,true);if($('stockInfo'))$('stockInfo').textContent='Không nhập được: '+e.message}finally{if(document.querySelector('[data-action="import-stock"]'))document.querySelector('[data-action="import-stock"]').disabled=false}}
@@ -3521,12 +3567,8 @@ function rfidUpdate(id,field,value){const row=rfidLines.find(x=>x.id===id);if(!r
 function rfidRemove(id){rfidLines=rfidLines.filter(x=>x.id!==id);rfidSave();render()}
 function rfidClear(){if(!rfidLines.length)return;if(!confirm('Xóa toàn bộ danh sách tem đang chuẩn bị?'))return;rfidLines=[];rfidSave();render()}
 function rfidCsvCell(v){const s=String(v??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function rfidExpandedRows(){const rows=[];for(const x of rfidLines){const qty=Math.max(0,Math.min(10000,Math.floor(Number(x.qty)||0)));for(let i=0;i<qty;i++)rows.push(['=ROW()',x.price,x.product,x.size,x.sku])}return rows}
 function rfidExport(){
- try{rfidValidate()}catch(e){toast(e.message,true);return} const rows=rfidExpandedRows();if(!rows.length){toast('Chưa có số lượng tem để xuất.',true);return}
- if(rows.length>10000){toast('Danh sách vượt quá 10.000 tem. Hãy chia thành nhiều lần xuất.',true);return}
- const csv='\uFEFF'+[['step','price','productname','Size','code'],...rows].map(r=>r.map(rfidCsvCell).join(',')).join('\r\n');
- download(csv,'WorkHub_RFID_Nextwaves.csv','text/csv;charset=utf-8');toast('Đã xuất '+rows.length+' dòng tem RFID.');
+ try{rfidValidate();download(rfidCsvBuild(rfidLines),'WorkHub_RFID_Nextwaves.csv','text/csv;charset=utf-8');toast('Đã xuất '+rfidTotal()+' dòng tem RFID.')}catch(e){toast(e.message,true)}
 }
 
 const RFID_PRINT_TEMPLATE={width:54,height:34,dpi:300,logo:"data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-25.6%20-26.09%20563.2%20563.2%22%20fill%3D%22currentColor%22%3E%3Cpath%20d%3D%22M512%2C280.47v183.64c-4.23%2C23.9-23.02%2C42.79-47%2C46.91H47c-23.93-4.23-42.86-22.99-47-46.91V46.93C4.35%2C22.41%2C23.57%2C3.57%2C49.3.04l177.57.03c8.6%2C0%2C14.33%2C8.16%2C14.07%2C15.34-.28%2C7.84-6.39%2C14.54-15.04%2C14.54l-170.83.05c-13.99%2C0-25.08%2C11.08-25.08%2C25.07v400.93c0%2C13.24%2C10.52%2C25.03%2C24.19%2C25.03l402.64.04c14.06%2C0%2C25.14-11.04%2C25.14-25.02v-170.49c.01-8.59%2C5.29-14.99%2C13.52-15.97%2C7.21-.87%2C13.77%2C3.97%2C16.5%2C10.89Z%22%2F%3E%3Cpath%20d%3D%22M309%2C435.66c0%2C9.13-6.79%2C15.18-14.56%2C15.43-8.09.26-15.44-6.1-15.44-14.97v-119.67c0-8.56%2C6.85-14.75%2C14.53-14.98%2C8.12-.24%2C15.45%2C6.09%2C15.45%2C14.98l.02%2C119.21Z%22%2F%3E%3Cpath%20d%3D%22M385.44%2C450.55l-38.49.52c-8.33.11-15.15-6.36-15.16-14.95l-.2-120.23c-.01-7.75%2C6.9-14.4%2C14.26-14.4h36.19c24.52%2C0%2C45.26%2C14.56%2C54.73%2C37.35%2C10.03%2C24.13%2C9.89%2C52.07-1.07%2C75.88-9.3%2C20.2-27.64%2C34.59-50.26%2C35.83ZM408.66%2C402.23c7.47-17.55%2C7.07-36.88-.55-53.83-5.25-10.1-14.51-16.85-26.09-16.91l-20.42-.12.17%2C89.79%2C20.88-.38c11.65-.21%2C20.68-7.87%2C26.02-18.55Z%22%2F%3E%3Cpath%20d%3D%22M137.11%2C446.53l-38.96-43.94-.22%2C33.65c-.05%2C8.31-6.7%2C14.68-14.49%2C14.87s-15.44-6.08-15.44-14.98v-119.67c0-8.42%2C6.74-15.02%2C14.92-14.99l34.1.14c23.93.1%2C43.89%2C18.93%2C45.66%2C42.71%2C1.64%2C22.02-12.68%2C40.86-33.92%2C47.4l30.7%2C34.98c5.3%2C6.04%2C4.16%2C15.15-1.19%2C20.26-5.47%2C5.23-15.37%2C6.09-21.16-.43ZM132.75%2C347.82c.23-8.82-7.55-16.04-15.8-16.18l-18.88-.33.08%2C32.36%2C17.94-.15c8.31-.07%2C16.42-6.67%2C16.66-15.71Z%22%2F%3E%3Cpath%20d%3D%22M242.06%2C360.18c8.83%2C0%2C15.7%2C7.14%2C15.38%2C15.33-.35%2C8.9-7.42%2C14.76-16.38%2C14.72l-28.36-.12-.02%2C46.09c0%2C8.26-6.83%2C14.63-14.29%2C14.91-8.35.31-15.69-5.99-15.69-14.97v-119.65c0-8.68%2C6.88-15.03%2C15.26-15.03h48.06c8.59%2C0%2C14.97%2C6.48%2C15.24%2C14.51.26%2C7.59-5.72%2C15.3-14.25%2C15.33l-34.32.13-.03%2C28.73%2C29.38.03Z%22%2F%3E%3Cpath%20d%3D%22M511.58%2C208.76l.42%2C19.81c-2.82%2C6.9-9.07%2C11.71-16.58%2C10.88-7.1-.78-13.46-6.96-13.44-14.37.23-107.81-87.45-195.38-195.48-195.11-8.22.02-14.74-7.55-14.48-15.41.25-7.75%2C6.55-14.83%2C14.93-14.56l15.76.51c112.06%2C7.65%2C200.77%2C97.02%2C208.88%2C208.24Z%22%2F%3E%3Cpath%20d%3D%22M422.06%2C225.1c-.05-75-60.52-135.25-135.35-135.28-8.17%2C0-14.45-6.89-14.68-14.48-.25-8.12%2C6.22-15.35%2C14.59-15.39%2C91.32-.4%2C165.71%2C73.88%2C165.32%2C165.01-.03%2C7.99-6.7%2C14.33-14.5%2C14.54-7.31.2-15.38-5.37-15.38-14.41Z%22%2F%3E%3Cpath%20d%3D%22M331.98%2C224.58c0%2C24.79-20.14%2C44.89-44.98%2C44.89s-44.98-20.1-44.98-44.89%2C20.14-44.89%2C44.98-44.89%2C44.98%2C20.1%2C44.98%2C44.89ZM301.92%2C224.58c0-8.23-6.68-14.9-14.92-14.9s-14.92%2C6.67-14.92%2C14.9%2C6.68%2C14.9%2C14.92%2C14.9%2C14.92-6.67%2C14.92-14.9Z%22%2F%3E%3Cpath%20d%3D%22M362.1%2C225.04c-.28-42.03-33.55-75.1-75.19-75.34-8.39-.05-14.65-6.76-14.87-14.48-.24-8.1%2C6.12-15.37%2C14.82-15.39%2C58.13-.17%2C105.24%2C46.9%2C105.1%2C104.91-.02%2C8.32-6.73%2C14.54-14.5%2C14.78-7.47.23-15.3-5.4-15.36-14.47Z%22%2F%3E%3C%2Fsvg%3E"};
@@ -3583,7 +3625,8 @@ function rfidPrintLabels(){
  .company{position:absolute;left:29mm;top:25mm;width:23mm;height:3mm;font-size:1.7mm;line-height:1.1;font-weight:700;text-align:right;white-space:nowrap;overflow:hidden}
  .origin{position:absolute;left:29mm;top:28mm;width:23mm;height:3mm;font-size:1.7mm;line-height:1.1;font-weight:700;text-align:right;white-space:nowrap;overflow:hidden}
  @media print{body>button{display:none!important}} @media screen{body{width:54mm;margin:8mm auto}.rfid-label{margin:0 0 4mm;box-shadow:0 0 0 1px #bbb,0 2px 12px #0002}}
- </style><style>.chip-cell-input input{padding-right:42px!important;box-sizing:border-box!important}.chip-input-wrap em{pointer-events:none;right:8px!important}.personal-hub #personalList{max-height:340px;overflow:auto}</style><style>.clear-work{max-width:1100px;margin-inline:auto}.clear-head,.clear-search{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.clear-search input{flex:1;min-width:160px}.clear-row{display:flex!important;width:100%;justify-content:space-between;text-align:left;gap:16px;padding:14px!important;margin:4px 0;white-space:normal!important}.clear-row span{min-width:0;overflow-wrap:anywhere}.clear-row small{display:block;opacity:.75;margin-top:5px}.clear-detail{border:1px solid #8885;border-radius:12px;padding:16px;margin:16px 0}.clear-detail details{padding:10px 0;border-bottom:1px solid #8884}.clear-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0;padding:12px;border:1px solid #8884;border-radius:8px}.clear-fields dt{font-size:12px;opacity:.75}.clear-fields dd{margin:4px 0;overflow-wrap:anywhere}.clear-warn{color:#b7791f;font-weight:600}.clear-legacy{margin-top:16px}.clear-legacy summary,.clear-detail summary{cursor:pointer;font-weight:600;padding:10px}</style></head><body>${labels}<script>window.addEventListener('load',()=>{const b=document.createElement('button');b.textContent='In tem / In thử';b.style.cssText='position:fixed;top:0;right:0;z-index:99';b.onclick=()=>window.print();document.body.prepend(b)});<\/script></body></html>`;
+ </style><style>.chip-cell-input input{padding-right:42px!important;box-sizing:border-box!important}.chip-input-wrap em{pointer-events:none;right:8px!important}.personal-hub #personalList{max-height:340px;overflow:auto}</style><style>.clear-work{max-width:1100px;margin-inline:auto}.clear-head,.clear-search{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.clear-search input{flex:1;min-width:160px}.clear-row{display:flex!important;width:100%;justify-content:space-between;text-align:left;gap:16px;padding:14px!important;margin:4px 0;white-space:normal!important}.clear-row span{min-width:0;overflow-wrap:anywhere}.clear-row small{display:block;opacity:.75;margin-top:5px}.clear-detail{border:1px solid #8885;border-radius:12px;padding:16px;margin:16px 0}.clear-detail details{padding:10px 0;border-bottom:1px solid #8884}.clear-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0;padding:12px;border:1px solid #8884;border-radius:8px}.clear-fields dt{font-size:12px;opacity:.75}.clear-fields dd{margin:4px 0;overflow-wrap:anywhere}.clear-warn{color:#b7791f;font-weight:600}.clear-legacy{margin-top:16px}.clear-legacy summary,.clear-detail summary{cursor:pointer;font-weight:600;padding:10px}
+</style></head><body>${labels}<script>window.addEventListener('load',()=>{const b=document.createElement('button');b.textContent='In tem / In thử';b.style.cssText='position:fixed;top:0;right:0;z-index:99';b.onclick=()=>window.print();document.body.prepend(b)});<\/script></body></html>`;
  win.document.open();win.document.write(doc);win.document.close();toast('Đã chuẩn bị '+rows.length+' tem. Chọn máy in trong hộp thoại Chrome.');
 }
 
@@ -3623,7 +3666,7 @@ let cloudRefreshBusy=false,cloudRefreshAt=0,cloudPeriodic=null;
 const cloudBaseKey=k=>'wh567_base_'+k;
 const cloudComparable=(k,obj)=>JSON.stringify(CLOUD_TABLES[k].columns.map(c=>String(cloudValue(c,obj)??'')));
 function cloudById(k,items){const out=new Map();for(const obj of items){const id=String(obj.id||'').trim();if(!id||out.has(id))throw new Error('Trùng hoặc thiếu ID trong '+CLOUD_TABLES[k].name+'. Hãy kiểm tra Sheet trước khi đồng bộ.');out.set(id,obj)}return out}
-function cloudParseRows(k,values){const spec=CLOUD_TABLES[k];return (values||[]).slice(1).map((row,idx)=>{if(!row.some(v=>v!==''&&v!==undefined&&v!==null))return null;const item={};Object.defineProperty(item,'_cloudRow',{value:idx+2,enumerable:false});spec.columns.forEach((col,i)=>{if(row[i]!==undefined&&row[i]!=='')item[col]=row[i]});for(const name of ['available','stock','ordered','incoming','expected','actual','difference','returnFee','reshipFee','otherFee','proposed','sourceSent','received','sent'])if(item[name]!==undefined)item[name]=Number(item[name])||0;if(item.meta!==undefined)item.meta=item.meta===true||String(item.meta).toLowerCase()==='true';return item}).filter(Boolean)}
+function cloudParseRows(k,values){const spec=CLOUD_TABLES[k];return (values||[]).slice(1).map((row,idx)=>{if(!row.some(v=>v!==''&&v!==undefined&&v!==null))return null;const item={};Object.defineProperty(item,'_cloudRow',{value:idx+2,enumerable:false});spec.columns.forEach((col,i)=>{if(row[i]!==undefined&&row[i]!=='')item[col]=row[i]});for(const name of ['available','stock','ordered','incoming','expected','actual','difference','returnFee','reshipFee','otherFee','proposed','sourceSent','received','sent'])if(item[name]!==undefined)item[name]=name==='available'?parseQuantity(item[name],null):Number(item[name])||0;if(item.meta!==undefined)item.meta=item.meta===true||String(item.meta).toLowerCase()==='true';return item}).filter(Boolean)}
 async function cloudReadCollection(k){const name=CLOUD_TABLES[k].name;const url='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(data.settings.cloudSheetId)+'/values/'+encodeURIComponent("'"+name+"'!A1:U");const res=await cloudJson(url);return cloudParseRows(k,res.values||[])}
 async function cloudRememberBase(k,rows){if(k!=='stock')await dbSet(cloudBaseKey(k),rows)}
 function cloudHasLocalChanges(k){return cloudDirty.has(k)||(k==='transfers'&&transferPendingEdits)}
@@ -4108,7 +4151,7 @@ function whReconDetail(){const x=whRecon,r=x.rows.find(r=>r.sku===x.selected);if
 function whReconPanel(){const x=whRecon;return `<section class="panel wh-recon"><h2>Đối soát tồn RFID</h2><p class="note">Nhập file tồn Haravan và file kiểm đếm Nextwaves. Không thay đổi tồn hệ thống.</p><div class="wh-tools"><label>1. File tồn HRV<input id="whHrvFile" type="file" accept=".xlsx,.xls"></label><label>2. File kiểm đếm RFID<input id="whScanFile" type="file" accept=".xlsx,.xls"></label><button id="whLoadRecon" class="primary">Đọc và đối chiếu</button></div><p id="whReconError" class="wh-minus" role="alert"></p>${reconSaved?`<p class="note">Đã lưu cặp file trên trình duyệt · ${new Date(reconSaved).toLocaleString('vi-VN')} <button id="reconDownloadH">Tải HRV</button> <button id="reconDownloadR">Tải RFID</button></p>`:''}${x.hrv?`<div class="wh-attention wh-info"><b>⚠ Xác minh thời điểm và phạm vi kiểm đếm</b><p>${esc(x.source)} · ${esc(x.scanTime)} · ${esc(x.scanSource)}</p><small>Tên file HRV không chứng minh thời điểm chụp tồn. Chỉ kết luận sau khi xác nhận cùng thời điểm và phạm vi. Dữ liệu RFID thuộc ${esc(x.scanWarehouse)}.</small></div><div class="wh-tools"><label>Kho kiểm đếm<input readonly value="${esc(x.warehouse)}"></label><label>So sánh<select id="whReconMode"><option value="available" ${x.mode==='available'?'selected':''}>Khả dụng</option><option value="total" ${x.mode==='total'?'selected':''}>Tổng tồn</option></select></label><label>Phạm vi<select id="whReconScope"><option value="partial" ${x.scope==='partial'?'selected':''}>Chỉ SKU có kiểm</option><option value="full" ${x.scope==='full'?'selected':''}>Toàn kho (đã xác nhận)</option></select></label></div><div class="wh-tools"><label>Tìm SKU / tên<input id="whReconQ" value="${esc(x.q)}"></label><label>Bộ lọc<select id="whReconFilter">${[['diff','Chỉ mã lệch / chưa khớp'],['all','Tất cả'],['over','Thừa'],['under','Thiếu'],['reserved','Có Đặt'],['unknown','Chưa khớp SKU'],['match','Khớp'],['open','Chưa xử lý']].map(([v,t])=>`<option value="${v}" ${x.filter===v?'selected':''}>${t}</option>`).join('')}</select></label><button id="whExportRecon">Xuất báo cáo Excel</button></div><div class="wh-info">Ngoại lệ: <b class="wh-plus">${x.exceptions.length}</b> · Thẻ chưa quét: <b class="wh-plus">${x.missing.length}</b> · Số đếm chưa ánh xạ: <b>${x.unknown}</b></div><div id="whReconResults">${whReconTable()}</div>`:''}</section>`}
 function whTagsPanel(){const x=whRecon;return `<section class="panel wh-recon"><h2>Tra cứu EPC & ngoại lệ</h2>${!x.tags?'<p>Nhập hai file tại Đối soát tồn trước.</p>':`<div class="wh-tools"><label>Tìm EPC / SKU<input id="whTagQ" placeholder="Nhập mã"></label><label>Nhóm<select id="whTagType"><option value="tags">Thẻ đã quét</option><option value="missing">Thẻ chưa quét</option><option value="exceptions">Ngoại lệ</option></select></label></div><div id="whTagResults"></div>`}</section>`}
 function whTagResults(){const el=$('whTagResults');if(!el)return;const q=$('whTagQ').value.toLowerCase(),a=whRecon[$('whTagType').value]||[],rows=a.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q));el.innerHTML=`<p>${rows.length} dòng · hiển thị tối đa 200</p><div class="tablewrap"><table><thead><tr><th>EPC</th><th>SKU</th><th>Tên / loại</th></tr></thead><tbody>${rows.slice(0,200).map(r=>`<tr><td>${esc(r.EPC)}</td><td>${esc(r.SKU||r['Mã']||'—')}</td><td>${esc(r['Tên hàng']||r['Loại']||'')}</td></tr>`).join('')}</tbody></table></div>`}
-function renderRfid(){const nav=`<section class="panel"><div class="panel-head"><div><h2>RFID</h2><p class="note">In tem và phân tích dữ liệu · Không kết nối thiết bị</p></div><a href="https://label.nextwaves.com/" target="_blank" rel="noopener noreferrer">Nextwaves Label ↗</a></div><div class="wh-rfid-nav">${[['print','In tem'],['recon','Đối soát tồn'],['tags','EPC & ngoại lệ']].map(([v,t])=>`<button data-wh-rfid="${v}" aria-pressed="${whRfidTab===v}">${t}</button>`).join('')}</div></section>`;if(whRfidTab==='print')return renderRfidPrint().replace(/<section class="panel"><h2>RFID<\/h2>[\s\S]*?<\/section>/,nav.replace('</div></section>','<button data-action="rfid-export">Xuất CSV</button></div></section>'));return `<div class="rfid-screen">${nav}${whRfidTab==='recon'?whReconPanel():whTagsPanel()}</div>`}
+function renderRfid(){const nav=`<section class="panel"><div class="panel-head"><div><h2>RFID</h2><p class="note">In tem và phân tích dữ liệu · Không kết nối thiết bị</p></div><a href="https://label.nextwaves.com/" target="_blank" rel="noopener noreferrer">Nextwaves Label ↗</a></div><div class="wh-rfid-nav">${[['print','In tem'],['csv','Tạo file CSV'],['recon','Đối soát tồn'],['tags','EPC & ngoại lệ']].map(([v,t])=>`<button data-wh-rfid="${v}" aria-pressed="${whRfidTab===v}">${t}</button>`).join('')}</div></section>`;if(whRfidTab==='print')return renderRfidPrint().replace(/<section class="panel"><h2>RFID<\/h2>[\s\S]*?<\/section>/,nav.replace('</div></section>','<button data-action="rfid-export">CSV danh sách in</button></div></section>'));return `<div class="rfid-screen">${nav}${whRfidTab==='csv'?rfidCsvRender():whRfidTab==='recon'?whReconPanel():whTagsPanel()}</div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.whRfid){whRfidTab=b.dataset.whRfid;render();whTagResults()}if(b.id==='whLoadRecon'){b.disabled=true;await whLoadRecon();b.disabled=false}if(b.dataset.whSku){whRecon.selected=b.dataset.whSku;$('whReconResults').innerHTML=whReconTable();document.querySelector('.wh-detail')?.scrollIntoView({block:'nearest'})}if(b.id==='whSaveCase'){const v=$('whRecount').value;if(v!==''&&(!Number.isSafeInteger(Number(v))||Number(v)<0)){toast('Số đếm lại phải là số nguyên không âm',true);return}whRecon.notes[whRecon.selected]={recount:v,status:$('whCaseStatus').value,note:$('whCaseNote').value};$('whReconResults').innerHTML=whReconTable()}if(b.id==='whExportRecon'){if(!window.XLSX){try{await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js')}catch(e){toast('Không tải được thư viện Excel',true);return}}const x=whRecon,rows=x.rows.map(r=>({SKU:r.sku,'Sản phẩm':r.name,'Biến thể':r.variant,'Khả dụng':r.a,'Đặt':r.p,'Tồn':r.t,'Đếm đầu':r.count,'Đếm cuối':whDiff(r).c,'Lệch':whDiff(r).d,'Trạng thái':x.notes[r.sku]?.status||'pending','Ghi chú':x.notes[r.sku]?.note||'','Gợi ý':whAdvice(r)}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Đối soát');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['HRV',x.source],['RFID',x.scanSource],['Kho',x.warehouse],['Chế độ',x.mode],['Phạm vi',x.scope]]),'Nguồn');XLSX.writeFile(wb,'WorkHub-doi-soat.xlsx')}});
 document.addEventListener('change',e=>{const id=e.target.id,x=whRecon;if(id==='whReconMode')x.mode=e.target.value;else if(id==='whReconFilter')x.filter=e.target.value;else if(id==='whReconScope'){if(e.target.value==='full'&&!confirm('Xác nhận đã kiểm toàn kho, bao gồm mọi SKU có tồn?')){e.target.value=x.scope;return}x.scope=e.target.value;whBuildRecon()}else if(id==='whTagType'){whTagResults();return}else return;$('whReconResults').innerHTML=whReconTable()});document.addEventListener('input',e=>{if(e.target.id==='whReconQ'){whRecon.q=e.target.value;$('whReconResults').innerHTML=whReconTable()}if(e.target.id==='whTagQ')whTagResults();if(e.target.dataset.transferDraft){const el=$('whLiveSent');if(el)el.textContent=transferBatchRows().reduce((n,r)=>n+(Number(prepValue(r,prepDefaults(transferBatchRows())))||0),0)+' SP'}});
 
@@ -4276,6 +4319,185 @@ const sixClearOld=studioClear;studioClear=function(){sixClearOld();for(const k o
 
 const sixDetailOld=clearDetail;clearDetail=function(){const html=sixDetailOld();if(!flowQuery||!studioReady())return html;const keys=new Set(reviewMatches(flowQuery,reviewQueryType).flatMap(e=>e.keys.filter(k=>k.startsWith('o:')).map(k=>k.slice(2))));if(reviewQueryType==='o')keys.add(studioNorm(flowQuery));const videos=data.returns.filter(r=>keys.has(studioNorm(r.orderCode))).map((r,i)=>({r,i})).sort((a,b)=>sixDay(b.r.time).localeCompare(sixDay(a.r.time))||b.i-a.i).map(x=>x.r);if(!videos.length)return html;return html+`<section class="six-video-links"><b>Video / lịch sử liên quan · ${videos.length}</b>${videos.slice(0,10).map(r=>`<div class="flex between"><span>${esc(r.orderCode)} · ${esc(r.time||'Không rõ ngày')}</span><button class="small" data-six-video="${esc(r.orderCode)}">Xem lịch sử ↗</button></div>`).join('')}</section>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-six-video]');if(!b||page!=='returns')return;if(recorder?.state==='recording'){toast('Dừng quay trước khi mở lịch sử.',true);return}returnSub='video';ui.returnHistoryFilter=b.dataset.sixVideo;dateView('returns').mode='all';render()});
+
+/* WorkHub 6.2 — Generate one Nextwaves CSV from the uploaded Haravan available stock.
+   Selection is independent of the manual print queue; no external device or write APIs. */
+const rfidStockCsv={warehouse:'',query:'',selection:new Set(),qty:new Map(),source:null,updated:null,index:null,warehouses:null};
+const RFID_CSV_MAX=150000;
+function rfidCsvSize(x){
+ const parts=String(x.variant||'').split(/\s*\/\s*|\s*\|\s*|\s+-\s+/).map(v=>v.trim()).filter(Boolean);
+ const size=String(x.size||'').trim()||parts.find(v=>/^(?:XXXS|XXS|XS|S|M|L|XL|XXL|XXXL|[2-6]XL|[2-4][0-9]|FREESIZE|FREE\s*SIZE|ONE\s*SIZE|FS|F)$/i.test(v))||'';
+ return size.toUpperCase();
+}
+function rfidCsvWarehouses(){return [...new Set((data.stock||[]).map(x=>String(x.warehouse||'').trim()).filter(Boolean))].sort((a,b)=>Number(isOnlineWarehouse(b))-Number(isOnlineWarehouse(a))||a.localeCompare(b,'vi'))}
+function rfidCsvSyncSource(){
+ const s=rfidStockCsv,was=s.source;
+ if(was!==data.stock||s.updated!==String(data.settings.stockUpdated||'')){
+  s.source=data.stock;s.updated=String(data.settings.stockUpdated||'');s.selection.clear();s.qty.clear();s.index=null;s.warehouses=null;
+ }
+ const wh=s.warehouses||(s.warehouses=rfidCsvWarehouses());
+ if(!wh.includes(s.warehouse)){s.warehouse=wh.find(isOnlineWarehouse)||(wh.length===1?wh[0]:'');s.selection.clear();s.qty.clear();s.index=null}
+ return wh;
+}
+function rfidCsvCatalog(){
+ const s=rfidStockCsv;rfidCsvSyncSource();
+ if(s.index)return s.index;
+ const rows=[],bySku=new Map();
+ for(const x of data.stock||[]){
+  if(!s.warehouse||String(x.warehouse||'').trim()!==s.warehouse)continue;
+  const product=String(x.product||'').trim(),sku=String(x.sku||'').trim();
+  if(!product&&!sku)continue;
+  const n=x.available===null||x.available===undefined||String(x.available).trim()===''?NaN:Number(x.available);
+  const id=String(rows.length);
+  const r={id,product,sku,size:rfidCsvSize(x),variant:String(x.variant||''),code:exact4Of(x),available:n,source:x,error:'',warning:''};
+  if(!product||!sku)r.error='Thiếu tên hoặc SKU';
+  else if([product,sku,r.size].some(v=>/^[=+\-@\t\r\n]/.test(v)))r.error='Nội dung không an toàn cho CSV';
+  else if(!Number.isSafeInteger(n))r.warning='Chưa có SL khả dụng hợp lệ';
+  else if(n<=0)r.warning=n<0?'Tồn âm':'Hết khả dụng';
+  rows.push(r);
+  if(sku){if(!bySku.has(sku))bySku.set(sku,[]);bySku.get(sku).push(r)}
+ }
+ // One line per SKU per warehouse is expected in Haravan. Do not double-count ambiguous duplicates.
+ for(const same of bySku.values())if(same.length>1)for(const r of same)r.error='SKU trùng trong bản tồn';
+ s.index={rows,byId:new Map(rows.map(r=>[r.id,r]))};return s.index;
+}
+function rfidCsvSearchRows(){
+ const q=rfidStockCsv.query.trim(),all=rfidCsvCatalog().rows;
+ if(!q)return {rows:[],missing:[],total:0};
+ const tokens=q.split(/[\s,;]+/).filter(Boolean);
+ const multi=tokens.length>1&&tokens.every(t=>/^[A-Z0-9_-]+$/i.test(t)&&/\d/.test(t));
+ const queries=multi?[...new Set(tokens)]:[q];
+ const found=new Set(),missing=[];
+ for(const t of queries){let hit=false;for(const r of all)if(matchStockSearch(r.source,t)){found.add(r);hit=true}if(!hit)missing.push(t)}
+ const rows=[...found].sort((a,b)=>a.product.localeCompare(b.product,'vi')||rfidCsvSizeRank(a.size)-rfidCsvSizeRank(b.size)||a.size.localeCompare(b.size,'vi',{numeric:true})||a.sku.localeCompare(b.sku));
+ return {rows:rows.slice(0,240),missing,total:rows.length};
+}
+function rfidCsvSizeRank(v){const ix=['XXS','XS','S','M','L','XL','XXL','2XL','XXXL','3XL','4XL','5XL','6XL','FS','F','FREESIZE','FREE SIZE','ONE SIZE'].indexOf(v);return ix>=0?ix:100}
+function rfidCsvDefaultQty(r){return Number.isSafeInteger(r.available)?String(Math.max(0,r.available)):''}
+function rfidCsvAdd(r){const s=rfidStockCsv;if(!r||r.error||s.selection.has(r.id))return;s.selection.add(r.id);s.qty.set(r.id,rfidCsvDefaultQty(r))}
+function rfidCsvDrop(id){const s=rfidStockCsv;s.selection.delete(id);s.qty.delete(id)}
+function rfidCsvChosen(){const cat=rfidCsvCatalog(),s=rfidStockCsv;return [...s.selection].map(id=>cat.byId.get(id)).filter(r=>r&&!r.error).map(r=>({...r,qty:s.qty.get(r.id)??rfidCsvDefaultQty(r)}))}
+function rfidCsvNumber(v){const raw=String(v??'').trim();if(!/^\d+$/.test(raw))return null;const n=Number(raw);return Number.isSafeInteger(n)&&n>=0&&n<=RFID_CSV_MAX?n:null}
+function rfidCsvQtyStatus(r){
+ const n=rfidCsvNumber(r.qty),known=Number.isSafeInteger(r.available);
+ if(n===null)return {tone:'danger',label:'Nhập số nguyên từ 0',invalid:true};
+ if(n===0)return {tone:'muted',label:'0 dòng · không xuất'};
+ if(!known)return {tone:'warn',label:'Chưa có dữ liệu tồn · cần xác nhận',confirm:true};
+ if(n>r.available)return {tone:'danger',label:'Vượt khả dụng +'+number(n-r.available),confirm:true};
+ if(n<r.available)return {tone:'warn',label:'Giảm '+number(r.available-n)+' tem'};
+ return {tone:'ok',label:'Theo khả dụng'};
+}
+function rfidCsvStats(rows=rfidCsvChosen()){
+ const total=rows.reduce((n,r)=>n+(rfidCsvNumber(r.qty)??0),0);
+ const invalid=rows.filter(r=>rfidCsvQtyStatus(r).invalid),manual=rows.filter(r=>rfidCsvQtyStatus(r).confirm);
+ return {total,invalid,manual,zero:rows.filter(r=>rfidCsvNumber(r.qty)===0).length,valid:total>0&&total<=RFID_CSV_MAX&&!invalid.length};
+}
+function rfidCsvCard(r){
+ const checked=rfidStockCsv.selection.has(r.id);
+ return `<label class="rfid-csv-variant ${checked?'is-picked':''} ${r.error?'is-unavailable':r.warning?'is-stock-warning':''}"><input type="checkbox" data-rfc-toggle="${r.id}" ${checked?'checked':''} ${r.error?'disabled':''} aria-label="Chọn ${esc(r.product)} size ${esc(r.size||r.variant)} SKU ${esc(r.sku)}"><span class="rfid-csv-variant-main"><b>${esc(r.size||'Không có size')}</b><small>${esc(r.variant||r.sku)}</small><small class="rfid-csv-sku">${esc(r.sku||'Thiếu SKU')}</small></span><span class="rfid-csv-available"><strong>${Number.isSafeInteger(r.available)?number(r.available):'—'}</strong><small class="${r.error||r.warning?'rfc-danger':''}">${esc(r.error||r.warning||'khả dụng')}</small></span></label>`;
+}
+function rfidCsvAlert(title,detail){return `<div class="rfc-alert" role="status"><b>⚠ ${esc(title)}</b><small>${esc(detail)}</small></div>`}
+function rfidCsvMatches(){
+ const root=$('rfidCsvMatches');if(!root)return;
+ const s=rfidStockCsv;
+ if(!s.warehouse){root.innerHTML=rfidCsvAlert('Chưa chọn kho','Chỉ tính tồn của một kho mỗi lượt.');return}
+ const {rows,missing,total}=rfidCsvSearchRows();
+ if(!s.query.trim()){root.innerHTML='<div class="empty"><b>Nhập mã cần tạo tem</b>Có thể tìm nhiều mã cùng lúc, ví dụ 7731, 7730, 7750.</div>';return}
+ if(!rows.length){root.innerHTML=rfidCsvAlert('Không tìm thấy: '+missing.join(', '),'Không có dữ liệu mã này trong kho đã chọn. Kiểm tra mã hoặc tải bản tồn mới.');return}
+ const groups=new Map();for(const r of rows){const k=r.product||r.sku;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+ const eligible=rows.filter(r=>!r.error&&r.available>0&&Number.isSafeInteger(r.available)),allSelected=eligible.length>0&&eligible.every(r=>s.selection.has(r.id));
+ const out=rows.filter(r=>r.warning&&!r.error).length,blocked=rows.filter(r=>r.error).length;
+ root.innerHTML=`<div class="rfid-csv-resultline"><span>${number(total)} biến thể tìm thấy${total>rows.length?' · đang hiện 240, hãy tìm cụ thể hơn':''}</span><button type="button" class="small" data-rfc-pick-visible ${eligible.length?'':'disabled'}>${allSelected?'Bỏ chọn size còn tồn':'Chọn tất cả còn tồn'}</button></div>
+ ${missing.length?rfidCsvAlert('Không tìm thấy: '+missing.join(', '),'Không có dữ liệu trong kho đã chọn. Các mã tìm được vẫn có thể xuất CSV.'):''}
+ ${out?rfidCsvAlert(out+' size hết tồn, tồn âm hoặc chưa có số lượng','Chọn riêng size nếu đã kiểm thực tế, sau đó nhập số tem cần tạo ở bên dưới.'):''}
+ ${blocked?rfidCsvAlert(blocked+' biến thể không thể xuất','Thiếu tên/SKU, SKU trùng hoặc dữ liệu không hợp lệ. Hãy kiểm tra bản tồn.'):''}
+ ${[...groups].map(([name,variants])=>{const ok=variants.filter(r=>!r.error&&Number.isSafeInteger(r.available)&&r.available>0),picked=ok.length&&ok.every(r=>s.selection.has(r.id));return `<div class="rfid-csv-product"><div class="rfid-csv-product-head"><b>${esc(name)}</b><button class="small" data-rfc-group="${ok.map(r=>r.id).join(',')}" ${ok.length?'':'disabled'}>${picked?'Bỏ chọn size còn tồn':'Chọn size còn tồn'}</button></div><div class="rfid-csv-variants">${variants.map(rfidCsvCard).join('')}</div></div>`}).join('')}`;
+}
+function rfidCsvSelectedAlert(stats){
+ const {invalid,manual,zero,total}=stats;
+ return [
+  invalid.length?rfidCsvAlert(invalid.length+' size cần sửa số lượng','Nhập số nguyên từ 0 đến '+number(RFID_CSV_MAX)+'. Số lượng 0 sẽ không xuất.'): '',
+  manual.length?rfidCsvAlert(manual.length+' size vượt khả dụng hoặc chưa có số tồn','Kiểm tra số thực tế; WorkHub sẽ yêu cầu xác nhận trước khi xuất.'): '',
+  total>RFID_CSV_MAX?rfidCsvAlert('Vượt '+number(RFID_CSV_MAX)+' dòng','Hãy chia thành nhiều lượt xuất.'): '',
+  zero? `<p class="note">${number(zero)} size có số lượng 0 sẽ không xuất CSV.</p>`:''
+ ].join('');
+}
+function rfidCsvSelected(){
+ const root=$('rfidCsvSelected');if(!root)return;
+ const rows=rfidCsvChosen(),stats=rfidCsvStats(rows),codes=new Set(rows.map(r=>r.code||r.product));
+ root.innerHTML=`<div class="panel-head"><div><h2>Danh sách tạo file</h2><p class="note">Số tem tự điền theo khả dụng. Sửa trực tiếp nếu số thực tế khác.</p></div><div class="flex"><button class="small" data-rfc-reset-qty ${rows.length?'':'disabled'}>Về số khả dụng</button><button class="small" data-rfc-clear ${rows.length?'':'disabled'}>Bỏ chọn hết</button></div></div>
+ <div class="rfid-csv-totals" aria-live="polite"><div><small>Mã đã chọn</small><b>${number(codes.size)}</b></div><div><small>SKU / size đã chọn</small><b>${number(rows.length)}</b></div><div class="rfid-csv-total-em"><small>Tổng dòng / tem</small><b id="rfidCsvTotal">${number(stats.total)}</b></div></div>
+ ${rows.length?`<div class="tablewrap rfid-csv-table"><table><thead><tr><th>Sản phẩm / SKU</th><th>Size</th><th style="text-align:right">Khả dụng</th><th>Số tem (sửa được)</th><th></th></tr></thead><tbody>${rows.map(r=>{const status=rfidCsvQtyStatus(r);return `<tr><td><b>${esc(r.product)}</b><small>${esc(r.sku)} · ${esc(r.variant)}</small></td><td>${esc(r.size||'—')}</td><td class="rfid-csv-count ${r.warning?'rfc-danger':''}">${Number.isSafeInteger(r.available)?number(r.available):'—'}${r.warning?`<small class="rfc-danger">${esc(r.warning)}</small>`:''}</td><td><input type="number" min="0" max="${RFID_CSV_MAX}" step="1" inputmode="numeric" class="rfc-quantity rfc-${status.tone}" data-rfc-qty="${r.id}" value="${esc(r.qty)}" placeholder="Nhập SL" aria-invalid="${!!status.invalid}" aria-label="Số tem ${esc(r.product)} size ${esc(r.size||r.variant)}" aria-describedby="rfcStatus_${r.id}"><small id="rfcStatus_${r.id}" class="rfc-qty-note rfc-${status.tone}">${esc(status.label)}</small></td><td><button class="small" data-rfc-remove="${r.id}" aria-label="Bỏ chọn ${esc(r.sku)}">×</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty"><b>Chưa chọn sản phẩm</b>Tích các size bên trên, danh sách tự cập nhật.</div>'}
+ <div id="rfidCsvSelectedAlert" aria-live="polite">${rfidCsvSelectedAlert(stats)}</div>
+ <div class="rfid-csv-footer"><div><b>CSV Nextwaves · 4 cột</b><small>Giá để trống · xuất theo số tem đã chỉnh · gộp vào 1 file.</small></div><button class="primary" id="rfidCsvExportBtn" data-rfc-export ${stats.valid?'':'disabled'}>↓ Tạo file CSV (${number(stats.total)})</button></div>`;
+}
+function rfidCsvUpdateQty(t){
+ const s=rfidStockCsv,r=rfidCsvCatalog().byId.get(t.dataset.rfcQty);if(!r||r.error||!s.selection.has(r.id))return;
+ s.qty.set(r.id,t.value);
+ const status=rfidCsvQtyStatus({...r,qty:t.value}),stats=rfidCsvStats();
+ t.className='rfc-quantity rfc-'+status.tone;t.setAttribute('aria-invalid',String(!!status.invalid));
+ const note=$('rfcStatus_'+r.id);if(note){note.textContent=status.label;note.className='rfc-qty-note rfc-'+status.tone}
+ const total=$('rfidCsvTotal');if(total)total.textContent=number(stats.total);
+ const warning=$('rfidCsvSelectedAlert');if(warning)warning.innerHTML=rfidCsvSelectedAlert(stats);
+ const btn=$('rfidCsvExportBtn');if(btn){btn.disabled=!stats.valid;btn.textContent='↓ Tạo file CSV ('+number(stats.total)+')'}
+}
+function rfidCsvRender(){
+ const s=rfidStockCsv,wh=rfidCsvSyncSource();
+ return `<section class="panel rfid-csv-panel"><div class="panel-head"><div><h2>Tạo file CSV theo tồn khả dụng</h2><p class="note">Chọn mã và size, tự điền tồn khả dụng; có thể sửa số tem theo thực tế.</p></div><button data-page="stock" class="small">Tồn kho & SKU ↗</button></div>
+ ${!wh.length?rfidCsvAlert('Chưa có dữ liệu tồn theo kho','Hãy tải file Haravan ở tab Tồn kho & SKU.'):`<div class="rfid-csv-filters"><label>Kho lấy số lượng<select id="rfidCsvWarehouse"><option value="" disabled ${s.warehouse?'':'selected'}>Chọn kho</option>${wh.map(w=>`<option value="${esc(w)}" ${w===s.warehouse?'selected':''}>${esc(w)}</option>`).join('')}</select></label><label>Tìm mã sản phẩm<input id="rfidCsvQuery" type="search" value="${esc(s.query)}" placeholder="7731, 7730, 7750" autocomplete="off"></label></div>${wh575StockNotice()}<div id="rfidCsvMatches"></div>`}</section><section class="panel rfid-csv-panel" id="rfidCsvSelected"></section>`;
+}
+function rfidCsvRefresh(){rfidCsvMatches();rfidCsvSelected()}
+function rfidCsvPick(ids){const {byId}=rfidCsvCatalog(),sel=rfidStockCsv.selection,ok=ids.map(id=>byId.get(id)).filter(r=>r&&!r.error&&Number.isSafeInteger(r.available)&&r.available>0);const unpick=ok.length&&ok.every(r=>sel.has(r.id));for(const r of ok)if(unpick)rfidCsvDrop(r.id);else rfidCsvAdd(r);rfidCsvRefresh()}
+function rfidCsvBuild(rows){
+ const lines=['price,productname,Size,code'];
+ for(const r of rows){
+  const n=Number(r.qty??r.available);
+  if(!Number.isSafeInteger(n)||n<=0)throw Error('Số lượng không hợp lệ: '+r.sku);
+  const cells=[r.price??'',r.product,r.size,r.sku];
+  if(cells.some(v=>/^[=+\-@\t\r\n]/.test(String(v??''))))throw Error('Nội dung không an toàn cho CSV: '+r.sku);
+  const row=cells.map(rfidCsvCell).join(',');
+  if(lines.length-1+n>RFID_CSV_MAX)throw Error('Vượt giới hạn '+number(RFID_CSV_MAX)+' dòng mỗi file.');
+  for(let i=0;i<n;i++)lines.push(row);
+ }
+ return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+function rfidCsvExportAvailable(){
+ try{
+  const all=rfidCsvChosen(),stats=rfidCsvStats(all);
+  if(stats.invalid.length)throw Error('Hãy sửa số lượng không hợp lệ trước khi xuất.');
+  if(!stats.total)throw Error('Chưa có số tem cần tạo.');
+  if(stats.total>RFID_CSV_MAX)throw Error('Vượt giới hạn '+number(RFID_CSV_MAX)+' dòng mỗi file.');
+  const f=wh575StockFreshness();if(f.stale&&!confirm(f.label+'. Bạn vẫn muốn tạo file từ bản tồn đang có?'))return;
+  if(stats.manual.length){
+   const details=stats.manual.slice(0,8).map(r=>(r.code||r.sku)+' '+(r.size||r.variant)+' · khả dụng '+(Number.isSafeInteger(r.available)?r.available:'chưa có')+' → '+r.qty+' tem');
+   if(!confirm('Có '+stats.manual.length+' size vượt khả dụng hoặc chưa có dữ liệu tồn:\n'+details.join('\n')+(stats.manual.length>8?'\n…':'')+'\n\nXác nhận đã kiểm tra số lượng thực tế và muốn tiếp tục xuất?'))return;
+  }
+  const rows=all.filter(r=>rfidCsvNumber(r.qty)>0),total=stats.total;
+  const csv=rfidCsvBuild(rows),codes=[...new Set(rows.map(r=>r.code).filter(Boolean))].sort();
+  const suffix=codes.length&&codes.length<=8?codes.join('_'):'Nhieu_ma';
+  const name='RFID_'+suffix+'_'+new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'})+'.csv';
+  download(csv,name,'text/csv;charset=utf-8');toast('Đã tạo '+number(total)+' dòng tem, gộp '+number(rows.length)+' SKU vào 1 file.');
+ }catch(e){toast(e.message,true)}
+}
+document.addEventListener('input',e=>{if(e.target.id==='rfidCsvQuery'){rfidStockCsv.query=e.target.value;rfidCsvMatches()}else if(e.target.dataset.rfcQty!==undefined)rfidCsvUpdateQty(e.target)});
+document.addEventListener('change',e=>{
+ const t=e.target,s=rfidStockCsv;
+ if(t.id==='rfidCsvWarehouse'){if(s.selection.size&&!confirm('Đổi kho sẽ bỏ các SKU đã chọn. Tiếp tục?')){t.value=s.warehouse;return}s.warehouse=t.value;s.selection.clear();s.qty.clear();s.index=null;rfidCsvRefresh()}
+ if(t.dataset.rfcToggle!==undefined){const r=rfidCsvCatalog().byId.get(t.dataset.rfcToggle);if(!r||r.error)return;if(t.checked)rfidCsvAdd(r);else rfidCsvDrop(r.id);rfidCsvRefresh()}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||page!=='rfid'||whRfidTab!=='csv')return;
+ if(b.hasAttribute('data-rfc-pick-visible'))rfidCsvPick(rfidCsvSearchRows().rows.map(r=>r.id));
+ else if(b.dataset.rfcGroup!==undefined)rfidCsvPick(b.dataset.rfcGroup.split(','));
+ else if(b.dataset.rfcRemove!==undefined){rfidCsvDrop(b.dataset.rfcRemove);rfidCsvRefresh()}
+ else if(b.hasAttribute('data-rfc-clear')){rfidStockCsv.selection.clear();rfidStockCsv.qty.clear();rfidCsvRefresh()}
+ else if(b.hasAttribute('data-rfc-reset-qty')){for(const row of rfidCsvChosen())rfidStockCsv.qty.set(row.id,rfidCsvDefaultQty(row));rfidCsvRefresh()}
+ else if(b.hasAttribute('data-rfc-export'))rfidCsvExportAvailable();
+});
+// Render the new tab synchronously after standard page rendering — all other tabs unchanged.
+const rfidCsvOldRender=render;
+render=function(){rfidCsvOldRender();if(page==='rfid'&&whRfidTab==='csv')rfidCsvRefresh()};
+
 
 init();
 </script>
