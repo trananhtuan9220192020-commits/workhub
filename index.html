@@ -2,7 +2,7 @@
 <html lang="vi" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133a34">
-<meta name="google" content="notranslate"><title>WorkHub 6.2 — Intelligent Workspace</title>
+<meta name="google" content="notranslate"><title>WorkHub 6.4 — Focus Workspace</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
@@ -1668,18 +1668,200 @@ label.rfid-csv-variant.is-stock-warning.is-picked{border-color:var(--rfc-danger)
 .rfid-csv-panel input.rfc-quantity.rfc-warn{border-color:var(--rfc-amber-line)}
 .rfid-csv-panel .rfc-qty-note{max-width:145px;margin-top:3px;line-height:1.35}
 
+.rfc-export-actions{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}@media(max-width:620px){.rfc-export-actions{width:100%}.rfc-export-actions button{flex:1 1 100%;width:100%}}
+</style>
+<style id="workhub-focus-64">
+/* WorkHub Focus · calm navy / mist surfaces + warm coral for deliberate actions.
+   Scope to screen and appearance preference. Business warnings, print and PDF remain separate. */
+@media screen{
+html body[data-wh-look="focus"][data-theme="light"]{
+ --bg:#f2f4f7;--surface:#ffffff;--ink:#1b2a41;--muted:#52637a;--line:#dbe2eb;--pale:#e9eef5;--deep:#192b46;--shadow:0 3px 15px #192b4609;
+ --studio-bg:var(--bg);--studio-panel:var(--surface);--studio-soft:#edf1f6;--studio-text:var(--ink);--studio-muted:var(--muted);--studio-border:var(--line);--studio-accent:#bd492f;--studio-info:#365a88;--studio-ok:#08785b;--studio-warn:#8b5108;--studio-warn-bg:#fff4df;--studio-danger:#ac2d42;
+ --green:#08785b;--red:#ac2d42;--amber:#8b5108;
+ --focus-accent:#bd492f;--focus-accent-text:#fff;--focus-soft:#fff0eb;--focus-link:#aa4029;--focus-ring:#bd492f55;--focus-hover:#a93f27;
+ --focus-sidebar:#192b46;--focus-sidebar-sel:#30435f;--focus-side-text:#d5dfed;--focus-side-muted:#a4b5cc;
+ --focus-hero:#223957;--focus-hero-deep:#192b46;--focus-coral-glow:#d8755731;
+ --focus-ok-bg:#e9f7ef;--focus-bad-bg:#fff0f2;--focus-warn-bg:#fff4df;--focus-neutral:#edf1f6;--focus-alt:#f8fafc;--focus-chart-a:#627eaa;--focus-chart-b:#bd492f;
+ color-scheme:light;
+}
+html body[data-wh-look="focus"][data-theme="dark"]{
+ --bg:#101a2b;--surface:#1a2940;--ink:#ecf1f8;--muted:#afbed3;--line:#34455f;--pale:#25364d;--deep:#101a2b;--shadow:0 3px 15px #0002;
+ --studio-bg:var(--bg);--studio-panel:var(--surface);--studio-soft:#23354c;--studio-text:var(--ink);--studio-muted:var(--muted);--studio-border:var(--line);--studio-accent:#ff967c;--studio-info:#a8c8f6;--studio-ok:#6bd5af;--studio-warn:#ffd28c;--studio-warn-bg:#3e3023;--studio-danger:#ff9fae;
+ --green:#6bd5af;--red:#ff9fae;--amber:#ffd28c;
+ --focus-accent:#ff967c;--focus-accent-text:#172339;--focus-soft:#483737;--focus-link:#ffac97;--focus-ring:#ff967c70;--focus-hover:#ffae98;
+ --focus-sidebar:#101c30;--focus-sidebar-sel:#2b3d59;--focus-side-text:#d5dfed;--focus-side-muted:#a7b8ce;
+ --focus-hero:#233b5d;--focus-hero-deep:#172943;--focus-coral-glow:#ff967c2c;
+ --focus-ok-bg:#193c37;--focus-bad-bg:#482c39;--focus-warn-bg:#3e3023;--focus-neutral:#23354c;--focus-alt:#1c2c43;--focus-chart-a:#a4bce1;--focus-chart-b:#ff967c;
+ color-scheme:dark;
+}
+html body[data-wh-look=focus][data-theme]{
+ --six-soft:var(--focus-soft);--six-ink:var(--focus-link);--wh7-border:var(--line);--wh7-soft:var(--focus-neutral);--wh7-ring:0 0 0 3px var(--focus-ring);
+ --w91-bg:var(--bg);--w91-sidebar:var(--focus-sidebar);--w91-panel:var(--surface);--w91-lift:var(--focus-neutral);--w91-line:var(--line);--w91-text:var(--ink);--w91-muted:var(--muted);
+ background:var(--bg)!important;color:var(--ink)!important;font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif!important;font-size:14px;line-height:1.6;
+}
+html body[data-wh-look=focus][data-theme] .app{background:var(--bg)!important;min-height:100vh}
+@media(min-width:751px){
+ html body[data-wh-look=focus][data-theme] .app{grid-template-columns:224px minmax(0,1fr)!important}
+ html body[data-wh-look=focus][data-theme].compact .app{grid-template-columns:78px minmax(0,1fr)!important}
+ html body[data-wh-look=focus][data-theme] .app>main.workspace{min-width:0;max-width:1680px;width:100%;padding:0 clamp(18px,2.3vw,40px) 50px!important;margin:0 auto}
+ html body[data-wh-look=focus][data-theme] .app>aside.side{padding:22px 14px 16px!important;min-width:0;overflow-y:auto;height:100vh!important;top:0!important;position:sticky!important;scrollbar-width:thin}
+ html body[data-wh-look=focus][data-theme].compact .app>aside.side{padding:18px 9px!important}
+}
+@media(min-width:751px) and (max-width:1040px){html body[data-wh-look=focus][data-theme]:not(.compact) .app{grid-template-columns:190px minmax(0,1fr)!important}}
+/* Navigation: no rainbow per module, one active accent. */
+html body[data-wh-look=focus][data-theme] .app>aside.side{background:var(--focus-sidebar)!important;background-image:none!important;color:var(--focus-side-text)!important;border-color:#7791b32c!important;box-shadow:none!important}
+html body[data-wh-look=focus][data-theme] .side .logo{padding:5px 7px 18px!important;border-bottom:1px solid #ffffff20!important;margin-bottom:13px!important;background:transparent!important;box-shadow:none!important}
+html body[data-wh-look=focus][data-theme] .side .logo-mark{width:40px!important;height:40px!important;flex:none;background:#ff967c!important;color:#172339!important;border:none!important;border-radius:12px!important;box-shadow:none!important;font-size:21px!important;font-weight:850!important}
+html body[data-wh-look=focus][data-theme] .side :is(.logo-title,.profile strong){color:#f8faff!important}
+html body[data-wh-look=focus][data-theme] .side .logo-title{font-size:21px!important;letter-spacing:-.7px!important}
+html body[data-wh-look=focus][data-theme] .side .brand-period{color:#ffb199!important}
+html body[data-wh-look=focus][data-theme] .side :is(.logo small,.profile small,.navgroup){color:var(--focus-side-muted)!important}
+html body[data-wh-look=focus][data-theme] .side .navgroup{font-size:10px!important;letter-spacing:1.05px!important;margin:19px 8px 6px!important;font-weight:700!important}
+html body[data-wh-look=focus][data-theme] .side .navigation button[data-page]{--nav-tone:var(--focus-side-muted);min-height:42px!important;padding:9px 10px!important;margin:1px 0!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;background-image:none!important;color:var(--focus-side-text)!important;box-shadow:none!important;font-size:13px!important;font-weight:550!important;white-space:normal}
+html body[data-wh-look=focus][data-theme] .side .navigation button[data-page] .sym{color:var(--focus-side-muted)!important;background:transparent!important}
+html body[data-wh-look=focus][data-theme] .app>aside.side .navigation button[data-page]:hover{background:#ffffff0b!important;color:#fff!important}
+html body[data-wh-look=focus][data-theme] .app>aside.side .navigation button[data-page].active{background:var(--focus-sidebar-sel)!important;color:#fff!important;border-color:#ffffff16!important;box-shadow:inset 3px 0 #ff967c!important;font-weight:750!important}
+html body[data-wh-look=focus][data-theme] .side .navigation button[data-page].active .sym{color:#ffab94!important}
+html body[data-wh-look=focus][data-theme] .side :is(.profile,.collapse-side){background:#ffffff08!important;color:var(--focus-side-text)!important;border-color:#ffffff1d!important;box-shadow:none!important}
+html body[data-wh-look=focus][data-theme] .side .profile{border-radius:10px!important;padding:10px!important;margin-top:auto!important}
+html body[data-wh-look=focus][data-theme] .side .avatar{background:#354a68!important;color:#f9fbff!important;box-shadow:none!important}
+html body[data-wh-look=focus][data-theme].compact .side .logo{padding:5px 0 16px!important;justify-content:center!important}
+html body[data-wh-look=focus][data-theme].compact .side .navigation button[data-page]{justify-content:center!important;padding-inline:6px!important}
+/* Top header gives title first; utility controls neutral, main action coral. */
+html body[data-wh-look=focus][data-theme] .app>main.workspace>header.topbar{margin:0 0 20px!important;padding:20px 0 16px!important;min-height:94px!important;background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;gap:16px!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;position:relative!important}
+html body[data-wh-look=focus][data-theme] .topbar .headline{min-width:0;flex:1 1 270px}
+html body[data-wh-look=focus][data-theme] .topbar .overline,html body[data-wh-look=focus][data-theme] .topbar .overline strong{color:var(--muted)!important;font-size:10px!important;letter-spacing:1.15px!important;font-weight:650!important}
+html body[data-wh-look=focus][data-theme] .topbar h1{font-size:clamp(24px,2.25vw,33px)!important;line-height:1.25!important;letter-spacing:-1px!important;font-weight:770!important;color:var(--ink)!important;margin:4px 0!important;overflow-wrap:anywhere}
+html body[data-wh-look=focus][data-theme] .topbar p{display:block!important;color:var(--muted)!important;font-size:12px!important;margin:3px 0 0!important}
+html body[data-wh-look=focus][data-theme] .topbar .topright{min-width:0;display:flex!important;gap:7px!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important}
+html body[data-wh-look=focus][data-theme] .topright>button:not(#quickAdd):not(.cloud-pill){background:var(--surface)!important;background-image:none!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important;min-height:39px!important;padding:8px 11px!important;font-size:12px!important}
+html body[data-wh-look=focus][data-theme] .topright .cloud-pill{background:var(--focus-ok-bg)!important;color:var(--studio-ok)!important;border:1px solid color-mix(in srgb,var(--studio-ok) 35%,var(--line))!important;border-radius:10px!important;box-shadow:none!important;min-height:39px!important;max-width:210px!important}
+html body[data-wh-look=focus][data-theme] .topright .cloud-pill.warning{background:var(--focus-warn-bg)!important;color:var(--studio-warn)!important;border-color:color-mix(in srgb,var(--studio-warn) 35%,var(--line))!important}
+html body[data-wh-look=focus][data-theme] .topright #quickAdd,html body[data-wh-look=focus][data-theme] #content .primary:not(.danger):not(.return-match):not([aria-pressed=true]),html body[data-wh-look=focus][data-theme] :is(.modal,.wh-scan-dialog) .primary:not(.danger),html body[data-wh-look=focus][data-theme] #content .stock-export-menu>summary{
+ background:var(--focus-accent)!important;background-image:none!important;color:var(--focus-accent-text)!important;border:1px solid var(--focus-accent)!important;box-shadow:none!important;border-radius:10px!important;font-weight:700!important
+}
+html body[data-wh-look=focus][data-theme] :is(.topright #quickAdd,#content .primary:not(.danger):not(.return-match):not([aria-pressed=true]),.modal .primary):hover:not(:disabled){background:var(--focus-hover)!important;border-color:var(--focus-hover)!important;filter:none!important}
+html body[data-wh-look=focus][data-theme] :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus-accent)!important;outline-offset:2px!important}
+html body[data-wh-look=focus][data-theme] #content :is(input:not([type=checkbox]):not([type=radio]),select,textarea):focus{border-color:var(--focus-accent)!important;box-shadow:0 0 0 3px var(--focus-ring)!important}
+html body[data-wh-look=focus][data-theme] :is(input[type=checkbox],input[type=radio]){accent-color:var(--focus-accent)}
+html body[data-wh-look=focus][data-theme] #content button:disabled{opacity:.52!important;cursor:not-allowed!important;filter:none!important;transform:none!important}
+/* Surface hierarchy, tables and cards across all eleven modules. */
+html body[data-wh-look=focus][data-theme] #content{min-width:0}
+html body[data-wh-look=focus][data-theme] #content :is(.panel,.w91-dashboard-card,.w91-quickbar,.settings-primary,.stock-card,.count-report-panel,.kanban-task,.transfer-batch-evidence,.wh-daily){background:var(--surface)!important;background-image:none!important;border-color:var(--line)!important;color:var(--ink)!important;border-radius:15px!important;box-shadow:var(--shadow)!important}
+html body[data-wh-look=focus][data-theme] #content :is(.panel,.w91-dashboard-card,.settings-primary) :is(h2,h3,h4){color:var(--ink)!important;letter-spacing:-.3px}
+html body[data-wh-look=focus][data-theme] #content .panel h2{font-size:19px!important;line-height:1.45!important;font-weight:750!important}
+html body[data-wh-look=focus][data-theme] #content .panel h3{font-size:16px!important;line-height:1.45!important}
+html body[data-wh-look=focus][data-theme] #content .panel :is(.section-kicker,.panel-eyebrow,.six-kicker){color:var(--muted)!important;font-weight:650!important;letter-spacing:.75px!important}
+html body[data-wh-look=focus][data-theme] #content .panel :is(.note,.muted,small){color:var(--muted)!important}
+html body[data-wh-look=focus][data-theme] #content .panel label{color:var(--ink)!important}
+html body[data-wh-look=focus][data-theme] #content :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-color:var(--line)!important;color:var(--ink)!important;background-color:var(--surface)!important;border-radius:9px!important}
+html body[data-wh-look=focus][data-theme] #content :is(input,textarea)::placeholder{color:var(--muted)!important;opacity:.78!important}
+html body[data-wh-look=focus][data-theme] #content :is(.tablewrap,.transfer-simple-wrap){background:var(--surface)!important;border-color:var(--line)!important;border-radius:11px!important;box-shadow:none!important}
+html body[data-wh-look=focus][data-theme] #content .tablewrap th{background:var(--focus-neutral)!important;color:var(--ink)!important;border-color:var(--line)!important;font-size:12px!important;font-weight:700!important}
+html body[data-wh-look=focus][data-theme] #content .tablewrap td{border-color:var(--line)!important;color:var(--ink)}
+html body[data-wh-look=focus][data-theme] #content .tablewrap tbody tr:not([class]):nth-child(even){background:var(--focus-alt)!important}
+html body[data-wh-look=focus][data-theme] #content .tablewrap tbody tr:not([class]):hover{background:color-mix(in srgb,var(--focus-neutral) 78%,var(--surface))!important}
+html body[data-wh-look=focus][data-theme] #content :is(.transfer-summary>div,.transfer-three-numbers>div,.count-stats>span,.wh-metric,.six-metrics>div,.stat,.rfid-csv-totals>div,.six-health>div){background:var(--focus-neutral)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;border-radius:12px!important}
+html body[data-wh-look=focus][data-theme] #content :is(.transfer-summary>div,.transfer-three-numbers>div,.count-stats>span,.wh-metric,.six-metrics>div,.stat) :is(b,strong){color:var(--ink)!important;font-variant-numeric:tabular-nums}
+html body[data-wh-look=focus][data-theme] #content :is(.rfid-csv-total-em,.transfer-summary>div:last-child,.transfer-three-numbers>div:last-child){border-color:color-mix(in srgb,var(--focus-accent) 50%,var(--line))!important;background:var(--focus-soft)!important}
+html body[data-wh-look=focus][data-theme] #content .rfid-csv-total-em b{color:var(--focus-link)!important}
+html body[data-wh-look=focus][data-theme] #content :is(.wh-rfid-nav,.return-subtabs,.view-switch){background:var(--focus-neutral)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:5px!important;gap:5px!important}
+html body[data-wh-look=focus][data-theme] #content :is(.wh-rfid-nav,.return-subtabs,.view-switch) button{background:transparent!important;color:var(--muted)!important;border:1px solid transparent!important;border-radius:8px!important;box-shadow:none!important;font-weight:650!important}
+html body[data-wh-look=focus][data-theme] #content :is(.wh-rfid-nav,.return-subtabs,.view-switch) button:is([aria-pressed=true],.selected,.active,.primary){background:var(--surface)!important;color:var(--focus-link)!important;border:1px solid var(--line)!important;box-shadow:inset 0 -2px var(--focus-accent)!important;font-weight:750!important}
+html body[data-wh-look=focus][data-theme] #content :is(.wh-rfid-nav,.return-subtabs,.view-switch) button:hover{color:var(--focus-link)!important}
+html body[data-wh-look=focus][data-theme] #content a:not(.danger){color:var(--focus-link)!important;text-decoration-thickness:1px;text-underline-offset:3px}
+html body[data-wh-look=focus][data-theme] #content label.rfid-csv-variant:not(.is-stock-warning):not(.is-unavailable).is-picked{border-color:var(--focus-accent)!important;background:var(--focus-soft)!important}
+html body[data-wh-look=focus][data-theme] #content .rfid-csv-variant .rfid-csv-available strong{font-variant-numeric:tabular-nums}
+/* Dashboard focal area: navy gradient only here, coral restrained to the action. */
+html body[data-wh-look=focus][data-theme] #content .six-work{padding:0 18px 18px!important;border-radius:17px!important;overflow:hidden}
+html body[data-wh-look=focus][data-theme] #content .six-work:before{display:none!important}
+html body[data-wh-look=focus][data-theme] #content .six-work>.six-head{margin:0 -18px 16px!important;padding:18px 20px!important;background:radial-gradient(ellipse at 100% 100%,var(--focus-coral-glow),transparent 62%),linear-gradient(115deg,var(--focus-hero-deep),var(--focus-hero))!important;min-height:98px;color:#f7f9fc!important}
+html body[data-wh-look=focus][data-theme] #content .six-work>.six-head :is(h2,h3){font-size:23px!important;font-weight:750!important;color:#fff!important;margin:0 0 5px!important}
+html body[data-wh-look=focus][data-theme] #content .six-work>.six-head :is(.note,p,small){color:#d9e4f4!important}
+html body[data-wh-look=focus][data-theme] #content .six-work>.six-head>button{background:#ffffff12!important;color:#fff!important;border:1px solid #ffffff40!important;box-shadow:none!important;border-radius:10px!important}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:12px!important;min-width:0;min-height:116px;padding:13px!important;text-align:left}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button :is(span,small){color:var(--muted)!important;white-space:normal!important;overflow-wrap:anywhere}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button strong{font-size:31px!important;line-height:1.2!important;letter-spacing:-1px!important;color:var(--ink)!important}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button i{color:var(--muted)!important}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button:hover{transform:translateY(-2px);border-color:var(--focus-accent)!important;box-shadow:var(--shadow)!important}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button[data-six-work=transfers]{border-color:color-mix(in srgb,var(--focus-accent) 57%,var(--line))!important;background:var(--focus-soft)!important}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button[data-six-work=transfers] :is(strong,i){color:var(--focus-link)!important}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button[data-focus-state=missing] strong{color:var(--muted)!important}
+html body[data-wh-look=focus][data-theme] #content .six-workgrid button[data-focus-state=attention]:not([data-six-work=transfers]) strong{color:var(--studio-warn)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-metric{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;border-radius:13px!important}
+html body[data-wh-look=focus][data-theme] #content .w91-metric strong{color:var(--ink)!important;font-size:29px!important;font-variant-numeric:tabular-nums}
+html body[data-wh-look=focus][data-theme] #content .w91-dashboard :is(.w91-metric-label,small,.w91-chart-legend){color:var(--muted)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-dashboard :is(.w91-card-head strong,.w91-quickbar strong,.w91-chart-empty strong){color:var(--ink)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-metric-icon{background:var(--focus-neutral)!important;border-color:var(--line)!important;color:var(--muted)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-metric-icon.rose{background:var(--focus-bad-bg)!important;color:var(--studio-danger)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-metric-icon.amber{background:var(--focus-warn-bg)!important;color:var(--studio-warn)!important}
+html body[data-wh-look=focus][data-theme] #content :is(.w91-quickbar-actions,.w91-dashboard-foot) button{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html body[data-wh-look=focus][data-theme] #content .w91-quickbar-actions button[data-page=transfers]{background:var(--focus-accent)!important;color:var(--focus-accent-text)!important;border-color:var(--focus-accent)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-card-head button{color:var(--focus-link)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph line{stroke:var(--line)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph text{fill:var(--muted)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph [stroke="#10c99c"]{stroke:var(--focus-chart-a)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph [stroke="#00bfe4"]{stroke:var(--focus-chart-b)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph [fill="#10c99c"],html body[data-wh-look=focus][data-theme] #content .w91-chart-legend i.green{fill:var(--focus-chart-a)!important;background:var(--focus-chart-a)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph [fill="#00bfe4"],html body[data-wh-look=focus][data-theme] #content .w91-chart-legend i.cyan{fill:var(--focus-chart-b)!important;background:var(--focus-chart-b)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph #w91-grad-a stop{stop-color:var(--focus-chart-a)!important}
+html body[data-wh-look=focus][data-theme] #content .w91-graph #w91-grad-b stop{stop-color:var(--focus-chart-b)!important}
+/* Operational indicators are NOT decoration: distinct, accessible in both modes. */
+html body[data-wh-look=focus][data-theme] #content :is(.wh-attention,.studio-alert,.banner.warn){background:var(--focus-warn-bg)!important;color:var(--studio-warn)!important;border-color:var(--studio-warn)!important}
+html body[data-wh-look=focus][data-theme] #content :is(.wh-attention,.studio-alert,.banner.warn) :is(b,strong,small,span){color:var(--studio-warn)!important}
+html body[data-wh-look=focus][data-theme] #content :is(.badge.bad,.qty-danger,.wh-minus,.rfc-danger){color:var(--studio-danger)!important}
+html body[data-wh-look=focus][data-theme] #content :is(.badge.warn,.qty-warn,.wh-plus,.wh-held,.return-signal.warn,.six-warntext,.rfc-warn){color:var(--studio-warn)!important}
+html body[data-wh-look=focus][data-theme] #content :is(.badge.good,.qty-good,.wh-ok,.six-ok,.rfc-ok){color:var(--studio-ok)!important}
+html body[data-wh-look=focus][data-theme] #content .badge.bad{background:var(--focus-bad-bg)!important}
+html body[data-wh-look=focus][data-theme] #content .badge.warn{background:var(--focus-warn-bg)!important}
+html body[data-wh-look=focus][data-theme] #content .badge.good{background:var(--focus-ok-bg)!important}
+html body[data-wh-look=focus][data-theme] #content .badge.info{background:var(--focus-neutral)!important;color:var(--studio-info)!important}
+html body[data-wh-look=focus][data-theme] #content .rfid-csv-panel .rfc-alert{background:var(--focus-bad-bg)!important;border-color:var(--studio-danger)!important;color:var(--studio-danger)!important}
+html body[data-wh-look=focus][data-theme] #content .rfid-csv-panel .rfc-alert :is(b,small){color:var(--studio-danger)!important}
+html body[data-wh-look=focus][data-theme] #content label.rfid-csv-variant.is-stock-warning{background:var(--focus-bad-bg)!important;border-color:color-mix(in srgb,var(--studio-danger) 48%,var(--line))!important}
+html body[data-wh-look=focus][data-theme] #content .rfid-csv-panel input.rfc-quantity.rfc-danger{background:var(--focus-bad-bg)!important;border-color:var(--studio-danger)!important;color:var(--studio-danger)!important}
+html body[data-wh-look=focus][data-theme] #content .rfid-csv-panel input.rfc-quantity.rfc-warn{background:var(--focus-warn-bg)!important;border-color:var(--studio-warn)!important;color:var(--studio-warn)!important}
+/* Modals and mobile navigation share the same surfaces, never alter camera or print. */
+html body[data-wh-look=focus][data-theme] :is(.modal,.wh-quick-dialog,.wh-scan-dialog,.reminder-dock,.upload-dock,.more-menu){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:0 20px 60px #101a2b35!important;border-radius:16px!important}
+html body[data-wh-look=focus][data-theme] :is(.modal,.wh-scan-dialog,.wh-quick-dialog)::backdrop{background:#0c172b88!important}
+html body[data-wh-look=focus][data-theme] .footerline{color:var(--muted)!important}
+@media(max-width:1200px){html body[data-wh-look=focus][data-theme] #content .six-workgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:750px){
+ html body[data-wh-look=focus][data-theme] .app{display:block!important;padding-bottom:82px!important}
+ html body[data-wh-look=focus][data-theme] .app>aside.side{height:auto!important;position:relative!important;padding:8px 14px!important;border:0!important}
+ html body[data-wh-look=focus][data-theme] .side .logo{margin:0!important;padding:4px 0!important;border:0!important}
+ html body[data-wh-look=focus][data-theme] .side .logo-mark{width:35px!important;height:35px!important;font-size:18px!important}
+ html body[data-wh-look=focus][data-theme] .app>main.workspace{width:100%;min-width:0;padding:0 12px 18px!important}
+ html body[data-wh-look=focus][data-theme] .app>main.workspace>header.topbar{padding:13px 0!important;margin:0 0 12px!important;min-height:auto!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important}
+ html body[data-wh-look=focus][data-theme] .topbar .headline{flex:auto}
+ html body[data-wh-look=focus][data-theme] .topbar h1{font-size:25px!important}
+ html body[data-wh-look=focus][data-theme] .topbar .topright{justify-content:flex-start!important;width:100%!important}
+ html body[data-wh-look=focus][data-theme] #content .six-work{padding:0 12px 12px!important}
+ html body[data-wh-look=focus][data-theme] #content .six-work>.six-head{margin:0 -12px 12px!important;padding:15px!important;min-height:0!important}
+ html body[data-wh-look=focus][data-theme] #content .six-workgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ html body[data-wh-look=focus][data-theme] #content .six-workgrid button{min-height:108px;padding:11px!important}
+ html body[data-wh-look=focus][data-theme] #content .six-workgrid button strong{font-size:26px!important}
+ html body[data-wh-look=focus][data-theme] nav#mobileNav.mobile-nav{background:var(--focus-sidebar)!important;border-color:#ffffff22!important;box-shadow:0 -6px 22px #101a2b24!important;border-radius:15px 15px 0 0!important}
+ html body[data-wh-look=focus][data-theme] nav#mobileNav.mobile-nav button{background:transparent!important;color:var(--focus-side-text)!important;border:0!important;box-shadow:none!important}
+ html body[data-wh-look=focus][data-theme] nav#mobileNav.mobile-nav button.active{background:var(--focus-sidebar-sel)!important;color:#ffb199!important;border-radius:9px!important}
+ html body[data-wh-look=focus][data-theme] nav#mobileNav.mobile-nav button svg{color:inherit!important}
+}
+html body[data-wh-look=focus][data-six-motion=off] #content .six-workgrid button:hover{transform:none}
+@media(prefers-reduced-motion:reduce){html body[data-wh-look=focus] #content .six-workgrid button:hover{transform:none}}
+}
 </style>
 </head>
 <body>
 <div class="app"><aside class="side">
-  <div class="logo"><div class="logo-mark" style="background:linear-gradient(135deg,#059669,#14b8a6)!important;color:white!important">W</div><div><div class="logo-title">WorkHub<span class="brand-period">.</span></div><small>WAREHOUSE SUITE</small></div></div>
+  <div class="logo"><div class="logo-mark">W</div><div><div class="logo-title">WorkHub<span class="brand-period">.</span></div><small>WAREHOUSE SUITE</small></div></div>
   <button class="collapse-side" type="button" data-action="toggle-sidebar" aria-label="Thu gọn hoặc mở rộng menu">☰ <span>Thu gọn menu</span></button><nav class="navigation" id="nav" aria-label="Điều hướng chính"></nav>
   <div class="profile"><div class="avatar" id="avatar">T</div><div><strong id="profileName">Tài khoản cá nhân</strong><small id="profileEmail">Lưu trên thiết bị này</small></div></div>
 </aside><main class="workspace">
-  <header class="topbar"><div class="headline"><div class="overline" id="todayLabel">WORKHUB WMS <span class="ref-crumb">/</span> <strong>TRUNG TÂM VẬN HÀNH</strong></div><h1 id="pageTitle">Tổng quan</h1><p id="pageSub">Tác vụ kho · Công việc · Dữ liệu</p></div><div class="topright"><button class="wh-command" type="button" data-action="quick-open" title="Tìm nhanh chức năng · Ctrl+K" aria-label="Mở tìm nhanh">⌕ <span>Tìm nhanh...</span><kbd>⌘K</kbd></button><button class="wh-universal-scan" type="button" data-action="universal-scan" aria-label="Mở trung tâm quét barcode hoặc QR">▣ <span>Quét mã</span></button><button class="reminder-bell" type="button" data-action="reminder-open" aria-label="Xem nhắc việc"><span class="bell-glyph" aria-hidden="true">🔔</span> <span class="bell-label">Nhắc việc</span><span class="hidden" id="reminderCount">0</span></button><button class="ref-theme" type="button" data-action="theme" aria-label="Đổi giao diện sáng tối" title="Chuyển sáng / tối">☾</button><button class="cloud-pill warning" id="cloudTopStatus" data-action="cloud-connect" type="button" title="Bấm để kết nối Google ngay, không cần vào Cài đặt">↗ Kết nối Google</button><button class="primary" id="quickAdd" style="background:#059669!important;border-color:#059669!important;color:#ffffff!important" data-action="add" data-kind="tasks">+ Tạo công việc</button></div></header>
+  <header class="topbar"><div class="headline"><div class="overline" id="todayLabel">WORKHUB WMS <span class="ref-crumb">/</span> <strong>TRUNG TÂM VẬN HÀNH</strong></div><h1 id="pageTitle">Tổng quan</h1><p id="pageSub">Tác vụ kho · Công việc · Dữ liệu</p></div><div class="topright"><button class="wh-command" type="button" data-action="quick-open" title="Tìm nhanh chức năng · Ctrl+K" aria-label="Mở tìm nhanh">⌕ <span>Tìm nhanh...</span><kbd>⌘K</kbd></button><button class="wh-universal-scan" type="button" data-action="universal-scan" aria-label="Mở trung tâm quét barcode hoặc QR">▣ <span>Quét mã</span></button><button class="reminder-bell" type="button" data-action="reminder-open" aria-label="Xem nhắc việc"><span class="bell-glyph" aria-hidden="true">🔔</span> <span class="bell-label">Nhắc việc</span><span class="hidden" id="reminderCount">0</span></button><button class="ref-theme" type="button" data-action="theme" aria-label="Đổi giao diện sáng tối" title="Chuyển sáng / tối">☾</button><button class="cloud-pill warning" id="cloudTopStatus" data-action="cloud-connect" type="button" title="Bấm để kết nối Google ngay, không cần vào Cài đặt">↗ Kết nối Google</button><button class="primary" id="quickAdd" data-action="add" data-kind="tasks">+ Tạo công việc</button></div></header>
   <div id="globalBanner" class="banner warn">Chưa kết nối Google.</div>
   <div id="content"></div>
-  <div class="footerline">WorkHub 6.0 · Intelligent Workspace</div>
+  <div class="footerline">WorkHub 6.4 · Focus Workspace</div>
 </main></div>
 <div id="moreMenu" class="more-menu hidden" aria-label="Các mục WorkHub khác"><div class="more-menu-title">Đi đến</div><div class="more-menu-grid"><button data-page="count">Kiểm kho</button><button data-page="mistakes">Giao sai / PIC</button><button data-page="reports">Báo cáo</button><button data-page="settings">Cài đặt</button></div></div><nav id="mobileNav" class="mobile-nav" aria-label="Thanh điều hướng điện thoại"></nav>
 <dialog class="modal" id="modal"><div class="modalinner"><div class="modalhead"><h2 id="modalTitle">Thông tin</h2><button class="small" type="button" data-action="close-modal">✕</button></div><form id="editForm"><div id="modalFields" class="form-grid"></div><div class="modalfoot"><button class="danger" type="button" id="deleteBtn" data-action="delete-record">Xóa</button><div class="flex"><button type="button" data-action="close-modal">Hủy</button><button type="submit" class="primary">Lưu thông tin</button></div></div></form></div></dialog>
@@ -4261,13 +4443,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-review-go]
 
 // WorkHub 6.0: presentation and read-only analytics; no changes to OAuth or storage schema.
 const sixColors={dashboard:'#0d9488',tasks:'#6366f1',stock:'#2563eb',count:'#b77913',transfers:'#0284c7',returns:'#8b5cf6',mistakes:'#e34b65',chip:'#db2777',rfid:'#059669',reports:'#6366f1',settings:'#64748b'};
-const sixPref={accent:'module',density:'normal',motion:true,theme:'manual'};
+const sixPref={accent:'focus',density:'normal',motion:true,theme:'manual'};
 try{Object.assign(sixPref,JSON.parse(localStorage.getItem('wh6_visual')||'{}'))}catch{}
+// Switch to Focus once on upgrade; preserve theme, density and motion, then respect explicit appearance choices.
+try{if(localStorage.getItem('wh64_focus_migrated')!=='yes'){sixPref.accent='focus';localStorage.setItem('wh6_visual',JSON.stringify(sixPref));localStorage.setItem('wh64_focus_migrated','yes')}}catch{sixPref.accent='focus'}
 const sixMedia=matchMedia('(prefers-color-scheme: dark)');
-const sixApplyOld=applyUi;applyUi=function(){sixApplyOld();if(sixPref.theme==='auto')document.body.dataset.theme=sixMedia.matches?'dark':'light';document.body.dataset.sixPage=page;document.body.dataset.sixDensity=['compact','normal','comfort'].includes(sixPref.density)?sixPref.density:'normal';document.body.dataset.sixMotion=sixPref.motion?'on':'off';const c=sixPref.accent==='module'?sixColors[page]:/^#[0-9a-f]{6}$/i.test(sixPref.accent)?sixPref.accent:sixColors[page];document.body.style.setProperty('--six-accent',c||sixColors.dashboard)};
+const sixApplyOld=applyUi;applyUi=function(){sixApplyOld();if(sixPref.theme==='auto')document.body.dataset.theme=sixMedia.matches?'dark':'light';document.body.dataset.sixPage=page;document.body.dataset.sixDensity=['compact','normal','comfort'].includes(sixPref.density)?sixPref.density:'normal';document.body.dataset.sixMotion=sixPref.motion?'on':'off';const focus=sixPref.accent==='focus';document.body.dataset.whLook=focus?'focus':'classic';const c=focus?(document.body.dataset.theme==='dark'?'#ff967c':'#bd492f'):sixPref.accent==='module'?sixColors[page]:/^#[0-9a-f]{6}$/i.test(sixPref.accent)?sixPref.accent:sixColors[page];document.body.style.setProperty('--six-accent',c||sixColors.dashboard);if(focus)document.querySelector('meta[name="theme-color"]')?.setAttribute('content',document.body.dataset.theme==='dark'?'#101a2b':'#f2f4f7')};
 sixMedia.addEventListener('change',()=>{if(sixPref.theme==='auto')applyUi()});
 function sixSave(){try{localStorage.setItem('wh6_visual',JSON.stringify(sixPref))}catch{}applyUi()}
-function sixVisual(){return `<section class="panel six-panel"><div class="six-head"><div><span class="six-kicker">WORKHUB 6.0</span><h2>Không gian làm việc của bạn</h2><p class="note">Tùy chỉnh trên thiết bị này · không thay đổi dữ liệu nghiệp vụ.</p></div></div><div class="six-controls"><label>Chủ đề<select id="sixTheme"><option value="manual" ${sixPref.theme==='manual'?'selected':''}>Theo nút sáng / tối</option><option value="auto" ${sixPref.theme==='auto'?'selected':''}>Theo hệ thống</option></select></label><label>Màu nhận diện<select id="sixAccent">${[['module','Theo nghiệp vụ'],['#0d9488','Xanh ngọc'],['#6366f1','Indigo'],['#2563eb','Xanh dương'],['#8b5cf6','Tím'],['#db2777','Hồng']].map(([v,l])=>`<option value="${v}" ${sixPref.accent===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Mật độ<select id="sixDensity">${[['compact','Gọn'],['normal','Tiêu chuẩn'],['comfort','Thoáng']].map(([v,l])=>`<option value="${v}" ${sixPref.density===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Hiệu ứng<select id="sixMotion"><option value="on" ${sixPref.motion?'selected':''}>Bật</option><option value="off" ${!sixPref.motion?'selected':''}>Tắt</option></select></label></div></section>`}
+function sixVisual(){return `<section class="panel six-panel"><div class="six-head"><div><h2>Giao diện & bố cục</h2><p class="note">Tùy chỉnh trên thiết bị này · không thay đổi dữ liệu nghiệp vụ.</p></div></div><div class="six-controls"><label>Chủ đề<select id="sixTheme"><option value="manual" ${sixPref.theme==='manual'?'selected':''}>Theo nút sáng / tối</option><option value="auto" ${sixPref.theme==='auto'?'selected':''}>Theo hệ thống</option></select></label><label>Màu nhận diện<select id="sixAccent">${[['focus','Focus · Navy & cam san hô'],['module','Giao diện cũ · Theo nghiệp vụ'],['#0d9488','Xanh ngọc'],['#6366f1','Indigo'],['#2563eb','Xanh dương'],['#8b5cf6','Tím'],['#db2777','Hồng']].map(([v,l])=>`<option value="${v}" ${sixPref.accent===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Mật độ<select id="sixDensity">${[['compact','Gọn'],['normal','Tiêu chuẩn'],['comfort','Thoáng']].map(([v,l])=>`<option value="${v}" ${sixPref.density===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Hiệu ứng<select id="sixMotion"><option value="on" ${sixPref.motion?'selected':''}>Bật</option><option value="off" ${!sixPref.motion?'selected':''}>Tắt</option></select></label></div></section>`}
 function sixDay(v){const raw=String(v??'').trim();let y,m,d;const a=raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:\D|$)/),b=raw.match(/(?:^|\s)(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:\D|$)/);if(a){[,y,m,d]=a}else if(b){[,d,m,y]=b;if(y.length===2)y='20'+y}else return '';const t=new Date(Date.UTC(+y,+m-1,+d));return t.getUTCFullYear()===+y&&t.getUTCMonth()===+m-1&&t.getUTCDate()===+d?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''}
 const sixDateCols={Kho_NhanHang:0,CSKH_DoiTra:0,KeToan_Refund:1,'Giao sai thiếu':0};
 const sixFilters={};function sixFilter(n){return sixFilters[n]??={period:'all',day:today(),month:today().slice(0,7),year:today().slice(0,4),from:'',to:'',channel:'',status:'',q:''}}
@@ -4306,7 +4490,7 @@ function sixOpenOrder(id){if(!id)return;go('returns');if(page!=='returns')return
 function sixOpenReport(k,q=''){sixReportSource=k;sixReportPage=0;delete sixFilters['report:'+k];sixFilter('report:'+k).q=q;go('reports');if(page==='reports')sixRefreshReport()}
 function sixOpenRow(r){if(!r)return;if(r.order)return sixOpenOrder(r.id);if(r.stock){go('stock');if(page==='stock'){stockQuery=r.id;if($('stockSearch'))$('stockSearch').value=r.id;renderStockRows()}return}if(r.rfid){go('rfid');if(page==='rfid'){whRfidTab='recon';whRecon.q=r.id;whRecon.filter='all';render()}return}if(r.countKey){go('count');if(page==='count'){dateView('counts').mode='all';countBatch=r.countKey;render()}return}if(r.transferKey){go('transfers');if(page==='transfers'){[transferFrom,transferTo,transferRequestDate,transferBatch]=JSON.parse(r.transferKey);render()}return}if(r.localVideo){go('returns');if(page==='returns'){returnSub='video';ui.returnHistoryFilter=r.id;dateView('returns').mode='all';render()}}}
 function sixHealth(){const rows=[['Google cá nhân',cloudIsConnected()?'Đã đăng nhập':'Chưa đăng nhập',cloudIsConnected()],['Lưu trữ Google cá nhân',cloudIsReady()?'Đã cấu hình':'Chưa sẵn sàng / cần kiểm tra',cloudIsReady()],['Sheet công ty',studioReady()?'Đã kết nối':'Chưa kết nối',studioReady()],...flowNames.map(n=>[studioLabels[n],studio.failures[n]?'Lỗi · '+studio.failures[n]:studio.rows[n]?'Đã tải '+studio.rows[n].rows.length+' dòng':'Chưa tải',!!studio.rows[n]&&!studio.failures[n]]),['IndexedDB',db?'Đã mở cơ sở dữ liệu':'Chưa mở',!!db],['Tồn HRV',data.stock.length?(data.settings.stockUpdated||'Có dữ liệu, không rõ thời điểm'):'Chưa upload',!!data.stock.length],['RFID',reconSaved?'Có bản lưu trên thiết bị':'Chưa xác nhận bản lưu',!!reconSaved],['Excel / PDF',`${window.XLSX?'Excel đã nạp':'Excel nạp khi cần'} · ${window.pdfMake?'PDF đã nạp':'PDF nạp khi cần'}`,null]];return `<section class="panel six-panel"><div class="six-head"><div><h2>Sức khỏe hệ thống</h2><p class="note">Trạng thái hiện tại · không phải kiểm thử trực tiếp Drive, camera hoặc máy in.</p></div><button data-six-refresh>Kiểm tra nguồn công ty</button></div><div class="six-health">${rows.map(([l,s,ok])=>`<div><b>${esc(l)}</b><span class="${ok===true?'six-ok':ok===false?'six-warntext':''}">${esc(s)}</span></div>`).join('')}</div></section>`}
-function sixWork(){const ready=studioReady(),fresh=n=>ready&&!!studio.rows[n]&&!studio.failures[n];const kho=fresh('Kho_NhanHang')?new Set(flowRows('Kho_NhanHang').filter(r=>r[1]&&returnAlerts('Kho_NhanHang',r).some(x=>x[0]==='warn')).map(r=>studioNorm(r[1]))).size:null;const c=fresh('CSKH_DoiTra')?new Set(flowRows('CSKH_DoiTra').filter(r=>r[1]&&!cskhDone(r)&&studioNorm(r[12])==='KHO').map(r=>studioNorm(r[1]))).size:null;const groups=personalGroups().filter(r=>isOnlineWarehouse(r.from)&&prepStatus(r.key)!=='Đã soạn');const tasks=data.tasks.filter(r=>r.status!=='Hoàn thành');const late=tasks.filter(r=>r.due&&r.due<today()).length;const rf=whRecon.hrv?whRecon.rows.filter(r=>whDiff(r).d!==0&&whRecon.notes[r.sku]?.status!=='resolved').length:null;const stats=[['Kho cần đối chiếu',kho,'pending','#8b5cf6','Đơn có cảnh báo đã biết'],['CSKH chờ Kho',c,'CSKH_DoiTra','#a855f7','Đơn đang chờ bộ phận Kho'],['Phiếu ONL chưa soạn xong',groups.length,'transfers','#0284c7','Theo trạng thái soạn'],['Công việc chưa xong',tasks.length,'tasks','#6366f1',late+' việc quá hạn'],['RFID cần xem lại',rf,'rfid','#059669','Theo cặp file gần nhất']];return `<section class="panel six-panel six-work"><div class="six-head"><div><span class="six-kicker">ƯU TIÊN HÀNH ĐỘNG</span><h2>Việc cần xử lý</h2><p class="note">Tổng hợp trực tiếp, không tạo công việc trùng.${!fresh('Check đơn trả hàng')||!fresh('CSKH_DoiTra')?' · Chưa đủ nguồn đối chiếu':''}</p></div><button data-page="reports">Báo cáo & tra cứu ↗</button></div><div class="six-workgrid">${stats.map(([l,v,k,c,d])=>`<button data-six-work="${k}" style="--tile:${c}"><span>${l}</span><strong>${v===null?'—':number(v)}</strong><small>${d}</small><i>↗</i></button>`).join('')}</div></section>`}
+function sixWork(){const ready=studioReady(),fresh=n=>ready&&!!studio.rows[n]&&!studio.failures[n];const kho=fresh('Kho_NhanHang')?new Set(flowRows('Kho_NhanHang').filter(r=>r[1]&&returnAlerts('Kho_NhanHang',r).some(x=>x[0]==='warn')).map(r=>studioNorm(r[1]))).size:null;const c=fresh('CSKH_DoiTra')?new Set(flowRows('CSKH_DoiTra').filter(r=>r[1]&&!cskhDone(r)&&studioNorm(r[12])==='KHO').map(r=>studioNorm(r[1]))).size:null;const groups=personalGroups().filter(r=>isOnlineWarehouse(r.from)&&prepStatus(r.key)!=='Đã soạn');const tasks=data.tasks.filter(r=>r.status!=='Hoàn thành');const late=tasks.filter(r=>r.due&&r.due<today()).length;const rf=whRecon.hrv?whRecon.rows.filter(r=>whDiff(r).d!==0&&whRecon.notes[r.sku]?.status!=='resolved').length:null;const stats=[['Kho cần đối chiếu',kho,'pending','#8b5cf6','Đơn có cảnh báo đã biết'],['CSKH chờ Kho',c,'CSKH_DoiTra','#a855f7','Đơn đang chờ bộ phận Kho'],['Phiếu ONL chưa soạn xong',groups.length,'transfers','#0284c7','Theo trạng thái soạn'],['Công việc chưa xong',tasks.length,'tasks','#6366f1',late+' việc quá hạn'],['RFID cần xem lại',rf,'rfid','#059669','Theo cặp file gần nhất']];return `<section class="panel six-panel six-work"><div class="six-head"><div><h2>Việc cần xử lý</h2><p class="note">Tổng hợp trực tiếp, không tạo công việc trùng.${!fresh('Check đơn trả hàng')||!fresh('CSKH_DoiTra')?' · Chưa đủ nguồn đối chiếu':''}</p></div><button data-page="reports">Báo cáo & tra cứu ↗</button></div><div class="six-workgrid">${stats.map(([l,v,k,c,d])=>`<button data-six-work="${k}" data-focus-state="${v===null?'missing':v>0?'attention':'clear'}" style="--tile:${c}"><span>${l}</span><strong>${v===null?'—':number(v)}</strong><small>${d}</small><i>↗</i></button>`).join('')}</div></section>`}
 const sixOldRender=render;let sixLastPage='';render=function(){sixOldRender();applyUi();const root=$('content');if(page==='dashboard'){root.querySelector(':scope > .studio-company')?.remove();root.insertAdjacentHTML('afterbegin',sixWork())}if(page==='reports')root.querySelector(':scope > .studio-company')?.remove();if(page==='tasks')root.insertAdjacentHTML('afterbegin',sixWork());if(page==='settings')root.insertAdjacentHTML('afterbegin',sixVisual()+sixHealth());if(page!==sixLastPage){root.classList.remove('six-enter');void root.offsetWidth;root.classList.add('six-enter');sixLastPage=page}};
 const sixOldQuick=whQuickRender;let sixQuickRows=[];whQuickRender=function(){sixOldQuick();const q=String($('whQuickSearch')?.value||'').trim().toLowerCase();if(q.length<3)return;const out=[];for(const k of ['kho','cskh','check','refund','pic','video','stock','count','transfer','transferline','rfid']){const a=sixReportRows(k).filter(r=>[r.id,r.desc,r.detail].join(' ').toLowerCase().includes(q));if(a.length)out.push({k,count:a.length})}sixQuickRows=out;const el=$('whQuickResults');if(out.length)el.insertAdjacentHTML('afterbegin',`<p class="six-quicklabel">Kết quả nghiệp vụ</p>${out.map(({k,count})=>`<button data-six-quick="${k}"><span>${esc(sixSources[k])}</span><small>${number(count)} dòng ↗</small></button>`).join('')}`)};
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='sixTheme')sixPref.theme=t.value;else if(t.id==='sixAccent')sixPref.accent=t.value;else if(t.id==='sixDensity')sixPref.density=t.value;else if(t.id==='sixMotion')sixPref.motion=t.value==='on';else if(t.id==='sixReportSource'){sixReportSource=t.value;sixReportPage=0;sixRefreshReport();return}else if(t.dataset.sixFilter){const key=t.dataset.sixFilter;sixFilter(key)[t.dataset.sixField]=t.value;if(key.startsWith('report:')){sixReportPage=0;sixRefreshReport()}else{returnSheetPage=0;returnTabUpdate()}return}else return;sixSave()});
@@ -4429,7 +4613,7 @@ function rfidCsvSelected(){
  <div class="rfid-csv-totals" aria-live="polite"><div><small>Mã đã chọn</small><b>${number(codes.size)}</b></div><div><small>SKU / size đã chọn</small><b>${number(rows.length)}</b></div><div class="rfid-csv-total-em"><small>Tổng dòng / tem</small><b id="rfidCsvTotal">${number(stats.total)}</b></div></div>
  ${rows.length?`<div class="tablewrap rfid-csv-table"><table><thead><tr><th>Sản phẩm / SKU</th><th>Size</th><th style="text-align:right">Khả dụng</th><th>Số tem (sửa được)</th><th></th></tr></thead><tbody>${rows.map(r=>{const status=rfidCsvQtyStatus(r);return `<tr><td><b>${esc(r.product)}</b><small>${esc(r.sku)} · ${esc(r.variant)}</small></td><td>${esc(r.size||'—')}</td><td class="rfid-csv-count ${r.warning?'rfc-danger':''}">${Number.isSafeInteger(r.available)?number(r.available):'—'}${r.warning?`<small class="rfc-danger">${esc(r.warning)}</small>`:''}</td><td><input type="number" min="0" max="${RFID_CSV_MAX}" step="1" inputmode="numeric" class="rfc-quantity rfc-${status.tone}" data-rfc-qty="${r.id}" value="${esc(r.qty)}" placeholder="Nhập SL" aria-invalid="${!!status.invalid}" aria-label="Số tem ${esc(r.product)} size ${esc(r.size||r.variant)}" aria-describedby="rfcStatus_${r.id}"><small id="rfcStatus_${r.id}" class="rfc-qty-note rfc-${status.tone}">${esc(status.label)}</small></td><td><button class="small" data-rfc-remove="${r.id}" aria-label="Bỏ chọn ${esc(r.sku)}">×</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty"><b>Chưa chọn sản phẩm</b>Tích các size bên trên, danh sách tự cập nhật.</div>'}
  <div id="rfidCsvSelectedAlert" aria-live="polite">${rfidCsvSelectedAlert(stats)}</div>
- <div class="rfid-csv-footer"><div><b>CSV Nextwaves · 4 cột</b><small>Giá để trống · xuất theo số tem đã chỉnh · gộp vào 1 file.</small></div><button class="primary" id="rfidCsvExportBtn" data-rfc-export ${stats.valid?'':'disabled'}>↓ Tạo file CSV (${number(stats.total)})</button></div>`;
+ <div class="rfid-csv-footer"><div><b>4 cột · Mỗi tem một dòng</b><small>CSV để nhập Nextwaves. Excel (.xlsx) giữ nguyên toàn bộ chữ số SKU khi mở xem.</small></div><div class="flex rfc-export-actions"><button id="rfidXlsxExportBtn" data-rfc-xlsx ${stats.valid?'':'disabled'}>↓ Excel (.xlsx)</button><button class="primary" id="rfidCsvExportBtn" data-rfc-export ${stats.valid?'':'disabled'}>↓ CSV Nextwaves (${number(stats.total)})</button></div></div>`;
 }
 function rfidCsvUpdateQty(t){
  const s=rfidStockCsv,r=rfidCsvCatalog().byId.get(t.dataset.rfcQty);if(!r||r.error||!s.selection.has(r.id))return;
@@ -4439,7 +4623,8 @@ function rfidCsvUpdateQty(t){
  const note=$('rfcStatus_'+r.id);if(note){note.textContent=status.label;note.className='rfc-qty-note rfc-'+status.tone}
  const total=$('rfidCsvTotal');if(total)total.textContent=number(stats.total);
  const warning=$('rfidCsvSelectedAlert');if(warning)warning.innerHTML=rfidCsvSelectedAlert(stats);
- const btn=$('rfidCsvExportBtn');if(btn){btn.disabled=!stats.valid;btn.textContent='↓ Tạo file CSV ('+number(stats.total)+')'}
+ const btn=$('rfidCsvExportBtn');if(btn){btn.disabled=!stats.valid;btn.textContent='↓ CSV Nextwaves ('+number(stats.total)+')'}
+ const excel=$('rfidXlsxExportBtn');if(excel)excel.disabled=!stats.valid;
 }
 function rfidCsvRender(){
  const s=rfidStockCsv,wh=rfidCsvSyncSource();
@@ -4461,7 +4646,50 @@ function rfidCsvBuild(rows){
  }
  return '\uFEFF'+lines.join('\r\n')+'\r\n';
 }
-function rfidCsvExportAvailable(){
+/* Write a real, small-schema XLSX with inline text cells. No CDN or Excel formulas.
+   CSV remains exact for Nextwaves; XLSX makes long/zero-prefixed SKU visible in Excel. */
+function rfidXlsxText(v){
+ const s=String(v??'');
+ if(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/.test(s))throw Error('Dữ liệu có ký tự không hợp lệ cho Excel.');
+ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r/g,'&#13;');
+}
+function rfidXlsxZip(files){
+ const enc=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;
+ const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0});
+ const crc32=bytes=>{let c=0xFFFFFFFF;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+ for(const [name,content] of files){
+  const path=enc.encode(name),bytes=enc.encode(content),crc=crc32(bytes);
+  const local=new Uint8Array(30+path.length),l=new DataView(local.buffer);
+  l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(12,0x21,true);l.setUint32(14,crc,true);l.setUint32(18,bytes.length,true);l.setUint32(22,bytes.length,true);l.setUint16(26,path.length,true);local.set(path,30);
+  const item=new Uint8Array(46+path.length),c=new DataView(item.buffer);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,bytes.length,true);c.setUint32(24,bytes.length,true);c.setUint16(28,path.length,true);c.setUint32(42,offset,true);item.set(path,46);
+  parts.push(local,bytes);central.push(item);offset+=local.length+bytes.length;centralSize+=item.length;
+ }
+ const end=new Uint8Array(22),e=new DataView(end.buffer);
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+ return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function rfidXlsxBuild(rows){
+ const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',office='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+ const rowXml=(cells,i)=>'<row r="'+i+'">'+cells.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+i+'" t="inlineStr" s="'+(i===1?1:2)+'"><is><t xml:space="preserve">'+rfidXlsxText(v)+'</t></is></c>').join('')+'</row>';
+ const chunks=[rowXml(['price','productname','Size','code'],1)];let rowNumber=1;
+ for(const r of rows){
+  const n=Number(r.qty??r.available);if(!Number.isSafeInteger(n)||n<=0||rowNumber+n-1>RFID_CSV_MAX)throw Error('Số lượng vượt giới hạn hoặc không hợp lệ: '+r.sku);
+  const cells=[r.price??'',r.product,r.size,String(r.sku??'')];
+  for(let i=0;i<n;i++)chunks.push(rowXml(cells,++rowNumber));
+ }
+ const sheet=xml+'<worksheet xmlns="'+main+'"><dimension ref="A1:D'+rowNumber+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="65" customWidth="1"/><col min="3" max="3" width="12" customWidth="1"/><col min="4" max="4" width="28" style="2" customWidth="1"/></cols><sheetData>'+chunks.join('')+'</sheetData></worksheet>';
+ const styles=xml+'<styleSheet xmlns="'+main+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF087C67"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="49" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ return rfidXlsxZip([
+ ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+ ['_rels/.rels',xml+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+office+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',xml+'<workbook xmlns="'+main+'" xmlns:r="'+office+'"><bookViews><workbookView/></bookViews><sheets><sheet name="RFID" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels',xml+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+office+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+office+'/styles" Target="styles.xml"/></Relationships>'],
+ ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet]
+ ]);
+}
+
+function rfidCsvExportAvailable(format='csv'){
  try{
   const all=rfidCsvChosen(),stats=rfidCsvStats(all);
   if(stats.invalid.length)throw Error('Hãy sửa số lượng không hợp lệ trước khi xuất.');
@@ -4473,10 +4701,10 @@ function rfidCsvExportAvailable(){
    if(!confirm('Có '+stats.manual.length+' size vượt khả dụng hoặc chưa có dữ liệu tồn:\n'+details.join('\n')+(stats.manual.length>8?'\n…':'')+'\n\nXác nhận đã kiểm tra số lượng thực tế và muốn tiếp tục xuất?'))return;
   }
   const rows=all.filter(r=>rfidCsvNumber(r.qty)>0),total=stats.total;
-  const csv=rfidCsvBuild(rows),codes=[...new Set(rows.map(r=>r.code).filter(Boolean))].sort();
+  const file=format==='xlsx'?rfidXlsxBuild(rows):rfidCsvBuild(rows),codes=[...new Set(rows.map(r=>r.code).filter(Boolean))].sort();
   const suffix=codes.length&&codes.length<=8?codes.join('_'):'Nhieu_ma';
-  const name='RFID_'+suffix+'_'+new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'})+'.csv';
-  download(csv,name,'text/csv;charset=utf-8');toast('Đã tạo '+number(total)+' dòng tem, gộp '+number(rows.length)+' SKU vào 1 file.');
+  const name='RFID_'+suffix+'_'+new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'})+(format==='xlsx'?'.xlsx':'.csv');
+  download(file,name,format==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv;charset=utf-8');toast('Đã tạo '+number(total)+' dòng tem, gộp '+number(rows.length)+' SKU vào 1 file.');
  }catch(e){toast(e.message,true)}
 }
 document.addEventListener('input',e=>{if(e.target.id==='rfidCsvQuery'){rfidStockCsv.query=e.target.value;rfidCsvMatches()}else if(e.target.dataset.rfcQty!==undefined)rfidCsvUpdateQty(e.target)});
@@ -4493,6 +4721,7 @@ document.addEventListener('click',e=>{
  else if(b.hasAttribute('data-rfc-clear')){rfidStockCsv.selection.clear();rfidStockCsv.qty.clear();rfidCsvRefresh()}
  else if(b.hasAttribute('data-rfc-reset-qty')){for(const row of rfidCsvChosen())rfidStockCsv.qty.set(row.id,rfidCsvDefaultQty(row));rfidCsvRefresh()}
  else if(b.hasAttribute('data-rfc-export'))rfidCsvExportAvailable();
+ else if(b.hasAttribute('data-rfc-xlsx'))rfidCsvExportAvailable('xlsx');
 });
 // Render the new tab synchronously after standard page rendering — all other tabs unchanged.
 const rfidCsvOldRender=render;
