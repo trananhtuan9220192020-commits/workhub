@@ -2,7 +2,7 @@
 <html lang="vi" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133a34">
-<meta name="google" content="notranslate"><title>WorkHub 6.4 — Focus Workspace</title>
+<meta name="google" content="notranslate"><title>WorkHub 6.4.1 — Focus Workspace</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
@@ -1861,7 +1861,7 @@ html body[data-wh-look=focus][data-six-motion=off] #content .six-workgrid button
   <header class="topbar"><div class="headline"><div class="overline" id="todayLabel">WORKHUB WMS <span class="ref-crumb">/</span> <strong>TRUNG TÂM VẬN HÀNH</strong></div><h1 id="pageTitle">Tổng quan</h1><p id="pageSub">Tác vụ kho · Công việc · Dữ liệu</p></div><div class="topright"><button class="wh-command" type="button" data-action="quick-open" title="Tìm nhanh chức năng · Ctrl+K" aria-label="Mở tìm nhanh">⌕ <span>Tìm nhanh...</span><kbd>⌘K</kbd></button><button class="wh-universal-scan" type="button" data-action="universal-scan" aria-label="Mở trung tâm quét barcode hoặc QR">▣ <span>Quét mã</span></button><button class="reminder-bell" type="button" data-action="reminder-open" aria-label="Xem nhắc việc"><span class="bell-glyph" aria-hidden="true">🔔</span> <span class="bell-label">Nhắc việc</span><span class="hidden" id="reminderCount">0</span></button><button class="ref-theme" type="button" data-action="theme" aria-label="Đổi giao diện sáng tối" title="Chuyển sáng / tối">☾</button><button class="cloud-pill warning" id="cloudTopStatus" data-action="cloud-connect" type="button" title="Bấm để kết nối Google ngay, không cần vào Cài đặt">↗ Kết nối Google</button><button class="primary" id="quickAdd" data-action="add" data-kind="tasks">+ Tạo công việc</button></div></header>
   <div id="globalBanner" class="banner warn">Chưa kết nối Google.</div>
   <div id="content"></div>
-  <div class="footerline">WorkHub 6.4 · Focus Workspace</div>
+  <div class="footerline">WorkHub 6.4.1 · Focus Workspace</div>
 </main></div>
 <div id="moreMenu" class="more-menu hidden" aria-label="Các mục WorkHub khác"><div class="more-menu-title">Đi đến</div><div class="more-menu-grid"><button data-page="count">Kiểm kho</button><button data-page="mistakes">Giao sai / PIC</button><button data-page="reports">Báo cáo</button><button data-page="settings">Cài đặt</button></div></div><nav id="mobileNav" class="mobile-nav" aria-label="Thanh điều hướng điện thoại"></nav>
 <dialog class="modal" id="modal"><div class="modalinner"><div class="modalhead"><h2 id="modalTitle">Thông tin</h2><button class="small" type="button" data-action="close-modal">✕</button></div><form id="editForm"><div id="modalFields" class="form-grid"></div><div class="modalfoot"><button class="danger" type="button" id="deleteBtn" data-action="delete-record">Xóa</button><div class="flex"><button type="button" data-action="close-modal">Hủy</button><button type="submit" class="primary">Lưu thông tin</button></div></div></form></div></dialog>
@@ -2973,7 +2973,7 @@ async function transferRecordDispatch(){
   if(!qty)continue;
   const m=transferResolved(x),remain=transferTrackPending(x);
   if(!m.chosen)throw new Error('Mã '+x.code+'/'+x.size+' chưa xác định được SKU. Vui lòng chọn đúng SKU trước khi lưu.');
-  if(qty>remain)throw new Error('Số gửi '+qty+' vượt phần còn chờ '+remain+' của '+x.code+'/'+x.size+'.');
+  if(qty>remain)warnings.push(x.code+'/'+x.size+': ghi thêm '+qty+' SP vào lịch sử, vượt phần đề xuất còn lại '+remain+' SP');
   if(m.available!==null&&qty>m.available)warnings.push(x.code+'/'+x.size+': gửi '+qty+', khả dụng hệ thống '+m.available);
   const key=stockKey(x.from)+'|'+m.chosen.sku;alloc.set(key,(alloc.get(key)||0)+qty);
   updates.push({x,qty,sku:m.chosen.sku});
@@ -2981,7 +2981,7 @@ async function transferRecordDispatch(){
  if(!updates.length)throw new Error('Bạn chưa nhập số thực gửi. Hãy điền ít nhất một dòng, các dòng khác có thể để trống.');
  for(const [key,qty] of alloc){const matches=updates.filter(z=>stockKey(z.x.from)+'|'+z.sku===key);const available=transferResolved(matches[0].x).available;if(available!==null&&qty>available&&!warnings.some(w=>w.includes(matches[0].x.code+'/')))warnings.push(matches[0].x.code+': tổng gửi '+qty+' vượt khả dụng hệ thống '+available)}
  const total=updates.reduce((n,z)=>n+z.qty,0);
- const ask='Xác nhận lưu lịch sử ngày '+viDate(transferDispatchDate)+' · '+updates.length+' mã/size · '+total+' SP?'+(warnings.length?'\n\nCHÚ Ý: Số gửi khác số khả dụng trên hệ thống:\n'+warnings.slice(0,8).join('\n')+'\n\nBạn đã kiểm thực tế và vẫn muốn lưu?':'');
+ const ask='Xác nhận lưu lịch sử ngày '+viDate(transferDispatchDate)+' · '+updates.length+' mã/size · '+total+' SP?'+(warnings.length?'\n\nCHÚ Ý: Số gửi vượt đề xuất còn lại hoặc tồn khả dụng trên hệ thống:\n'+warnings.slice(0,8).join('\n')+'\n\nBạn đã kiểm thực tế và vẫn muốn lưu?':'');
  if(!confirm(ask))return;
  transferSaving=true;let savedLocally=false;
  const group='LCG-'+uid(),snap=updates.map(z=>({x:z.x,oldShipments:z.x.shipments,oldSent:z.x.sent,oldUpdated:z.x.updatedAt}));
@@ -3122,7 +3122,7 @@ async function transferPdf(dispatchOnly=false){
  }else{
   const batch=transferBatchRows();if(!batch.length)throw new Error('Hãy chọn kho, ngày đề xuất và phiếu trước.');
   from=batch[0].from;to=batch[0].to;requestDate=batch[0].date;code=transferAutoNumber(batch[0]);
-  const defaults=prepDefaults(batch);rows=batch.map(x=>({x,qty:prepValue(x,defaults),m:transferResolved(x)}));if(rows.some(r=>!/^\d+$/.test(String(r.qty))))throw new Error("Số thực gửi không hợp lệ");
+  const defaults=prepDefaults(batch);rows=batch.map(x=>({x,qty:prepQuantity(prepValue(x,defaults),x),m:transferResolved(x)}));
  }
  if(!rows.length)throw new Error('Phiếu không có sản phẩm để xuất.');
  total=rows.reduce((n,r)=>n+transferInt(r.x.proposed),0);
@@ -3181,7 +3181,7 @@ function transferOnInput(e){const t=e.target;
  if(t.id==='transferDispatchRef'){transferDispatchRef=t.value;return true}
  if(t.id==='transferPdfDispatch'){transferPdfDispatch=t.value;return true}
  if(t.id==='transferPrintRef'){transferPrintRef=t.value;return true}
- if(t.dataset.transferDraft){const q=t.value;if(q&&(!/^\d+$/.test(q)||Number(q)<0)){t.setCustomValidity('Nhập số nguyên từ 0 trở lên')}else t.setCustomValidity('');transferDrafts.set(t.dataset.transferDraft,q);smartTotal();return true}
+ if(t.dataset.transferDraft){const q=t.validity?.badInput?'INVALID':t.value;if(q&&(!/^\d+$/.test(q)||!Number.isSafeInteger(Number(q)))){t.setCustomValidity('Nhập số nguyên từ 0 trở lên')}else t.setCustomValidity('');transferDrafts.set(t.dataset.transferDraft,q);smartTotal();return true}
  if(t.dataset.transferSku){const x=(data.transfers||[]).find(v=>v.id===t.dataset.transferSku);if(x){x.resolvedSku=t.value;x.updatedAt=new Date().toISOString();transferPendingEdits=true;render()}return true}return false;
 }
 async function wh575ChangeHistory(mode){
@@ -4298,7 +4298,7 @@ document.addEventListener("toggle",e=>{const k=e.target.dataset?.liteFold;if(k){
 function smartPanel(){const groups=personalGroups(),key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);return `<section class="panel"><div class="panel-head"><h2>Soạn hàng thông minh</h2><span class="note">Giữ tồn trên trình duyệt này · không sửa HRV</span></div><div class="flex"><label>Ngân sách gửi / SKU (%)<input id="smartPct" type="number" min="0" max="100" value="${esc(smartState.pct)}"></label><button id="smartSuggest">Chọn 2 phiếu gần nhất cùng kho</button><button id="smartBuild" class="primary">So sánh / chia đều</button></div><div style="max-height:220px;overflow:auto;margin:12px 0">${groups.filter(g=>g.pending>0||smartState.holds[g.key]).map(g=>`<label style="display:flex;align-items:center;gap:8px;padding:5px"><input style="width:auto;min-height:0" type="checkbox" data-smart-select="${esc(g.key)}" ${smartState.selected.includes(g.key)?'checked':''} ${smartState.holds[g.key]?'disabled':''}>${esc(g.from)} → ${esc(g.to)} · ${esc(g.date)} · ${g.pending} SP ${smartState.holds[g.key]?' · ĐÃ SOẠN':''}</label>`).join('')}</div><div class="tablewrap"><table><thead><tr><th>Kho nhận</th><th>Mã / size</th><th>HRV</th><th>Đã giữ</th><th>Xin</th><th>Gợi ý</th></tr></thead><tbody>${smartPlan.map(r=>`<tr><td>${esc(r.x.to)}</td><td>${esc(r.x.code+'/'+r.x.size)}</td><td>${r.stock??'?'}</td><td>${r.k?smartHeld(r.k):'?'}</td><td>${transferTrackPending(r.x)}</td><td>${r.error?'Chọn SKU / tải tồn':r.qty}</td></tr>`).join('')}</tbody></table></div><div class="flex" style="margin-top:12px"><button id="smartApply">Điền gợi ý vào phiếu đang mở</button><button id="smartHold" class="primary" ${smartState.holds[key]?'disabled':''}>Đã soạn phiếu đang mở</button><b id="smartTotal"></b></div><p class="note">30% là ngân sách chung của các phiếu chưa đối soát, làm tròn xuống. Có thể sửa thực gửi. Chỉ giải phóng giữ tồn khi HRV đã trừ hoặc hàng đã trả lại kệ.</p>${Object.entries(smartState.holds).map(([k,h])=>`<div class="flex"><span>${esc(JSON.parse(k).join(' · '))} — giữ ${h.lines.reduce((n,z)=>n+z.qty,0)} SP</span><button data-smart-release="${esc(k)}">Đối soát / trả hàng</button><button data-smart-restore="${esc(k)}">Nạp lại số đã soạn</button></div>`).join('')}</section>`}
 function smartTotal(){const defaults=prepDefaults(transferBatchRows());const el=$('smartTotal');if(el)el.textContent='Tổng thực gửi: '+transferBatchRows().reduce((n,x)=>{const v=Number(prepValue(x,defaults));return n+(Number.isSafeInteger(v)&&v>0?v:0)},0)+' SP';const live=$('whLiveSent');if(live&&el)live.textContent=el.textContent.replace('Tổng thực gửi: ','')}
 document.addEventListener('change',e=>{try{const t=e.target;if(t.dataset.smartSelect){smartState.selected=smartState.selected.filter(k=>k!==t.dataset.smartSelect);if(t.checked)smartState.selected.push(t.dataset.smartSelect);smartPlan=[];smartSave()}if(t.id==='smartPct'){const n=Number(t.value);if(t.value===''||!Number.isInteger(n)||n<0||n>100)throw Error('Nhập tỷ lệ 0–100');smartState.pct=n;smartPlan=[];smartSave();render()}}catch(err){toast(err.message,true)}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(b.id==='smartSuggest'){const gs=personalGroups().filter(g=>g.from===transferFrom&&g.pending>0&&!smartState.holds[g.key]);smartState.selected=gs.slice(0,2).map(g=>g.key);smartSave();smartBuild();render()}if(b.id==='smartBuild'){smartBuild();render()}if(b.id==='smartApply'){smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key&&!r.error);if(!rows.length)throw Error('Chọn phiếu đang mở trong danh sách so sánh');if(!confirm('Thay số thực gửi của phiếu đang mở bằng gợi ý?'))return;transferDrafts.clear();for(const r of rows)transferDrafts.set(r.x.id,String(r.qty));render()}if(b.id==='smartHold'){if(smartState.holds[key])return;prepMaterialize();const lines=[];for(const x of transferBatchRows()){const raw=transferDrafts.get(x.id)??transferTrackSent(x),qty=Number(raw);if(!Number.isSafeInteger(qty)||qty<0||qty>transferInt(x.proposed))throw Error('Số thực gửi không hợp lệ');if(!qty)continue;const k=smartSku(x);if(!k)throw Error('Chưa xác định SKU');lines.push({id:x.id,k,qty})}for(const k of new Set(lines.map(z=>z.k))){const x=transferBatchRows().find(x=>smartSku(x)===k),m=transferResolved(x),q=lines.filter(z=>z.k===k).reduce((n,z)=>n+z.qty,0);if(m.available==null||q+smartHeld(k)>Number(m.available))throw Error('Vượt tồn khả dụng hoặc chưa tải tồn');if(q+smartHeld(k)>Math.floor(Number(m.available)*smartState.pct/100)&&!confirm('Vượt ngân sách giữ bán. Bạn vẫn muốn soạn?'))return}if(!confirm('Xác nhận đã lấy hàng thực tế?'))return;smartState.holds[key]={lines,at:new Date().toISOString()};delete smartState.active[key];smartSave();smartBuild();render()}if(b.dataset.smartRelease){if(!confirm('Chỉ xác nhận nếu HRV đã trừ đủ số hàng này hoặc đã trả toàn bộ hàng về kệ. Tiếp tục?'))return;smartState.closed[b.dataset.smartRelease]={total:smartState.holds[b.dataset.smartRelease].lines.reduce((n,z)=>n+z.qty,0)};delete smartState.holds[b.dataset.smartRelease];smartSave();smartBuild();render()}if(b.dataset.smartRestore){if(b.dataset.smartRestore!==key)throw Error('Mở đúng phiếu trước khi nạp');if(!confirm('Thay số thực gửi hiện tại?'))return;transferDrafts.clear();for(const z of smartState.holds[key].lines)transferDrafts.set(z.id,String(z.qty));render()}}catch(err){toast(err.message,true)}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(b.id==='smartSuggest'){const gs=personalGroups().filter(g=>g.from===transferFrom&&g.pending>0&&!smartState.holds[g.key]);smartState.selected=gs.slice(0,2).map(g=>g.key);smartSave();smartBuild();render()}if(b.id==='smartBuild'){smartBuild();render()}if(b.id==='smartApply'){smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key&&!r.error);if(!rows.length)throw Error('Chọn phiếu đang mở trong danh sách so sánh');if(!confirm('Thay số thực gửi của phiếu đang mở bằng gợi ý?'))return;transferDrafts.clear();for(const r of rows)transferDrafts.set(r.x.id,String(r.qty));render()}if(b.id==='smartHold'){prepConfirmHold(key)}if(b.dataset.smartRelease){if(!confirm('Chỉ xác nhận nếu HRV đã trừ đủ số hàng này hoặc đã trả toàn bộ hàng về kệ. Tiếp tục?'))return;smartState.closed[b.dataset.smartRelease]={total:smartState.holds[b.dataset.smartRelease].lines.reduce((n,z)=>n+z.qty,0)};delete smartState.holds[b.dataset.smartRelease];smartSave();smartBuild();render()}if(b.dataset.smartRestore){if(b.dataset.smartRestore!==key)throw Error('Mở đúng phiếu trước khi nạp');if(!confirm('Thay số thực gửi hiện tại?'))return;transferDrafts.clear();for(const z of smartState.holds[key].lines)transferDrafts.set(z.id,String(z.qty));render()}}catch(err){toast(err.message,true)}});
 const smartObserver=new MutationObserver(()=>{if($('smartTotal')&&!$('smartTotal').textContent)smartTotal()});smartObserver.observe($('content'),{childList:true});
 
 
@@ -4313,8 +4313,46 @@ function savePrepDraft(){const k=currentPrepKey();if(smartState.active[k]){smart
 function loadPrepDraft(k){for(const [id,v] of smartState.active[k]?.draft||[])transferDrafts.set(id,v)}
 function prepDefaults(batch){const out=new Map();if(!batch.length||!isOnlineWarehouse(batch[0].from)||prepStatus(smartKey(batch[0]))==='Đã soạn'||batch.some(x=>transferTrackSent(x)>0||x.sourceSentPresent===true))return out;const left=new Map();for(const x of batch){const k=smartSku(x),m=transferResolved(x);if(!k||m.available==null||!Number.isFinite(Number(m.available)))continue;if(!left.has(k))left.set(k,Math.max(0,Math.floor(Number(m.available)*.3)-smartHeld(k,smartKey(x))));const q=Math.min(left.get(k),transferInt(x.proposed));out.set(x.id,q);left.set(k,left.get(k)-q)}return out}
 function prepValue(x,defaults){if(transferDrafts.has(x.id))return transferDrafts.get(x.id);const h=smartState.holds[smartKey(x)];if(h)return String(h.lines.find(z=>z.id===x.id)?.qty??0);return String(defaults.get(x.id)??transferTrackSent(x))}
+function prepQuantity(raw,x){
+ const v=String(raw??'').trim(),label=x.code+'/'+x.size;
+ if(v==='')return 0;
+ if(!/^\d+$/.test(v)||!Number.isSafeInteger(Number(v)))throw Error('Số thực gửi không hợp lệ tại '+label+'. Nhập số nguyên từ 0 trở lên.');
+ return Number(v);
+}
+function prepConfirmHold(key){
+ if(prepStatus(key)==='Đã soạn')return;
+ const batch=transferBatchRows();
+ if(!batch.length)throw Error('Hãy chọn phiếu cần soạn.');
+ const defaults=prepDefaults(batch),lines=[],bySku=new Map(),warnings=[],values=new Map();
+ for(const x of batch){
+  const qty=prepQuantity(prepValue(x,defaults),x),label=x.code+'/'+x.size,proposed=transferInt(x.proposed);
+  values.set(x.id,String(qty));
+  if(qty>proposed)warnings.push(label+': thực gửi '+qty+', đề xuất '+proposed+' (vượt '+(qty-proposed)+' SP)');
+  if(!qty)continue;
+  const m=transferResolved(x),k=smartSku(x);
+  if(!k)throw Error(label+': chưa xác định được SKU. Chọn đúng SKU trước khi xác nhận.');
+  if(m.available==null||m.available===''||!Number.isFinite(Number(m.available)))throw Error(label+': chưa có tồn khả dụng HRV. Hãy cập nhật file tồn trước khi xác nhận.');
+  lines.push({id:x.id,k,qty});
+  const group=bySku.get(k)||{label,qty:0,available:Number(m.available)};
+  group.qty+=qty;group.available=Math.min(group.available,Number(m.available));bySku.set(k,group);
+ }
+ for(const [k,g] of bySku){
+  const held=smartHeld(k,key),left=Math.max(0,g.available-held);
+  if(g.qty>left)throw Error(g.label+': thực gửi '+g.qty+' SP, chỉ còn '+left+' SP khả dụng sau khi trừ '+held+' SP đã soạn phiếu khác (HRV: '+g.available+'). Kiểm tra lại số lượng hoặc cập nhật tồn.');
+  if(g.qty+held>Math.floor(g.available*smartState.pct/100))warnings.push(g.label+': vượt mức gợi ý '+smartState.pct+'% tồn.');
+ }
+ const total=lines.reduce((n,z)=>n+z.qty,0);
+ const detail=warnings.length?'\n\nLưu ý:\n'+warnings.slice(0,12).join('\n')+(warnings.length>12?'\n… và '+(warnings.length-12)+' lưu ý khác.':''):'';
+ if(!confirm('Xác nhận đã soạn '+total+' SP cho phiếu này?'+(total===0?'\nPhiếu sẽ được đánh dấu đã soạn với 0 SP.':'')+detail+'\n\nLưu theo số lượng thực tế bạn đã nhập.'))return;
+ const previousActive=smartState.active[key];
+ smartState.holds[key]={lines,at:new Date().toISOString()};
+ delete smartState.active[key];
+ try{smartSave()}catch(err){delete smartState.holds[key];if(previousActive)smartState.active[key]=previousActive;throw Error('Không lưu được trạng thái Đã soạn trên thiết bị: '+err.message)}
+ for(const [id,value] of values)transferDrafts.set(id,value);
+ smartBuild();render();toast('Đã soạn '+total+' SP theo số thực gửi.');
+}
 function prepMaterialize(){const batch=transferBatchRows(),defaults=prepDefaults(batch);for(const x of batch)if(!transferDrafts.has(x.id)&&defaults.has(x.id))transferDrafts.set(x.id,String(defaults.get(x.id)))}
-function simplePrepPanel(){const key=currentPrepKey(),h=smartState.holds[key],done=prepStatus(key)==='Đã soạn',gs=personalGroups().filter(g=>g.from===transferFrom&&prepStatus(g.key)!=='Đã soạn'&&g.key!==key);return `<section class="panel"><div class="flex"><b id="smartTotal"></b><button id="prepStart" ${done||!transferBatchRows().length?'disabled':''}>${smartState.active[key]?'Đang soạn':'Bắt đầu soạn'}</button><button id="smartHold" class="primary" ${done||!transferBatchRows().length?'disabled':''}>${done?'✓ Đã soạn':'Đã soạn'}</button></div>${Object.entries(smartState.holds).map(([k,v])=>`<div class="flex"><small>${esc(JSON.parse(k).slice(1,3).join(' · '))}: giữ ${v.lines.reduce((n,z)=>n+z.qty,0)} SP</small><button data-smart-release="${esc(k)}">HRV đã trừ / trả hàng</button></div>`).join('')}</section>`}
+function simplePrepPanel(){const key=currentPrepKey(),h=smartState.holds[key],done=prepStatus(key)==='Đã soạn',gs=personalGroups().filter(g=>g.from===transferFrom&&prepStatus(g.key)!=='Đã soạn'&&g.key!==key);return `<section class="panel"><div class="flex"><b id="smartTotal"></b><button id="prepStart" ${done||!transferBatchRows().length?'disabled':''}>${smartState.active[key]?'Đang soạn':'Bắt đầu soạn'}</button><button id="smartHold" class="primary" ${done||!transferBatchRows().length?'disabled':''}>${done?'✓ Đã soạn':'Đã soạn'}</button></div><p class="note">Số thực gửi có thể lớn hoặc nhỏ hơn đề xuất (kể cả 0). WorkHub chỉ cảnh báo khi vượt đề xuất hoặc mức gợi ý, đồng thời kiểm tra tồn còn lại.</p>${Object.entries(smartState.holds).map(([k,v])=>`<div class="flex"><small>${esc(JSON.parse(k).slice(1,3).join(' · '))}: giữ ${v.lines.reduce((n,z)=>n+z.qty,0)} SP</small><button data-smart-release="${esc(k)}">HRV đã trừ / trả hàng</button></div>`).join('')}</section>`}
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id==='prepStart'){smartState.active[currentPrepKey()] ||= {draft:[]};savePrepDraft();render()}});
 document.addEventListener('input',e=>{if(e.target.dataset.transferDraft)savePrepDraft()});
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='simpleFill')return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(!transferBatchRows().length||smartState.holds[key])return;smartState.pct=30;smartState.selected=[key,...smartState.selected.filter(k=>k!==key&&JSON.parse(k)[0]===transferFrom&&!smartState.holds[k])];smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key);if(!rows.length)throw Error('Không có hàng cần soạn');if(transferDrafts.size&&!confirm('Thay số thực gửi bằng gợi ý 30%?'))return;transferDrafts.clear();for(const r of rows)if(!r.error)transferDrafts.set(r.x.id,String(r.qty));smartSave();render();if(rows.some(r=>r.error))toast('Một số mã chưa xác định được tồn hoặc SKU; hãy nhập thủ công.',true)}catch(err){toast(err.message,true)}});
