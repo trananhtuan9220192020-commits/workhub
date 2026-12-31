@@ -2,7 +2,7 @@
 <html lang="vi" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133a34">
-<meta name="google" content="notranslate"><title>WorkHub 6.4 — Focus Workspace</title>
+<meta name="google" content="notranslate"><title>WorkHub 6.5 — File Transfer Workspace</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
@@ -819,6 +819,19 @@ body[data-theme=dark] .rfid-csv-available strong{color:#5bd8b5}body[data-theme=d
 .rfid-csv-table table{min-width:480px!important;table-layout:auto!important}.rfid-csv-table td small{display:block;white-space:normal}.rfid-csv-table td{white-space:normal!important;overflow-wrap:anywhere}.rfid-csv-count{text-align:right;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .rfid-csv-footer{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.rfid-csv-footer small{display:block}.rfid-csv-footer button{white-space:normal;max-width:100%}
 @media(max-width:620px){.rfid-csv-filters{grid-template-columns:1fr}.rfid-csv-totals{gap:6px}.rfid-csv-totals>div{padding:9px}.rfid-csv-footer button{width:100%}}
+
+
+/* WorkHub 6.5: compact transfer import */
+.transfer-file-panel .panel-head {margin-bottom:12px}
+.transfer-file-controls {display:grid;grid-template-columns:minmax(200px,2fr) minmax(170px,1fr) auto;gap:12px;align-items:end}
+.transfer-file-controls label {min-width:0}
+.transfer-file-controls input[type=file] {width:100%;max-width:100%}
+.transfer-file-controls button {white-space:nowrap}
+.transfer-import-report {border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel)}
+.transfer-import-report ul {margin:8px 0;padding-left:20px;overflow-wrap:anywhere}
+.transfer-file-options {display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.transfer-prep-table td small.note {display:block;font-size:11px;margin-top:4px}
+@media(max-width:760px){.transfer-file-controls{grid-template-columns:1fr}.transfer-file-controls button{width:100%}}
 
 </style>
 <style>
@@ -1965,7 +1978,7 @@ html body[data-wh-look=focus][data-theme]:not(#_):not(#__) #mobileNav>:nth-child
   <header class="topbar"><div class="headline"><div class="overline" id="todayLabel">WORKHUB WMS <span class="ref-crumb">/</span> <strong>TRUNG TÂM VẬN HÀNH</strong></div><h1 id="pageTitle">Tổng quan</h1><p id="pageSub">Tác vụ kho · Công việc · Dữ liệu</p></div><div class="topright"><button class="wh-command" type="button" data-action="quick-open" title="Tìm nhanh chức năng · Ctrl+K" aria-label="Mở tìm nhanh">⌕ <span>Tìm nhanh...</span><kbd>⌘K</kbd></button><button class="wh-universal-scan" type="button" data-action="universal-scan" aria-label="Mở trung tâm quét barcode hoặc QR">▣ <span>Quét mã</span></button><button class="reminder-bell" type="button" data-action="reminder-open" aria-label="Xem nhắc việc"><span class="bell-glyph" aria-hidden="true">🔔</span> <span class="bell-label">Nhắc việc</span><span class="hidden" id="reminderCount">0</span></button><button class="ref-theme" type="button" data-action="theme" aria-label="Đổi giao diện sáng tối" title="Chuyển sáng / tối">☾</button><button class="cloud-pill warning" id="cloudTopStatus" data-action="cloud-connect" type="button" title="Bấm để kết nối Google ngay, không cần vào Cài đặt">↗ Kết nối Google</button><button class="primary" id="quickAdd" data-action="add" data-kind="tasks">+ Tạo công việc</button></div></header>
   <div id="globalBanner" class="banner warn">Chưa kết nối Google.</div>
   <div id="content"></div>
-  <div class="footerline">WorkHub 6.4 · Focus Workspace</div>
+  <div class="footerline">WorkHub 6.5 · File Transfer Workspace</div>
 </main></div>
 <div id="moreMenu" class="more-menu hidden" aria-label="Các mục WorkHub khác"><div class="more-menu-title">Đi đến</div><div class="more-menu-grid"><button data-page="count">Kiểm kho</button><button data-page="mistakes">Giao sai / PIC</button><button data-page="reports">Báo cáo</button><button data-page="settings">Cài đặt</button></div></div><nav id="mobileNav" class="mobile-nav" aria-label="Thanh điều hướng điện thoại"></nav>
 <dialog class="modal" id="modal"><div class="modalinner"><div class="modalhead"><h2 id="modalTitle">Thông tin</h2><button class="small" type="button" data-action="close-modal">✕</button></div><form id="editForm"><div id="modalFields" class="form-grid"></div><div class="modalfoot"><button class="danger" type="button" id="deleteBtn" data-action="delete-record">Xóa</button><div class="flex"><button type="button" data-action="close-modal">Hủy</button><button type="submit" class="primary">Lưu thông tin</button></div></div></form></div></dialog>
@@ -2610,8 +2623,8 @@ function transferShipmentEntries(x){return transferAllShipmentEntries(x).filter(
 function transferEntriesWithLegacy(x){const entries=transferShipmentEntries(x);if(!entries.length&&transferInt(x.sent)>0)return [{id:'legacy-'+x.id,group:'legacy-'+x.batch,date:x.date||'',qty:transferInt(x.sent),legacy:true,note:'Số đã lưu trước 5.7.5, cần đối soát'}];return entries}
 function transferSentTotal(x){return transferEntriesWithLegacy(x).reduce((n,v)=>n+transferInt(v.qty),0)}
 // File nguồn Google Sheets là nơi xác nhận SỐ GỬI hiện tại; lịch sử WorkHub chỉ dùng cho phiếu cũ.
-function transferSourceIsSheet(){return (data.settings.transferSourceKind==='sheet'||(!data.settings.transferSourceKind&&!!data.settings.transferSourceSheetId))&&!!(data.settings.transferSourceSheetId||data.settings.transferSourceId)}
-function transferCurrentSent(x){return (x.sourceRow&&(data.settings.transferSourceId||data.settings.transferSourceSheetId))?transferInt(x.sourceSent):Math.max(transferInt(x.sourceSent),transferSentTotal(x))}
+function transferSourceIsSheet(){return false} // 6.5: external request source disconnected.
+function transferCurrentSent(x){return Math.max(transferInt(x.sourceSent),transferSentTotal(x))}
 function transferPending(x){return Math.max(0,transferInt(x.proposed)-transferCurrentSent(x))}
 function transferAllWarehouseChoices(){return [...new Set((data.transfers||[]).flatMap(x=>[x.from,x.to]).filter(Boolean))].sort((a,b)=>isOnlineWarehouse(a)?-1:isOnlineWarehouse(b)?1:a.localeCompare(b,'vi'))}
 function transferRoutes(){const all=(data.transfers||[]);const origins=[...new Set(all.map(x=>x.from).filter(Boolean))].sort((a,b)=>isOnlineWarehouse(a)?-1:isOnlineWarehouse(b)?1:a.localeCompare(b,'vi'));if(transferFrom==='__init'||(transferFrom&&!origins.includes(transferFrom)))transferFrom=origins.find(isOnlineWarehouse)||origins[0]||'';
@@ -2647,7 +2660,7 @@ function transferIndexedStock(){
   warehouses.add(wh);codes.add(wh+'|'+code);
   const key=wh+'|'+code+'|'+size;let map=index.get(key);if(!map){map=new Map();index.set(key,map)}
   const v=map.get(sku)||{sku,available:0,product:x.product,variant:x.variant,barcode:x.barcode,rows:0};
-  v.available+=Math.max(0,Number(x.available)||0);v.rows++;map.set(sku,v);
+  if(x.available===null||x.available===undefined||String(x.available).trim()===''||!Number.isFinite(Number(x.available)))v.available=null;else if(v.available!==null)v.available+=Math.max(0,Number(x.available));v.rows++;map.set(sku,v);
  }
  index.warehouses=warehouses;index.codes=codes;
  transferStockIndex=index;transferStockSnapshot=data.stock;return index;
@@ -2664,15 +2677,20 @@ function transferMatchStatus(item,choices){
  return index.codes.has(warehouse+'|'+item.code)?'Không có size ở kho xuất':'Không tìm thấy mã ở kho xuất';
 }
 function transferResolved(item){
- const choices=transferStockMatches(item),selected=item.resolvedSku?choices.find(x=>x.sku===item.resolvedSku):null;
+ const choices=transferStockMatches(item);
+ if(transferAppInfo(item)){
+  const chosen=choices.find(x=>x.sku===String(item.sourceSku||'').trim())||null;
+  return {choices:chosen?[chosen]:[],chosen,available:chosen?chosen.available:null,status:chosen?(chosen.available===null?'Chưa có khả dụng HRV':'OK'):(choices.length?'SKU file không khớp HRV':transferMatchStatus(item,choices))};
+ }
+ const selected=item.resolvedSku?choices.find(x=>x.sku===item.resolvedSku):null;
  const chosen=selected||(choices.length===1?choices[0]:null);
- return {choices,chosen,available:chosen?chosen.available:null,status:chosen?'OK':transferMatchStatus(item,choices)};
+ return {choices,chosen,available:chosen?chosen.available:null,status:chosen?(chosen.available===null?'Chưa có khả dụng HRV':'OK'):transferMatchStatus(item,choices)};
 }
 function transferTotals(rows){const t={proposed:0,sent:0,pending:0,issues:0};for(const x of rows){t.proposed+=transferInt(x.proposed);t.sent+=transferTrackSent(x);t.pending+=transferPending(x);const v=transferResolved(x);if(!v.chosen||transferTrackSent(x)>x.proposed)t.issues++}return t}
 function transferOpt(list,sel,formatter=(v)=>v){return list.map(x=>`<option value="${esc(x)}" ${x===sel?'selected':''}>${esc(formatter(x))}</option>`).join('')}
 function transferHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase().padStart(6,'0').slice(0,6)}
 function transferShortPlace(v){if(isOnlineWarehouse(v))return 'ONL';const tokens=stockKey(v).replace(/^KHO /,'').split(' ').filter(Boolean);return (tokens.map(x=>x[0]).join('')||'CH').slice(0,4)}
-function transferAutoNumber(row,dispatch){const date=(dispatch?.date||row.date||today()).replace(/-/g,'');const route=transferShortPlace(row.from)+'-'+transferShortPlace(row.to);const key=[row.batch,row.date,row.from,row.to,dispatch?.id||'REQUEST'].join('|');return 'LC-'+date+'-'+route+'-'+transferHash(key)}
+function transferAutoNumber(row,dispatch){if(!dispatch&&transferAppInfo(row))return row.batch;const date=(dispatch?.date||row.date||today()).replace(/-/g,'');const route=transferShortPlace(row.from)+'-'+transferShortPlace(row.to);const key=[row.batch,row.date,row.from,row.to,dispatch?.id||'REQUEST'].join('|');return 'LC-'+date+'-'+route+'-'+transferHash(key)}
 function transferTrackSent(x){return transferCurrentSent(x)}
 function transferTrackPending(x){return transferPending(x)}
 // Neo Minimal · Hình phiếu giấy, gắn theo MÃ NHÓM LẦN GỬI (không phải mã đề xuất).
@@ -2937,25 +2955,25 @@ function renderTransfers(){
  const {origins,availableTos,dates,batches}=transferRoutes();
  const batch=transferBatchRows(),duplicateKeys=transferDuplicateKeys(batch),defaults=prepDefaults(batch);
  if(!transferDispatchDate)transferDispatchDate=today();
- const linked=!!(data.settings.transferSourceId||data.settings.transferSourceSheetId),url=data.settings.transferSourceUrl||'';
  const prop=batch.reduce((n,x)=>n+transferInt(x.proposed),0),sent=batch.reduce((n,x)=>n+transferTrackSent(x),0);
  const ref=batch.length?transferAutoNumber(batch[0]):'';
- return `<div class="transfer-workspace transfer-v574">${personalTransferPanel()}${simplePrepPanel()}
+ return `<div class="transfer-workspace transfer-v574">${transferFileImportPanel()}${personalTransferPanel()}${simplePrepPanel()}
  <section class="panel transfer-simple-hero"><div class="panel-head"><div><span class="panel-eyebrow">LUÂN CHUYỂN ONLINE ↔ CỬA HÀNG</span><h2>Luân chuyển hàng</h2></div><span class="badge info">${number((data.transfers||[]).length)} mã đề xuất</span></div>
  
  <div class="transfer-selector-grid"><label>Kho xuất<select id="transferFrom">${transferOpt(origins,transferFrom)}</select></label><label>Kho nhận<select id="transferTo">${transferOpt(availableTos,transferTo)}</select></label><label>Ngày đề xuất<select id="transferRequestDate">${transferOpt(dates,transferRequestDate,viDate)}</select></label><label>Phiếu / Nhóm đề xuất<select id="transferBatch">${transferOpt(batches,transferBatch,v=>v.startsWith('TAM-')?'Đề xuất ngày '+viDate(transferRequestDate):v)}</select></label></div>
- <div class="transfer-source-line"><span class="transfer-dot ${linked?'active':''}"></span><span>${linked?'<b class="transfer-source-kind">'+(transferSourceIsSheet()?'Google Sheets · đọc/ghi 2 chiều · v9.3':'Excel/Drive · chỉ đọc')+'</b> · ':''}${linked?esc(transferSourceStatus||'Tự đọc thay đổi mỗi 30 giây'):'Chưa liên kết nguồn luân chuyển'}</span><button type="button" class="small" data-action="transfer-refresh" ${!linked||transferSourceBusy?'disabled':''}>↻ Cập nhật từ Sheet</button><details class="transfer-source-settings"><summary>Thiết lập nguồn (chỉ làm một lần)</summary><div class="transfer-source-settings-inner"><p class="note">Google Sheet nguồn: đọc/ghi hai chiều cột K (Số lượng gửi). Cột L (thực nhận) giữ nguyên. File Excel trên Drive chỉ hỗ trợ đọc.</p><input id="transferSourceUrl" placeholder="Link Google Sheets / Excel trên Drive" value="${esc(url)}"><div class="flex"><button type="button" class="small" data-action="transfer-link">Liên kết nguồn</button><button type="button" class="small" data-action="transfer-source-auth">Cấp quyền đọc Excel Drive</button></div><details><summary>Nhập Excel thủ công (dự phòng)</summary><div class="transfer-import"><input id="transferFile" type="file" accept=".xlsx,.xls,.csv"><button type="button" class="small" data-action="transfer-import">Nhập file</button></div></details></div></details></div>${linked&&!transferSourceIsSheet()?'<div class="transfer-source-help">Nguồn đang liên kết dưới dạng file Drive/Excel nên WorkHub chưa thể ghi hai chiều. Nếu đây là Google Sheets, bấm <b>Cập nhật từ Sheet</b> để nhận diện hoặc mở Thiết lập nguồn và dán link <b>docs.google.com/spreadsheets/d/...</b>.</div>':''}</section>
- ${!(data.transfers||[]).length?'<section class="panel"><div class="empty">Chưa có phiếu đề xuất. Hãy liên kết Sheet luân chuyển ở phần Thiết lập nguồn.</div></section>':`
+ </section>
+ ${!(data.transfers||[]).length?'<section class="panel"><div class="empty">Chưa có phiếu đề xuất. Hãy chọn file phiếu soạn hàng xuất từ app công ty và bấm Nhập phiếu.</div></section>':`
  <section class="panel transfer-prepare"><div class="transfer-section-heading"><div><span class="panel-eyebrow">PHIẾU ĐANG SOẠN</span><h2>${esc(transferFrom)} → ${esc(transferTo)}</h2><p class="note">${esc(viDate(transferRequestDate))} · ${esc(ref)}</p></div><button type="button" class="primary" data-action="transfer-pdf">${whIcon('download',17)} In phiếu soạn</button></div>
+ ${transferAppTicket(batch)?`<div class="transfer-file-options"><small>Phiếu gốc: <b>${esc(batch[0].batch)}</b> · SL soạn file: <b>${number(batch.reduce((n,x)=>n+(transferAppInfo(x).suggested??0),0))} SP</b></small><div class="flex">${prepStatus(currentPrepKey())!=='Đã soạn'?'<button type="button" data-action="transfer-preset-hrv">Dùng gợi ý 30%</button><button type="button" data-action="transfer-preset-file">Dùng SL soạn file</button>':'<button type="button" data-action="transfer-export-result">Xuất Excel kết quả</button>'}</div></div>`:''}
  ${wh575StockNotice()}<div class="transfer-three-numbers"><div><small>Đề xuất</small><b>${number(prop)} SP</b></div><div><small>Thực gửi đang nhập</small><b id="whLiveSent">${number(batch.reduce((n,x)=>n+(Number(prepValue(x,defaults))||0),0))} SP</b></div><div><small>Trạng thái</small><b>${prepStatus(currentPrepKey())}</b></div></div>
  
  <div class="transfer-prep-heading"><h3>Mã hàng cần soạn <span class="muted">(${number(batch.length)} dòng)</span></h3><label>Ngày thực gửi <input id="transferDispatchDate" type="date" value="${esc(transferDispatchDate)}"></label></div>
- <div class="tablewrap transfer-prep-wrap wh-no-auto-page"><table class="transfer-prep-table"><thead><tr><th>Mã / Size</th><th>Sản phẩm</th><th>SL đề xuất</th><th>Khả dụng HRV</th><th>Đã soạn phiếu khác</th><th>Thực gửi</th></tr></thead><tbody>${batch.map(x=>{const m=transferResolved(x),num=transferTrackPending(x),value=prepValue(x,defaults),duplicated=duplicateKeys.has(transferDuplicateKey(x));return `<tr class="${duplicated?'transfer-duplicate':''}"><td><b>${esc(x.code)}</b>${duplicated?'<small class="transfer-duplicate-label">⚠ Mã / size trùng trong phiếu</small>':''}<small>Size ${esc(x.size)}</small><small>${esc(m.chosen?.sku||x.sourceSku||'')}</small></td><td><b>${esc(m.chosen?.product||x.product||'Sản phẩm chưa rõ')}</b><small>${esc(x.variantHint||'')}</small>${m.choices.length>1?`<label class="transfer-ambiguous">Chọn SKU đúng<select data-transfer-sku="${esc(x.id)}"><option value="">Chưa chọn (${m.choices.length} SKU)</option>${transferOpt(m.choices.map(y=>y.sku),x.resolvedSku||'')}</select></label>`:''}</td><td class="transfer-number">${number(x.proposed)}</td><td class="transfer-number">${m.available===null?'<span class="transfer-unmatched" title="'+esc(m.status)+'">'+esc(m.status)+'</span>':number(m.available)}</td><td class="${smartSku(x)&&smartHeld(smartSku(x),currentPrepKey())>0?'wh-held':''}">${smartSku(x)?smartHeld(smartSku(x),currentPrepKey()):"—"}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-transfer-draft="${esc(x.id)}" value="${esc(value)}" placeholder="0" aria-label="Thực gửi ${esc(x.code)} size ${esc(x.size)}"></td></tr>`}).join('')}</tbody></table></div>
+ <div class="tablewrap transfer-prep-wrap wh-no-auto-page"><table class="transfer-prep-table"><thead><tr><th>Mã / Size</th><th>Sản phẩm</th><th>SL đề xuất</th><th>Khả dụng HRV</th><th>Đã soạn phiếu khác</th><th>Thực gửi</th></tr></thead><tbody>${batch.map(x=>{const m=transferResolved(x),num=transferTrackPending(x),value=prepValue(x,defaults),duplicated=duplicateKeys.has(transferDuplicateKey(x));return `<tr class="${duplicated?'transfer-duplicate':''}"><td><b>${esc(x.code)}</b>${duplicated?'<small class="transfer-duplicate-label">⚠ Mã / size trùng trong phiếu</small>':''}<small>Size ${esc(x.size)}</small><small>${esc(m.chosen?.sku||x.sourceSku||'')}</small></td><td><b>${esc(m.chosen?.product||x.product||'Sản phẩm chưa rõ')}</b><small>${esc(x.variantHint||'')}</small>${m.choices.length>1?`<label class="transfer-ambiguous">Chọn SKU đúng<select data-transfer-sku="${esc(x.id)}"><option value="">Chưa chọn (${m.choices.length} SKU)</option>${transferOpt(m.choices.map(y=>y.sku),x.resolvedSku||'')}</select></label>`:''}</td><td class="transfer-number">${number(x.proposed)}${transferAppInfo(x)?`<small class="note">File soạn: ${transferAppInfo(x).suggested===null?'—':number(transferAppInfo(x).suggested)}</small>`:''}</td><td class="transfer-number">${m.available===null?'<span class="transfer-unmatched" title="'+esc(m.status)+'">'+esc(m.status)+'</span>':number(m.available)}</td><td class="${smartSku(x)&&smartHeld(smartSku(x),currentPrepKey())>0?'wh-held':''}">${smartSku(x)?smartHeld(smartSku(x),currentPrepKey()):"—"}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-transfer-draft="${esc(x.id)}" value="${esc(value)}" ${transferAppInfo(x)&&prepStatus(currentPrepKey())==='Đã soạn'?'readonly':''} placeholder="0" aria-label="Thực gửi ${esc(x.code)} size ${esc(x.size)}"></td></tr>`}).join('')}</tbody></table></div>
  <div class="transfer-batch-evidence"><div class="transfer-evidence-heading"><div><span class="transfer-label-icon">${whIcon('count',18)}</span><div><h3>Ảnh phiếu của đợt</h3><p>Chụp các trang đã điền · Không cần nhập Thực gửi</p></div></div><span class="transfer-count-bubble">${number(transferBatchPhotos(batch).length)} ảnh đã lưu</span></div>
  ${transferPhotoThumbs(transferBatchPhotos(batch))}
  <div class="transfer-evidence-controls"><label class="transfer-photo-choose">${whIcon('plus',16)} Chọn ảnh<input type="file" id="transferPrepPhotoInput" accept="image/*" multiple aria-label="Chọn nhiều ảnh phiếu giấy của cùng một đợt"></label><small id="transferPrepSelection">${transferPrepPhotos.length?transferPrepPhotos.length+' ảnh chờ tải':'Có thể chọn nhiều trang cùng lúc'}</small>${transferPrepPhotos.length?'<button type="button" class="small" data-action="transfer-photo-clear">Bỏ chọn</button>':''}<button type="button" class="primary" data-action="transfer-photo-batch" ${transferPhotoUploading?'disabled':''}>${whIcon('cloud',17)} Lưu ảnh lên Drive</button></div>
  <small id="transferPhotoState" class="transfer-photo-state" role="status">${esc(transferPhotoProgress||'Ảnh được lưu riêng theo đợt đề xuất, không làm thay đổi số lượng hàng.')}</small></div>
-  <div class="transfer-savebar"><span class="note">${transferSourceIsSheet()?'Sửa số hiện tại → Google Sheet cột K. Không cộng dồn.':linked?'Đang xem số từ nguồn. Để sửa hai chiều, hãy liên kết Google Sheets bản gốc.':'Chỉ nhập Thực gửi khi đã đóng hàng.'}</span><button type="button" class="primary" data-action="transfer-send" ${transferSaving?'disabled':''}>${whIcon('check',17)} Lưu số thực gửi</button></div></section>`}
+  <div class="transfer-savebar"><span class="note">${transferAppTicket(batch)?'Lưu kết quả đã xác nhận vào WorkHub riêng, không cộng dồn. Không ghi ngược app công ty.':'Lưu lịch sử thực gửi phiếu cũ vào WorkHub riêng.'}</span><button type="button" class="primary" data-action="transfer-send" ${transferSaving?'disabled':''}>${whIcon('check',17)} Lưu số thực gửi</button></div></section>`}
 </div>`;
 }
 
@@ -3065,9 +3083,8 @@ async function transferSaveSyncedSource(){
  }finally{transferSaving=false;transferLastPoll=0;if(page==='transfers')render()}
 }
 async function transferRecordDispatch(){
+ const selected=transferBatchRows();if(transferAppTicket(selected)){await transferRecordAppDispatch(selected);return;}
  prepMaterialize();
- if(transferSourceIsSheet()){await transferSaveSyncedSource();return;}
- if(data.settings.transferSourceId||data.settings.transferSourceSheetId)throw new Error('Nguồn đang liên kết dạng Excel trên Drive, chỉ hỗ trợ đọc. Không thể ghi số thực gửi ngược vào nguồn. Hãy liên kết Google Sheets bản gốc (link /spreadsheets/d/) để bật đồng bộ hai chiều. Dữ liệu hiện có vẫn được giữ nguyên.');
  if(transferSaving)return;
  const batch=transferBatchRows();if(!batch.length)throw new Error('Hãy chọn phiếu đề xuất trước.');
  if(!/^\d{4}-\d{2}-\d{2}$/.test(transferDispatchDate||''))throw new Error('Ngày thực gửi chưa hợp lệ.');
@@ -3077,7 +3094,7 @@ async function transferRecordDispatch(){
   if(!qty)continue;
   const m=transferResolved(x),remain=transferTrackPending(x);
   if(!m.chosen)throw new Error('Mã '+x.code+'/'+x.size+' chưa xác định được SKU. Vui lòng chọn đúng SKU trước khi lưu.');
-  if(qty>remain)throw new Error('Số gửi '+qty+' vượt phần còn chờ '+remain+' của '+x.code+'/'+x.size+'.');
+  if(qty>remain)warnings.push(x.code+'/'+x.size+': ghi thêm '+qty+' SP vào lịch sử, vượt phần đề xuất còn lại '+remain+' SP');
   if(m.available!==null&&qty>m.available)warnings.push(x.code+'/'+x.size+': gửi '+qty+', khả dụng hệ thống '+m.available);
   const key=stockKey(x.from)+'|'+m.chosen.sku;alloc.set(key,(alloc.get(key)||0)+qty);
   updates.push({x,qty,sku:m.chosen.sku});
@@ -3085,7 +3102,7 @@ async function transferRecordDispatch(){
  if(!updates.length)throw new Error('Bạn chưa nhập số thực gửi. Hãy điền ít nhất một dòng, các dòng khác có thể để trống.');
  for(const [key,qty] of alloc){const matches=updates.filter(z=>stockKey(z.x.from)+'|'+z.sku===key);const available=transferResolved(matches[0].x).available;if(available!==null&&qty>available&&!warnings.some(w=>w.includes(matches[0].x.code+'/')))warnings.push(matches[0].x.code+': tổng gửi '+qty+' vượt khả dụng hệ thống '+available)}
  const total=updates.reduce((n,z)=>n+z.qty,0);
- const ask='Xác nhận lưu lịch sử ngày '+viDate(transferDispatchDate)+' · '+updates.length+' mã/size · '+total+' SP?'+(warnings.length?'\n\nCHÚ Ý: Số gửi khác số khả dụng trên hệ thống:\n'+warnings.slice(0,8).join('\n')+'\n\nBạn đã kiểm thực tế và vẫn muốn lưu?':'');
+ const ask='Xác nhận lưu lịch sử ngày '+viDate(transferDispatchDate)+' · '+updates.length+' mã/size · '+total+' SP?'+(warnings.length?'\n\nCHÚ Ý: Số gửi vượt đề xuất còn lại hoặc tồn khả dụng trên hệ thống:\n'+warnings.slice(0,8).join('\n')+'\n\nBạn đã kiểm thực tế và vẫn muốn lưu?':'');
  if(!confirm(ask))return;
  transferSaving=true;let savedLocally=false;
  const group='LCG-'+uid(),snap=updates.map(z=>({x:z.x,oldShipments:z.x.shipments,oldSent:z.x.sent,oldUpdated:z.x.updatedAt}));
@@ -3100,12 +3117,199 @@ async function transferRecordDispatch(){
  finally{transferSaving=false;if(page==='transfers')render()}
 }
 
-async function transferImport(){const f=$('transferFile')?.files?.[0];if(!f)throw new Error('Hãy chọn file Excel trước.');if(f.size>20*1024*1024)throw new Error('File quá 20MB.');transferSourceBusy=true;try{
- let rows=[];
- if(/\.csv$/i.test(f.name))rows=parseCsv(await f.text());else if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const sh=wb.Sheets['Luân chuyển hàng'];if(!sh)throw new Error('File thiếu tab “Luân chuyển hàng”.');rows=XLSX.utils.sheet_to_json(sh,{header:1,raw:true,defval:''});}
- else throw new Error('Chỉ chấp nhận Excel/CSV');const result=transferImportRows(rows);await transferCommitImport(result.rows,result.skipped,f.name);
- }finally{transferSourceBusy=false}
+// WorkHub 6.5: App company export -> local WorkHub request queue.
+// Metadata is stored as a source-file proof, never a shipment, using the existing
+// shipments JSON column so legacy Sheets, backup and photo management retain it.
+let transferImportFiles=[],transferImportMode='hrv',transferImportReport=null,transferAppCommitBusy=false;
+function transferAppInfo(x){return transferBatchProofEntries(x).find(e=>e.kind==='company-file')?.fileInfo||null}
+function transferAppTicket(batch){return batch.length>0&&batch.every(x=>!!transferAppInfo(x))}
+function transferAppKey(v){return String(v??'').trim().toUpperCase()}
+function transferCellText(v,label){
+ if(typeof v==='number'&&(!Number.isSafeInteger(v)||v<0||String(v).length>15))throw Error(label+' không còn đủ độ chính xác. Hãy xuất mã dạng văn bản.');
+ const s=String(v??'').trim();
+ if(/^\d+(?:\.\d+)?[Ee][+-]?\d+$/.test(s))throw Error(label+' đang ở dạng số mũ. Hãy xuất mã dạng văn bản.');
+ return s;
 }
+function transferFileQuantity(v,label,optional=false){
+ const s=String(v??'').trim();if(s===''&&optional)return null;
+ if(!/^\d+$/.test(s)||!Number.isSafeInteger(Number(s)))throw Error(label+' phải là số nguyên từ 0 trở lên.');
+ return Number(s);
+}
+function transferFileDate(v){
+ const d=transferDate(v);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))throw Error('Ngày tạo phiếu không hợp lệ.');
+ const check=new Date(d+'T00:00:00Z');if(Number.isNaN(check.getTime())||check.toISOString().slice(0,10)!==d)throw Error('Ngày tạo phiếu không hợp lệ.');
+ return d;
+}
+function transferCompanyHeader(rows){
+ return rows.findIndex(r=>{const h=r.map(v=>stockKey(v));return ['STT','MA SP','TEN SAN PHAM','SIZE','SKU','SL XIN','SL SOAN'].every(v=>h.includes(v))});
+}
+function transferParseCompanyFile(rows,filename,mode='hrv'){
+ if(rows.slice(0,4).some(r=>r.some(v=>stockKey(v).includes('KET QUA SOAN HANG WORKHUB'))))throw Error('Đây là file kết quả WorkHub. Hãy nhập file phiếu xin hàng gốc từ app công ty.');
+ const head=transferCompanyHeader(rows);if(head<0)throw Error('Không thấy dòng tiêu đề phiếu soạn hàng (STT, Mã SP, Tên sản phẩm, Size, SKU, SL xin, SL soạn).');
+ const meta=new Map();
+ for(const r of rows.slice(0,head))for(const cell of r){
+  const s=String(cell??'').trim(),m=s.match(/^([^:]+):\s*(.*)$/);
+  if(m)meta.set(stockKey(m[1]),m[2].trim());
+ }
+ const batch=meta.get('MA PHIEU')||'',from=meta.get('KHO XUAT')||'',to=meta.get('KHO NHAN')||'',created=meta.get('NGAY TAO')||'';
+ if(!batch||!from||!to||!created)throw Error('Phiếu thiếu mã phiếu, kho xuất, kho nhận hoặc ngày tạo.');
+ if(!transferRelevant(from,to))throw Error('Chỉ nhập phiếu luân chuyển giữa kho Online và cửa hàng.');
+ const date=transferFileDate(created),h=rows[head].map(v=>stockKey(v)),idx=k=>h.indexOf(k),read=(r,k)=>idx(k)<0?'':r[idx(k)],found=[],seen=new Set(),skuCount=new Map();let footer=null,ended=false;
+ for(let i=head+1;i<rows.length;i++){
+  const r=rows[i]||[];if(!r.some(v=>String(v??'').trim()!==''))continue;
+  const stt=read(r,'STT'),label=stockKey(stt);
+  if(label.includes('TONG SO LUONG')||label==='TONG CONG'){
+   if(footer)throw Error('Phiếu có nhiều dòng tổng.');
+   footer={asked:transferFileQuantity(read(r,'SL XIN'),'Tổng SL xin'),suggested:transferFileQuantity(read(r,'SL SOAN'),'Tổng SL soạn',true)};ended=true;continue;
+  }
+  if(ended){if(/^\d+$/.test(String(stt).trim()))throw Error('Có dòng hàng sau dòng tổng. Kiểm tra lại file.');continue}
+  if(/^(NGUOI SOAN HANG|NGUOI KIEM TRA|NGUOI NHAN|NGUOI GIAO)/.test(label))break;
+  const n=transferFileQuantity(stt,'STT tại dòng '+(i+1));if(!n||seen.has(n))throw Error('STT trùng hoặc không hợp lệ tại dòng '+(i+1));seen.add(n);
+  const code=transferCode(read(r,'MA SP')),size=String(read(r,'SIZE')??'').trim(),product=String(read(r,'TEN SAN PHAM')??'').trim(),color=String(read(r,'MAU')??'').trim();
+  const sku=transferCellText(read(r,'SKU'),'SKU dòng '+(i+1)),barcode=transferCellText(read(r,'BARCODE'),'Barcode dòng '+(i+1));
+  if(!code||!size||!product||!sku)throw Error('Dòng '+(i+1)+' thiếu mã SP 4 số, size, tên sản phẩm hoặc SKU.');
+  const proposed=transferFileQuantity(read(r,'SL XIN'),'SL xin dòng '+(i+1)),suggested=transferFileQuantity(read(r,'SL SOAN'),'SL soạn dòng '+(i+1),true);
+  const occ=(skuCount.get(sku)||0)+1;skuCount.set(sku,occ);
+  const id='LCAPP-'+encodeURIComponent(transferAppKey(batch))+'-'+encodeURIComponent(sku)+'-'+occ;
+  const fileInfo={version:1,filename,created,stt:n,barcode,suggested,mode:mode==='file'?'file':'hrv'};
+  const x={id,batch,date,receivedDate:'',from,to,code,size,variantHint:color,product,sourceSku:sku,proposed,sourceSent:0,received:0,sent:0,requester:'',notes:String(read(r,'GHI CHU')??'').trim(),resolvedSku:sku,updatedAt:'',shipments:JSON.stringify([{id:'source-'+id,type:'batch-proof',kind:'company-file',fileInfo}])};
+  found.push(x);
+ }
+ if(!found.length)throw Error('Phiếu không có dòng sản phẩm.');
+ const asked=found.reduce((s,x)=>s+x.proposed,0),suggested=found.reduce((s,x)=>s+(transferAppInfo(x).suggested??0),0),missing=found.filter(x=>transferAppInfo(x).suggested===null).length;
+ if(footer&&(footer.asked!==asked||(!missing&&footer.suggested!==null&&footer.suggested!==suggested)))throw Error('Tổng số lượng không khớp với chi tiết phiếu. Kiểm tra lại file xuất.');
+ const summary=meta.get('TONG XIN')||'',m=summary.match(/^(\d+)\s*SP\s*[·•|]\s*(\d+)\s* dòng/i);
+ if(m&&(Number(m[1])!==asked||Number(m[2])!==found.length))throw Error('Tổng xin / số dòng trên đầu phiếu không khớp chi tiết.');
+ return {batch,from,to,date,rows:found,asked,suggested,missing,filename};
+}
+function transferAppSignature(rows){
+ return JSON.stringify(rows.map(x=>{const f=transferAppInfo(x);return JSON.stringify([transferAppKey(x.batch),x.date,transferWarehouseKey(x.from),transferWarehouseKey(x.to),x.code,stockKey(x.size),String(x.product||''),String(x.variantHint||''),String(x.sourceSku||''),Number(x.proposed),String(x.notes||''),f?.barcode||'',f?.suggested??null])}).sort());
+}
+function transferPlanCompanyImport(tickets,existing){
+ const groups=new Map();
+ for(const x of existing){const k=transferAppKey(x.batch);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+ const accepted=[],duplicates=[],conflicts=[],ids=new Set(existing.map(x=>String(x.id)));
+ for(const t of tickets){
+  const key=transferAppKey(t.batch),prev=groups.get(key);
+  if(prev){
+   if(transferAppTicket(prev)&&transferAppSignature(prev)===transferAppSignature(t.rows))duplicates.push(t);
+   else conflicts.push(t);
+   continue;
+  }
+  if(t.rows.some(x=>ids.has(String(x.id)))){conflicts.push(t);continue}
+  groups.set(key,t.rows);t.rows.forEach(x=>ids.add(String(x.id)));accepted.push(t);
+ }
+ return {accepted,duplicates,conflicts};
+}
+function transferFileImportPanel(){
+ const report=transferImportReport;
+ return `<section class="panel transfer-file-panel"><div class="panel-head"><div><h2>Nhập phiếu luân chuyển</h2><p class="note">Xuất Excel từ app công ty · Chọn một hoặc nhiều file <b>Phiếu soạn hàng</b></p></div><span class="badge info">Excel</span></div>
+ <div class="transfer-file-controls"><label>File phiếu soạn hàng<input id="transferFile" type="file" accept=".xlsx,.xls" multiple ${transferSourceBusy?'disabled':''}></label><label>Số thực gửi ban đầu<select id="transferImportMode" ${transferSourceBusy?'disabled':''}><option value="hrv" ${transferImportMode==='hrv'?'selected':''}>Gợi ý 30% tồn HRV</option><option value="file" ${transferImportMode==='file'?'selected':''}>SL soạn trong file</option></select></label><button type="button" data-action="transfer-import" class="primary" ${transferSourceBusy?'disabled':''}>${whIcon('plus',17)} ${transferSourceBusy?'Đang đọc...':'Nhập phiếu'}</button></div>
+ <p class="note" id="transferFileSelection">${transferImportFiles.length?esc(transferImportFiles.length+' file đã chọn: '+transferImportFiles.map(f=>f.name).join(', ')):'Chưa chọn file'}</p>
+ ${report?`<div class="transfer-import-report" role="status"><b>${esc(report.summary)}</b>${report.details.length?`<details open><summary>Chi tiết nhập file</summary><ul>${report.details.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:''}</div>`:''}
+ <p class="note">Không đọc hoặc ghi Sheet đề xuất cũ. Phiếu cũ và lịch sử vẫn được giữ. Phiếu mới không tự đánh dấu đã soạn. Giữ tồn khi soạn được lưu trên trình duyệt; lưu số thực gửi để đồng bộ lịch sử Google riêng.</p></section>`;
+}
+function transferImportGuard(){
+ if(transferSaving||transferPhotoUploading||cloudSyncBusy||cloudRefreshBusy||cloudBusy)throw Error('Đang lưu hoặc đồng bộ. Hãy hoàn tất trước khi nhập phiếu.');
+}
+async function transferImport(){
+ if(transferSourceBusy)return;
+ const files=transferImportFiles.length?[...transferImportFiles]:[...($('transferFile')?.files||[])];
+ if(!files.length)throw Error('Chọn một hoặc nhiều file Excel phiếu soạn hàng.');
+ if(files.length>50||files.reduce((n,f)=>n+f.size,0)>60*1024*1024)throw Error('Tối đa 50 file và 60 MB mỗi lần nhập.');
+ transferImportGuard();transferSourceBusy=true;const mode=transferImportMode;render();
+ try{
+  if(!window.XLSX)await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+  const tickets=[],errors=[];
+  for(const f of files){
+   try{
+    if(!/\.xlsx?$/i.test(f.name)||f.size>20*1024*1024)throw Error('Chỉ nhận Excel (.xlsx/.xls), tối đa 20 MB mỗi file.');
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    const candidates=wb.SheetNames.includes('Phiếu soạn hàng')?['Phiếu soạn hàng']:wb.SheetNames;
+    const matched=candidates.map(name=>XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''})).filter(rows=>transferCompanyHeader(rows)>=0);
+    if(matched.length!==1)throw Error(matched.length?'Có nhiều sheet phiếu soạn hàng, mỗi file chỉ nhận một phiếu.':'Không tìm thấy sheet phiếu soạn hàng đúng mẫu.');
+    tickets.push(transferParseCompanyFile(matched[0],f.name,mode));
+   }catch(err){errors.push(f.name+': '+(err.message||err))}
+  }
+  transferImportGuard();
+  const plan=transferPlanCompanyImport(tickets,data.transfers||[]);
+  const details=[...plan.duplicates.map(t=>'Bỏ qua phiếu trùng '+t.batch+' — giữ số đã soạn.'),...plan.conflicts.map(t=>'Không cập nhật '+t.batch+' — mã phiếu đã tồn tại nhưng nội dung khác. Giữ nguyên phiếu cũ để tránh mất dữ liệu.'),...errors];
+  const count=plan.accepted.reduce((n,t)=>n+t.rows.length,0),asked=plan.accepted.reduce((n,t)=>n+t.asked,0);
+  if(!plan.accepted.length){transferImportReport={summary:'Không có phiếu mới · '+plan.duplicates.length+' trùng · '+(errors.length+plan.conflicts.length)+' cần kiểm tra',details};toast('Không có phiếu mới. Xem chi tiết nhập file.',true);return}
+  const msg='Nhập '+plan.accepted.length+' phiếu mới · '+count+' dòng · '+asked+' SP xin?\n'+plan.accepted.slice(0,10).map(t=>t.batch+' · '+t.from+' → '+t.to+' · '+t.asked+' SP xin'+(t.missing?' · '+t.missing+' dòng thiếu SL soạn':'')).join('\n')+(plan.accepted.length>10?'\n…':'')+'\n\nNguồn số thực gửi: '+(mode==='file'?'SL soạn trong file (dòng trống dùng gợi ý HRV)':'Gợi ý 30% tồn HRV')+(details.length?'\nBỏ qua '+details.length+' file/phiếu cần kiểm tra.':'')+'\nGiữ nguyên toàn bộ phiếu cũ.';
+  if(!confirm(msg)){transferImportReport={summary:'Đã hủy nhập',details};return}
+  // Append only. Do not reset drafts, active holds, photos or old transfers.
+  const previous=data.transfers||[],next=[...previous,...plan.accepted.flatMap(t=>t.rows)];
+  await dbSet('transfers',next);data.transfers=next;
+  cloudMarkDirty('transfers');if(data.settings.cloudSheetId)try{await cloudSaveConfig()}catch(err){details.push('Đã lưu phiếu trên thiết bị; cấu hình đồng bộ Google còn chờ: '+err.message)}
+  if(!transferDrafts.size&&!transferPrepPhotos.length&&!transferArchivePhotos.length&&!smartState?.active?.[currentPrepKey()]){
+   const t=[...plan.accepted].sort((a,b)=>b.date.localeCompare(a.date)||String(transferAppInfo(b.rows[0]).created).localeCompare(String(transferAppInfo(a.rows[0]).created))||b.batch.localeCompare(a.batch))[0];
+   [transferFrom,transferTo,transferRequestDate,transferBatch]=[t.from,t.to,t.date,t.batch];
+  }
+  transferImportFiles=[];transferImportReport={summary:'Đã nhập '+plan.accepted.length+' phiếu · '+count+' dòng · '+asked+' SP xin',details:[...plan.accepted.map(t=>t.batch+' — '+t.rows.length+' dòng · xin '+t.asked+' SP · SL soạn file '+t.suggested+' SP'+(t.missing?' ('+t.missing+' dòng trống)':'')),...details]};
+  toast(transferImportReport.summary,!!details.length);
+ }finally{transferSourceBusy=false;render()}
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='transferFile'){transferImportFiles=[...(e.target.files||[])];const el=$('transferFileSelection');if(el)el.textContent=transferImportFiles.length?transferImportFiles.length+' file đã chọn: '+transferImportFiles.map(f=>f.name).join(', '):'Chưa chọn file'}
+ if(e.target.id==='transferImportMode')transferImportMode=e.target.value==='file'?'file':'hrv';
+});
+// Prepared quantities are distinct from imported suggested quantities.
+function transferAppSavedRows(batch){return transferAppTicket(batch)&&batch.every(x=>transferShipmentEntries(x).some(e=>e.type==='app-file-result'))}
+function transferAppSavedQty(x){const e=transferShipmentEntries(x).find(v=>v.type==='app-file-result');return e?transferInt(e.qty):null}
+function transferConfirmedQty(x){
+ const key=smartKey(x),h=smartState.holds[key],closed=smartState.closed?.[key];
+ if(h)return h.lines.find(z=>z.id===x.id)?.qty??0;
+ if(Array.isArray(closed?.lines))return closed.lines.find(z=>z.id===x.id)?.qty??0;
+ return transferAppSavedQty(x);
+}
+function transferUsePreset(mode){
+ const batch=transferBatchRows(),key=currentPrepKey();
+ if(!transferAppTicket(batch)||prepStatus(key)==='Đã soạn')throw Error('Chọn phiếu nhập từ file chưa xác nhận đã soạn.');
+ if(transferDrafts.size&&!confirm('Thay số thực gửi đang nhập bằng '+(mode==='file'?'SL soạn từ file':'gợi ý 30% tồn HRV')+'?'))return;
+ const defaults=prepDefaults(batch,mode);
+ transferDrafts.clear();for(const x of batch)transferDrafts.set(x.id,String(defaults.get(x.id)??0));
+ smartState.active[key]||={draft:[]};savePrepDraft();render();
+}
+function transferAppSavePayload(batch,day){
+ if(!transferAppTicket(batch))throw Error('Phiếu không phải phiếu nhập app.');
+ const group='LCAPP-RESULT-'+encodeURIComponent(transferAppKey(batch[0].batch)),updates=[];
+ for(const x of batch){
+  const qty=transferConfirmedQty(x);if(qty===null)throw Error('Hãy xác nhận Đã soạn trước khi lưu thực gửi.');
+  const other=transferShipmentEntries(x).filter(e=>e.type!=='app-file-result');
+  if(other.length||(!transferAppSavedQty(x)&&transferSentTotal(x)>0))throw Error('Phiếu có lịch sử gửi khác. Dừng để tránh ghi trùng số lượng.');
+  updates.push({x,qty,group,day});
+ }
+ return updates;
+}
+async function transferRecordAppDispatch(batch){
+ if(transferSaving)return;
+ if(cloudSyncBusy||cloudRefreshBusy||cloudBusy||transferSourceBusy||transferPhotoUploading)throw Error('Đang đồng bộ hoặc nhập file. Vui lòng thử lại khi hoàn tất.');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(transferDispatchDate||''))throw Error('Ngày thực gửi chưa hợp lệ.');
+ const updates=transferAppSavePayload(batch,transferDispatchDate),total=updates.reduce((n,z)=>n+z.qty,0);
+ if(updates.every(z=>transferShipmentEntries(z.x).some(e=>e.type==='app-file-result'&&e.qty===z.qty&&e.date===z.day))){toast('Phiếu đã lưu đúng '+total+' SP, không cộng dồn.');return}
+ if(!confirm('Lưu số thực gửi của '+batch[0].batch+': '+total+' SP ngày '+viDate(transferDispatchDate)+'?\nSố này là kết quả của phiếu, không cộng dồn và không cập nhật app công ty / HRV.'))return;
+ transferSaving=true;transferAppCommitBusy=true;const previous=data.transfers;
+ try{
+  const map=new Map(updates.map(z=>[z.x.id,z])),stamp=new Date().toISOString();
+  const next=previous.map(x=>{const z=map.get(x.id);if(!z)return x;const old=transferShipmentEntries(x).find(e=>e.type==='app-file-result');return {...x,sent:z.qty,updatedAt:stamp,shipments:JSON.stringify([...transferBatchProofEntries(x),{...(old||{}),id:'app-result-'+x.id,type:'app-file-result',group:z.group,date:z.day,qty:z.qty,sku:x.sourceSku,ref:x.batch,at:stamp}])}});
+  await dbSet('transfers',next);data.transfers=next;cloudMarkDirty('transfers');
+  if(data.settings.cloudSheetId)try{await cloudSaveConfig()}catch(e){toast('Đã lưu trên thiết bị; đồng bộ Google còn chờ.',true)}
+  transferDrafts.clear();toast('Đã lưu '+total+' SP của phiếu '+batch[0].batch+'. Không cộng dồn.');
+ }finally{transferAppCommitBusy=false;transferSaving=false;render()}
+}
+async function transferExportAppResult(){
+ const batch=transferBatchRows();if(!transferAppTicket(batch))throw Error('Chọn phiếu nhập từ app công ty.');
+ const values=batch.map(x=>{const qty=transferConfirmedQty(x);if(qty===null)throw Error('Xác nhận Đã soạn trước khi xuất kết quả.');return qty});
+ if(!window.XLSX)await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+ const first=batch[0],total=batch.reduce((n,x)=>n+x.proposed,0),sent=values.reduce((n,v)=>n+v,0),a=[
+ ['LIBÉ | KẾT QUẢ SOẠN HÀNG WORKHUB'],['Mã phiếu: '+first.batch],['Kho xuất: '+first.from,'','','','','','Kho nhận: '+first.to],['Ngày tạo: '+(transferAppInfo(first).created||first.date),'','','','','','Tổng xin: '+total+' SP · '+batch.length+' dòng'],
+ ['STT','Mã SP','Tên sản phẩm','Size','Màu','SKU','Barcode','SL xin','SL soạn','Ghi chú'],
+ ...batch.map((x,i)=>[transferAppInfo(x).stt||i+1,String(x.code),x.product,String(x.size),x.variantHint||'',String(x.sourceSku),String(transferAppInfo(x).barcode||''),x.proposed,values[i],x.notes||'']),
+ ['TỔNG SỐ LƯỢNG','','','','','','',total,sent,''],['Kết quả soạn tại WorkHub · Không tự cập nhật app công ty.']];
+ const sh=XLSX.utils.aoa_to_sheet(a);sh['!cols']=[{wch:6},{wch:10},{wch:53},{wch:9},{wch:20},{wch:20},{wch:20},{wch:10},{wch:10},{wch:30}];sh['!merges']=[{s:{r:0,c:0},e:{r:0,c:9}},{s:{r:1,c:0},e:{r:1,c:9}},{s:{r:2,c:0},e:{r:2,c:5}},{s:{r:2,c:6},e:{r:2,c:9}},{s:{r:3,c:0},e:{r:3,c:5}},{s:{r:3,c:6},e:{r:3,c:9}},{s:{r:a.length-2,c:0},e:{r:a.length-2,c:6}}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,sh,'Kết quả soạn hàng');XLSX.writeFile(wb,first.batch.replace(/[^A-Za-z0-9_-]/g,'_')+'-KetQuaSoan.xlsx');toast('Đã xuất kết quả '+sent+' SP · '+first.batch);
+}
+
 function transferParseSourceUrl(v){const raw=String(v||'').trim(),m=raw.match(/(?:spreadsheets\/d\/|file\/d\/|open\?id=|\?id=)([a-zA-Z0-9_-]{20,})/),plain=raw.match(/^[a-zA-Z0-9_-]{20,}$/);const id=m?.[1]||plain?.[0];if(!id)throw new Error('Dán link Google Sheets hoặc link tệp Excel .xlsx trên Google Drive.');return {id,kind:raw.includes('/spreadsheets/d/')?'sheet':'drive'};}
 
 async function transferRememberSourceOnCloud(){
@@ -3117,70 +3321,16 @@ async function transferRememberSourceOnCloud(){
  const rows=[['transferSourceConfigured','yes'],['transferSourceId',data.settings.transferSourceId||''],['transferSourceKind',data.settings.transferSourceKind||''],['transferSourceUrl',data.settings.transferSourceUrl||'']];
  await cloudJson(base+encodeURIComponent("'WH_META'!A"+start)+ '?valueInputOption=RAW','PUT',{values:rows});return true;
 }
-async function transferReadSourceFromCloud(meta){
- if(meta.transferSourceConfigured!=='yes')return false;
- const id=String(meta.transferSourceId||''),kind=String(meta.transferSourceKind||''),url=String(meta.transferSourceUrl||'');
- if(id===String(data.settings.transferSourceId||'')&&kind===String(data.settings.transferSourceKind||''))return false;
- data.settings.transferSourceId=id;data.settings.transferSourceKind=kind;data.settings.transferSourceUrl=url;data.settings.transferSourceSheetId=kind==='sheet'?id:'';data.settings.transferSourceStamp='';transferSourceStatus=id?'Đã nhận nguồn chung từ Google WorkHub':'Nguồn đã được ngắt trên thiết bị khác';
- await dbSet('settings',data.settings);return true;
-}
-async function transferLink(){const val=$('transferSourceUrl')?.value.trim()||'';
- if(!val){data.settings.transferSourceId='';data.settings.transferSourceKind='';data.settings.transferSourceUrl='';data.settings.transferSourceSheetId='';data.settings.transferSourceStamp='';await dbSet('settings',data.settings);if(cloudIsReady())await transferRememberSourceOnCloud();render();toast('Đã bỏ liên kết nguồn (dữ liệu đề xuất đã nhập vẫn giữ nguyên).');return;}
- const parsed=transferParseSourceUrl(val);if(parsed.id!==data.settings.transferSourceId){data.settings.transferSourceStamp='';transferSourceStatus='Chờ kiểm tra nguồn';}
- data.settings.transferSourceId=parsed.id;data.settings.transferSourceKind=parsed.kind;data.settings.transferSourceUrl=val;data.settings.transferSourceSheetId=parsed.kind==='sheet'?parsed.id:'';
- await dbSet('settings',data.settings);if(cloudIsReady())await transferRememberSourceOnCloud();render();toast(parsed.kind==='drive'?'Đã lưu liên kết Excel Drive. Cấp quyền đọc nguồn rồi cập nhật.':'Đã liên kết Google Sheet nguồn. WorkHub sẽ kiểm tra định kỳ.');
- if(parsed.kind==='sheet'&&cloudIsConnected())await transferSyncSource({force:true});
-}
-async function transferAuthorizeSource(){
- if(whBackendSession){toast('✓ Quyền đọc Drive đã cấp trong phiên đăng nhập.');await transferSyncSource({force:true});return}
- if(!window.google?.accounts?.oauth2)throw new Error('Không tải được Google Identity Services. Kiểm tra mạng rồi tải lại trang.');
- const id=String(data.settings.cloudClientId||'').trim();if(!id)throw new Error('Thiếu Google OAuth Client ID trong Cài đặt.');
- const token=await new Promise((resolve,reject)=>{const client=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.readonly',callback:r=>r.error?reject(new Error(r.error_description||r.error)):resolve(r),error_callback:e=>reject(new Error(e.message||e.type||'Không cấp được quyền Drive'))});client.requestAccessToken({prompt:''})});
- transferSourceReadToken=token.access_token;transferSourceReadExpires=Date.now()+Number(token.expires_in||3500)*1000;toast('Đã cấp quyền đọc file nguồn Drive.');await transferSyncSource({force:true});
-}
+async function transferReadSourceFromCloud(meta){return false} // keep external source disconnected even after Google login
+async function transferLink(){throw Error('Luân chuyển hiện chỉ nhập phiếu Excel từ app công ty.')}
+async function transferAuthorizeSource(){throw Error('Không cần cấp quyền đọc nguồn luân chuyển. Hãy nhập file Excel.')}
 async function transferDriveRequest(url,binary=false){const token=transferSourceReadToken&&Date.now()<transferSourceReadExpires-30000?transferSourceReadToken:'';
  if(!token&&!whBackendSession)throw new Error('Để đọc file Excel Drive gốc, bấm “Cấp quyền đọc Drive” trong Thiết lập nguồn.');
  const res=await fetch(whBackendSession?whProxyUrl(url):url,{credentials:whBackendSession?'same-origin':undefined,headers:whBackendSession?{}:{Authorization:'Bearer '+token}});if(!res.ok){let err=await res.text();try{err=JSON.parse(err).error?.message||err}catch{}throw new Error('Drive '+res.status+': '+String(err).slice(0,180))}return binary?res.arrayBuffer():res.json()}
 function transferSourceRowsFromXlsx(buf){if(!window.XLSX)throw new Error('Chưa tải được thư viện Excel.');const wb=XLSX.read(buf,{type:'array'}),sh=wb.Sheets['Luân chuyển hàng'];if(!sh)throw new Error('File nguồn thiếu tab Luân chuyển hàng');return XLSX.utils.sheet_to_json(sh,{header:1,raw:true,defval:''});}
-async function transferSyncSource(opts={}){
- const sourceId=data.settings.transferSourceId||data.settings.transferSourceSheetId;if(!sourceId||transferSourceBusy||transferAutoBusy)return false;
- if(!cloudIsConnected()){if(!opts.silent)throw new Error('Kết nối Google trước để đọc nguồn.');return false;}
- if(cloudSyncBusy||transferPendingEdits||transferSaving||transferDrafts.size||cloudDirty.has('transfers')){transferSourceStatus='Có dữ liệu đang chờ đồng bộ; chưa thể đọc nguồn';if(!opts.silent)throw new Error('WorkHub có thay đổi luân chuyển chưa được đồng bộ. Hãy kiểm tra mục Cài đặt và lưu xong trước khi cập nhật nguồn, tránh ghi đè.');return false}
- transferAutoBusy=true;transferSourceBusy=true;
- try{
-  let kind=data.settings.transferSourceKind||(data.settings.transferSourceSheetId?'sheet':'drive');let rows=[],stamp='',isGoogleSheet=false;
-  if(kind==='sheet'){
-   const result=await cloudJson('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(sourceId)+'/values/'+encodeURIComponent("'Luân chuyển hàng'!A1:Q10000")+'?valueRenderOption=UNFORMATTED_VALUE');rows=result.values||[];
-  }else{
-   const metadata=await transferDriveRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(sourceId)+'?fields=id,name,mimeType,modifiedTime,trashed');
-   if(metadata.trashed)throw new Error('File nguồn nằm trong Thùng rác.');
-   if(metadata.mimeType==='application/vnd.google-apps.spreadsheet'){
-     const result=await cloudJson('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(sourceId)+'/values/'+encodeURIComponent("'Luân chuyển hàng'!A1:Q10000")+'?valueRenderOption=UNFORMATTED_VALUE');rows=result.values||[];isGoogleSheet=true;
-   }else{
-    if(!/spreadsheetml|excel|octet-stream/.test(String(metadata.mimeType||'')))throw new Error('Nguồn phải là file Excel .xlsx hoặc Google Sheets.');
-    stamp=String(metadata.modifiedTime||'');if(!opts.force&&stamp&&stamp===data.settings.transferSourceStamp){transferSourceStatus='Nguồn chưa thay đổi · '+new Date().toLocaleTimeString('vi-VN');if(page==='transfers')render();return false}
-    if(!window.XLSX)await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
-    const buf=await transferDriveRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(sourceId)+'?alt=media',true);rows=transferSourceRowsFromXlsx(buf);
-   }
-  }
-  const result=transferImportRows(rows);
-  if(isGoogleSheet){
-    // Some users paste a Drive file URL pointing to a *native* Google Sheet.
-    // Promote only after verifying MIME + successful Sheets API read.
-    data.settings.transferSourceKind='sheet';data.settings.transferSourceSheetId=sourceId;
-    kind='sheet';
-    await dbSet('settings',data.settings);
-    try{if(cloudIsReady())await transferRememberSourceOnCloud()}catch(err){console.warn('[Transfer source metadata]',err)}
-  }
-  const changed=await transferCommitImport(result.rows,result.skipped,kind==='sheet'?'Google Sheets nguồn':'Excel nguồn Drive',{silent:true});
-  if(stamp){data.settings.transferSourceStamp=stamp;await dbSet('settings',data.settings)}
-  transferSourceStatus=(changed?'Đã đồng bộ đề xuất / số gửi':'Không có thay đổi')+' · '+new Date().toLocaleTimeString('vi-VN');
-  if(changed)toast('Luân chuyển: Đã cập nhật đề xuất từ nguồn Google. Lịch sử gửi được giữ nguyên.');if(page==='transfers')render();return changed;
- }catch(e){transferSourceStatus='Lỗi cập nhật nguồn: '+e.message;if(!opts.silent)throw e;console.warn('[Transfer source]',e);if(page==='transfers')render();return false}
- finally{transferSourceBusy=false;transferAutoBusy=false;transferLastPoll=Date.now()}
-}
-async function transferRefresh(){if(!data.settings.transferSourceId&&!data.settings.transferSourceSheetId)throw new Error('Chưa liên kết nguồn Google.');await transferSyncSource({force:true})}
-async function transferAutoCheck(force=false){if(!cloudIsConnected()||!data.settings.transferSourceId&&!data.settings.transferSourceSheetId)return;if(!force&&Date.now()-transferLastPoll<TRANSFER_POLL_MS)return;await transferSyncSource({silent:true,force})}
+async function transferSyncSource(opts={}){return false}
+async function transferRefresh(){throw Error('Hãy xuất phiếu mới từ app công ty rồi nhập file Excel.')}
+async function transferAutoCheck(force=false){return false}
 async function transferSave(){if(!transferPendingEdits)return;await persist('transfers');transferPendingEdits=false;toast('Đã lưu lựa chọn SKU và đồng bộ Google.');render()}
 // Independent browser print fallback. Native print paginates the table and preserves Vietnamese text.
 function transferPrintableDocument(rows,code,from,to,requestDate,sendDate,dispatchOnly){
@@ -3226,7 +3376,7 @@ async function transferPdf(dispatchOnly=false){
  }else{
   const batch=transferBatchRows();if(!batch.length)throw new Error('Hãy chọn kho, ngày đề xuất và phiếu trước.');
   from=batch[0].from;to=batch[0].to;requestDate=batch[0].date;code=transferAutoNumber(batch[0]);
-  const defaults=prepDefaults(batch);rows=batch.map(x=>({x,qty:prepValue(x,defaults),m:transferResolved(x)}));if(rows.some(r=>!/^\d+$/.test(String(r.qty))))throw new Error("Số thực gửi không hợp lệ");
+  const defaults=prepDefaults(batch);rows=batch.map(x=>({x,qty:prepQuantity(prepValue(x,defaults),x),m:transferResolved(x)}));
  }
  if(!rows.length)throw new Error('Phiếu không có sản phẩm để xuất.');
  total=rows.reduce((n,r)=>n+transferInt(r.x.proposed),0);
@@ -3269,13 +3419,14 @@ async function transferPdf(dispatchOnly=false){
 function transferCsv(){const rows=transferBatchRows();if(!rows.length)throw new Error('Không có phiếu để xuất');const headers=['Mã phiếu tự tạo','Ngày đề xuất','Kho xuất','Kho nhận','Mã 4 số','Size','SKU','Sản phẩm','SL đề xuất','Khả dụng HT kho xuất','Thực gửi hiện tại','SL gửi trên file nguồn','Còn chờ','Chi tiết lần gửi'];const body=rows.map(x=>{const s=transferResolved(x);return [transferAutoNumber(x),x.date,x.from,x.to,x.code,x.size,s.chosen?.sku||'',s.chosen?.product||x.product,x.proposed,s.available??'',transferTrackSent(x),x.sourceSent||0,transferTrackPending(x),transferEntriesWithLegacy(x).map(e=>e.date+': '+e.qty+(e.ref?' ('+e.ref+')':'')).join('; ')]});body.push(['TỔNG ĐỀ XUẤT','','','','','','','',rows.reduce((n,x)=>n+transferInt(x.proposed),0),'','','','','']);const escCsv=x=>{let s=String(x??'');if(/^[=+@-]/.test(s.trimStart()))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};download('\uFEFF'+[headers,...body].map(r=>r.map(escCsv).join(',')).join('\r\n'),'WorkHub_LuanChuyen_'+today()+'.csv','text/csv;charset=utf-8')}
 function transferOnInput(e){const t=e.target;
  if(['transferFrom','transferTo','transferRequestDate','transferBatch','transferHistoryMode'].includes(t.id)){
+  if(smartState.active[currentPrepKey()])try{savePrepDraft()}catch(err){toast('Không lưu được bản nháp: '+err.message,true)}
   if(['transferFrom','transferTo','transferRequestDate','transferBatch'].includes(t.id)&&transferPrepPhotos.length){transferPrepPhotos=[];transferPrepBatchKey='';toast('Đã bỏ chọn ảnh chờ tải khi đổi đợt đề xuất.')}
   if(t.id==='transferFrom'){transferFrom=t.value;transferTo='__init';transferRequestDate='__init';transferBatch='__init'}
   if(t.id==='transferTo'){transferTo=t.value;transferRequestDate='__init';transferBatch='__init'}
   if(t.id==='transferRequestDate'){transferRequestDate=t.value;transferBatch='__init'}
   if(t.id==='transferBatch'){transferBatch=t.value;transferPdfDispatch=''}
   if(t.id==='transferHistoryMode')transferHistoryMode=t.value;
-  transferDrafts.clear();render();return true;
+  transferDrafts.clear();transferRoutes();loadPrepDraft(currentPrepKey());render();return true;
  }
  if(t.id==='transferSearch'){transferSearch=t.value;clearTimeout(transferSearchTimer);transferSearchTimer=setTimeout(()=>{if(page==='transfers'){render();$('transferSearch')?.focus();$('transferSearch')?.setSelectionRange(transferSearch.length,transferSearch.length)}},210);return true}
  if(t.id==='transferDispatchDate'){transferDispatchDate=t.value;return true}
@@ -3285,7 +3436,7 @@ function transferOnInput(e){const t=e.target;
  if(t.id==='transferDispatchRef'){transferDispatchRef=t.value;return true}
  if(t.id==='transferPdfDispatch'){transferPdfDispatch=t.value;return true}
  if(t.id==='transferPrintRef'){transferPrintRef=t.value;return true}
- if(t.dataset.transferDraft){const q=t.value;if(q&&(!/^\d+$/.test(q)||Number(q)<0)){t.setCustomValidity('Nhập số nguyên từ 0 trở lên')}else t.setCustomValidity('');transferDrafts.set(t.dataset.transferDraft,q);smartTotal();return true}
+ if(t.dataset.transferDraft){const q=t.validity?.badInput?'INVALID':t.value;if(q&&(!/^\d+$/.test(q)||!Number.isSafeInteger(Number(q)))){t.setCustomValidity('Nhập số nguyên từ 0 trở lên')}else t.setCustomValidity('');transferDrafts.set(t.dataset.transferDraft,q);if(transferAppTicket(transferBatchRows())&&prepStatus(currentPrepKey())!=='Đã soạn'){smartState.active[currentPrepKey()]||={draft:[]};try{savePrepDraft()}catch(e){toast('Không lưu được bản nháp trên thiết bị: '+e.message,true)}}smartTotal();return true}
  if(t.dataset.transferSku){const x=(data.transfers||[]).find(v=>v.id===t.dataset.transferSku);if(x){x.resolvedSku=t.value;x.updatedAt=new Date().toISOString();transferPendingEdits=true;render()}return true}return false;
 }
 async function wh575ChangeHistory(mode){
@@ -3365,7 +3516,7 @@ function transferHandleSelectedFiles(event){
 }
 document.addEventListener('input',transferHandleSelectedFiles,true);
 document.addEventListener('change',transferHandleSelectedFiles,true);
-async function transferClickAction(action,el){switch(action){case 'transfer-import':await transferImport();break;case 'transfer-link':await transferLink();break;case 'transfer-source-auth':await transferAuthorizeSource();break;case 'transfer-refresh':await transferRefresh();break;case 'transfer-save':await transferSave();break;case 'transfer-send':await transferRecordDispatch();break;case 'transfer-pdf':await transferPdf(false);break;case 'transfer-pdf-dispatch':await transferPdf(true);break;case 'transfer-photo-history':await transferAttachPhotosToGroup(transferHistorySelected,transferArchivePhotos,'archive');break;case 'transfer-photo-batch':transferBeginPhotoUpload();break;case 'transfer-photo-clear':transferClearPrep();break;case 'transfer-photo-delete':await transferDeletePhoto(el?.dataset.photoId);break;case 'transfer-show-history':transferHistorySelected=el?.dataset.id||'';transferArchivePhotos=[];transferPhotoProgress='';wh575HistoryEditing='';render();break;case 'transfer-clear-history':transferHistoryDate='';transferHistoryShop='';transferHistoryQuery='';render();break;case 'transfer-history-edit':wh575HistoryEditing=transferHistorySelected;render();break;case 'transfer-history-cancel':wh575HistoryEditing='';render();break;case 'transfer-history-save':await wh575ChangeHistory('edit');break;case 'transfer-history-delete':await wh575ChangeHistory('delete');break;case 'transfer-csv':transferCsv();break;default:return false}return true}
+async function transferClickAction(action,el){switch(action){case 'transfer-import':await transferImport();break;case 'transfer-preset-hrv':transferUsePreset('hrv');break;case 'transfer-preset-file':transferUsePreset('file');break;case 'transfer-export-result':await transferExportAppResult();break;case 'transfer-link':await transferLink();break;case 'transfer-source-auth':await transferAuthorizeSource();break;case 'transfer-refresh':await transferRefresh();break;case 'transfer-save':await transferSave();break;case 'transfer-send':await transferRecordDispatch();break;case 'transfer-pdf':await transferPdf(false);break;case 'transfer-pdf-dispatch':await transferPdf(true);break;case 'transfer-photo-history':await transferAttachPhotosToGroup(transferHistorySelected,transferArchivePhotos,'archive');break;case 'transfer-photo-batch':transferBeginPhotoUpload();break;case 'transfer-photo-clear':transferClearPrep();break;case 'transfer-photo-delete':await transferDeletePhoto(el?.dataset.photoId);break;case 'transfer-show-history':transferHistorySelected=el?.dataset.id||'';transferArchivePhotos=[];transferPhotoProgress='';wh575HistoryEditing='';render();break;case 'transfer-clear-history':transferHistoryDate='';transferHistoryShop='';transferHistoryQuery='';render();break;case 'transfer-history-edit':wh575HistoryEditing=transferHistorySelected;render();break;case 'transfer-history-cancel':wh575HistoryEditing='';render();break;case 'transfer-history-save':await wh575ChangeHistory('edit');break;case 'transfer-history-delete':await wh575ChangeHistory('delete');break;case 'transfer-csv':transferCsv();break;default:return false}return true}
 
 
 // WorkHub 5.7.6.5 · Đinh & Chip: edit the owner's separate Sheet, preserve its formulas.
@@ -3977,7 +4128,7 @@ async function cloudDriveModifiedTime(){
  catch(e){console.warn('[WorkHub] Không xem được thời gian Sheet cập nhật; vẫn kiểm tra các tab nhỏ',e);return ''}
 }
 async function cloudSmartRefresh(options={}){
- if(!cloudIsConnected()||!data.settings.cloudSheetId||cloudRefreshBusy||cloudSyncBusy||cloudBusy||cloudBlocked)return false;
+ if(!cloudIsConnected()||!data.settings.cloudSheetId||cloudRefreshBusy||cloudSyncBusy||cloudBusy||cloudBlocked||transferSourceBusy||transferSaving)return false;
  cloudRefreshBusy=true;
  try{
   const revs=await cloudGetRevs();await transferReadSourceFromCloud(revs);if(Date.now()-whSharedLinksLastRead>4*60*1000){try{await whSharedLoad({seedLocal:false})}catch(e){console.warn('[WorkHub] Đọc liên kết nguồn:',e)}}let changed=0;
@@ -4184,6 +4335,7 @@ async function cloudLoad(){if(!cloudIsConnected()||!data.settings.cloudSheetId)t
 function cloudMarkDirty(k){if(!CLOUD_TABLES[k]||!data.settings.cloudSheetId)return;cloudDirty.add(k);data.settings.cloudDirtyKeys=[...cloudDirty];dbSet('settings',data.settings).catch(e=>console.warn('cloud dirty save',e));if(cloudIsReady())cloudScheduleSync();else cloudStatus('⚠ Có dữ liệu chưa đồng bộ · Đăng nhập/kiểm tra Sheets',true);refreshCloudBanner()}
 function cloudScheduleSync(){clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(()=>cloudFlush().catch(e=>cloudStatus('⚠ Đồng bộ lỗi: '+e.message,true)),1200)}
 async function cloudFlush(){
+ if((transferSourceBusy||transferAppCommitBusy)&&cloudIsReady()&&cloudDirty.size){cloudScheduleSync();return;}
  if(cloudSyncBusy||cloudBusy||cloudRefreshBusy||!cloudIsReady())return;
  cloudSyncBusy=true;
  try{
@@ -4382,7 +4534,14 @@ async function whBackendUpload(blob,fileName,onProgress,returnId){
 // Personal workspace: read-only shortcuts, no changes to source data.
 let personalFilter='', personalOnlyPending=true, personalPdfBusy=false;
 function personalGroups(){const groups=new Map();for(const x of data.transfers||[]){if(!x.from||!x.to||!x.date||!x.batch)continue;const key=JSON.stringify([x.from,x.to,x.date,x.batch]);if(!groups.has(key))groups.set(key,{key,from:x.from,to:x.to,date:x.date,batch:x.batch,rows:0,proposed:0,sent:0,pending:0});const g=groups.get(key);g.rows++;g.sent+=transferTrackSent(x);g.proposed+=transferInt(x.proposed);g.pending+=transferTrackPending(x)}return [...groups.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.to).localeCompare(String(b.to),'vi'))}
-function prepStatus(k){return smartState.holds[k]||smartState.closed?.[k]?'Đã soạn':smartState.active?.[k]?'Đang soạn':'Chưa soạn'}
+function prepStatus(k){
+ if(smartState.holds[k]||smartState.closed?.[k])return 'Đã soạn';
+ if(transferAppSavedKeys().has(k))return 'Đã soạn';
+ return smartState.active?.[k]?'Đang soạn':'Chưa soạn';
+}
+let transferAppSavedSnapshot=null,transferAppSavedKeySet=new Set();
+function transferAppSavedKeys(){if(transferAppSavedSnapshot===data.transfers)return transferAppSavedKeySet;const groups=new Map();for(const x of data.transfers||[]){const k=smartKey(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}transferAppSavedKeySet=new Set([...groups].filter(([,rows])=>transferAppSavedRows(rows)).map(([k])=>k));transferAppSavedSnapshot=data.transfers;return transferAppSavedKeySet}
+
 function personalList(){const q=stockKey(personalFilter);const groups=personalGroups().filter(g=>isOnlineWarehouse(g.from)&&!isOnlineWarehouse(g.to)&&(!personalOnlyPending||prepStatus(g.key)!=='Đã soạn')&&(!q||stockKey([g.from,g.to,g.date,g.batch].join(' ')).includes(q)));return `<div class="tablewrap"><table><thead><tr><th>Phiếu</th><th>Tổng đề xuất</th><th>Tổng thực gửi</th><th>Trạng thái</th></tr></thead><tbody>${groups.map(g=>`<tr><td><button data-personal-route="${esc(g.key)}">${esc(g.from)} → ${esc(g.to)}<small style="display:block">${esc(viDate(g.date))} · ${esc(g.batch)}</small></button></td><td>${g.proposed}</td><td>${smartState.holds[g.key]?.lines.reduce((n,z)=>n+z.qty,0)??smartState.closed?.[g.key]?.total??g.sent}</td><td>${prepStatus(g.key)}</td></tr>`).join('')}</tbody></table></div>`}
 function personalTransferPanel(){return `<section class="panel personal-hub"><h2>Phiếu soạn từ Kho ONL</h2><div class="flex personal-tools"><input id="personalFilter" placeholder="Tìm kho, ngày hoặc mã phiếu…" value="${esc(personalFilter)}"><label><input type="checkbox" id="personalPending" ${personalOnlyPending?'checked':''}> Ẩn phiếu đã soạn</label></div><div id="personalList">${personalList()}</div></section>`}
 document.addEventListener('input',e=>{if(e.target.id==='personalFilter'){personalFilter=e.target.value;const el=$('personalList');if(el)el.innerHTML=personalList()}});
@@ -4395,14 +4554,14 @@ function smartSave(){localStorage.setItem(smartStore,JSON.stringify(smartState))
 function smartKey(x){return JSON.stringify([x.from,x.to,x.date,x.batch])}
 function smartSku(x){const m=transferResolved(x);return m.chosen?JSON.stringify([transferWarehouseKey(x.from),m.chosen.sku]):null}
 function smartHeld(k,except){return Object.entries(smartState.holds).reduce((n,[g,h])=>n+(g===except?0:h.lines.filter(z=>z.k===k).reduce((a,z)=>a+z.qty,0)),0)}
-function smartRows(){return (data.transfers||[]).filter(x=>smartState.selected.includes(smartKey(x))&&!smartState.holds[smartKey(x)]&&transferInt(x.proposed)>0)}
+function smartRows(){return (data.transfers||[]).filter(x=>smartState.selected.includes(smartKey(x))&&prepStatus(smartKey(x))!=='Đã soạn'&&transferInt(x.proposed)>0)}
 function smartBuild(){const buckets=new Map();smartPlan=[];for(const x of smartRows()){const k=smartSku(x),m=transferResolved(x);if(!k||m.available==null||!Number.isFinite(Number(m.available))){smartPlan.push({x,k,qty:0,cap:0,error:true});continue}if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push({x,k,qty:0,stock:Math.max(0,Math.floor(Number(m.available))),need:transferInt(x.proposed)})}for(const [k,rows] of buckets){const stock=Math.min(...rows.map(r=>r.stock)),held=smartHeld(k),cap=Math.max(0,Math.min(stock-held,Math.floor(stock*smartState.pct/100)-held));let left=cap;while(left>0){let active=rows.filter(r=>r.qty<r.need);if(!active.length)break;let step=Math.max(1,Math.floor(left/active.length));for(const r of active){let q=Math.min(step,left,r.need-r.qty);r.qty+=q;left-=q;if(!left)break}}for(const r of rows){r.cap=cap;smartPlan.push(r)}}}
 const liteOpen=new Set();
 document.addEventListener("toggle",e=>{const k=e.target.dataset?.liteFold;if(k){if(e.target.open)liteOpen.add(k);else liteOpen.delete(k)}},true);
 function smartPanel(){const groups=personalGroups(),key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);return `<section class="panel"><div class="panel-head"><h2>Soạn hàng thông minh</h2><span class="note">Giữ tồn trên trình duyệt này · không sửa HRV</span></div><div class="flex"><label>Ngân sách gửi / SKU (%)<input id="smartPct" type="number" min="0" max="100" value="${esc(smartState.pct)}"></label><button id="smartSuggest">Chọn 2 phiếu gần nhất cùng kho</button><button id="smartBuild" class="primary">So sánh / chia đều</button></div><div style="max-height:220px;overflow:auto;margin:12px 0">${groups.filter(g=>g.pending>0||smartState.holds[g.key]).map(g=>`<label style="display:flex;align-items:center;gap:8px;padding:5px"><input style="width:auto;min-height:0" type="checkbox" data-smart-select="${esc(g.key)}" ${smartState.selected.includes(g.key)?'checked':''} ${smartState.holds[g.key]?'disabled':''}>${esc(g.from)} → ${esc(g.to)} · ${esc(g.date)} · ${g.pending} SP ${smartState.holds[g.key]?' · ĐÃ SOẠN':''}</label>`).join('')}</div><div class="tablewrap"><table><thead><tr><th>Kho nhận</th><th>Mã / size</th><th>HRV</th><th>Đã giữ</th><th>Xin</th><th>Gợi ý</th></tr></thead><tbody>${smartPlan.map(r=>`<tr><td>${esc(r.x.to)}</td><td>${esc(r.x.code+'/'+r.x.size)}</td><td>${r.stock??'?'}</td><td>${r.k?smartHeld(r.k):'?'}</td><td>${transferTrackPending(r.x)}</td><td>${r.error?'Chọn SKU / tải tồn':r.qty}</td></tr>`).join('')}</tbody></table></div><div class="flex" style="margin-top:12px"><button id="smartApply">Điền gợi ý vào phiếu đang mở</button><button id="smartHold" class="primary" ${smartState.holds[key]?'disabled':''}>Đã soạn phiếu đang mở</button><b id="smartTotal"></b></div><p class="note">30% là ngân sách chung của các phiếu chưa đối soát, làm tròn xuống. Có thể sửa thực gửi. Chỉ giải phóng giữ tồn khi HRV đã trừ hoặc hàng đã trả lại kệ.</p>${Object.entries(smartState.holds).map(([k,h])=>`<div class="flex"><span>${esc(JSON.parse(k).join(' · '))} — giữ ${h.lines.reduce((n,z)=>n+z.qty,0)} SP</span><button data-smart-release="${esc(k)}">Đối soát / trả hàng</button><button data-smart-restore="${esc(k)}">Nạp lại số đã soạn</button></div>`).join('')}</section>`}
 function smartTotal(){const defaults=prepDefaults(transferBatchRows());const el=$('smartTotal');if(el)el.textContent='Tổng thực gửi: '+transferBatchRows().reduce((n,x)=>{const v=Number(prepValue(x,defaults));return n+(Number.isSafeInteger(v)&&v>0?v:0)},0)+' SP';const live=$('whLiveSent');if(live&&el)live.textContent=el.textContent.replace('Tổng thực gửi: ','')}
 document.addEventListener('change',e=>{try{const t=e.target;if(t.dataset.smartSelect){smartState.selected=smartState.selected.filter(k=>k!==t.dataset.smartSelect);if(t.checked)smartState.selected.push(t.dataset.smartSelect);smartPlan=[];smartSave()}if(t.id==='smartPct'){const n=Number(t.value);if(t.value===''||!Number.isInteger(n)||n<0||n>100)throw Error('Nhập tỷ lệ 0–100');smartState.pct=n;smartPlan=[];smartSave();render()}}catch(err){toast(err.message,true)}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(b.id==='smartSuggest'){const gs=personalGroups().filter(g=>g.from===transferFrom&&g.pending>0&&!smartState.holds[g.key]);smartState.selected=gs.slice(0,2).map(g=>g.key);smartSave();smartBuild();render()}if(b.id==='smartBuild'){smartBuild();render()}if(b.id==='smartApply'){smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key&&!r.error);if(!rows.length)throw Error('Chọn phiếu đang mở trong danh sách so sánh');if(!confirm('Thay số thực gửi của phiếu đang mở bằng gợi ý?'))return;transferDrafts.clear();for(const r of rows)transferDrafts.set(r.x.id,String(r.qty));render()}if(b.id==='smartHold'){if(smartState.holds[key])return;prepMaterialize();const lines=[];for(const x of transferBatchRows()){const raw=transferDrafts.get(x.id)??transferTrackSent(x),qty=Number(raw);if(!Number.isSafeInteger(qty)||qty<0||qty>transferInt(x.proposed))throw Error('Số thực gửi không hợp lệ');if(!qty)continue;const k=smartSku(x);if(!k)throw Error('Chưa xác định SKU');lines.push({id:x.id,k,qty})}for(const k of new Set(lines.map(z=>z.k))){const x=transferBatchRows().find(x=>smartSku(x)===k),m=transferResolved(x),q=lines.filter(z=>z.k===k).reduce((n,z)=>n+z.qty,0);if(m.available==null||q+smartHeld(k)>Number(m.available))throw Error('Vượt tồn khả dụng hoặc chưa tải tồn');if(q+smartHeld(k)>Math.floor(Number(m.available)*smartState.pct/100)&&!confirm('Vượt ngân sách giữ bán. Bạn vẫn muốn soạn?'))return}if(!confirm('Xác nhận đã lấy hàng thực tế?'))return;smartState.holds[key]={lines,at:new Date().toISOString()};delete smartState.active[key];smartSave();smartBuild();render()}if(b.dataset.smartRelease){if(!confirm('Chỉ xác nhận nếu HRV đã trừ đủ số hàng này hoặc đã trả toàn bộ hàng về kệ. Tiếp tục?'))return;smartState.closed[b.dataset.smartRelease]={total:smartState.holds[b.dataset.smartRelease].lines.reduce((n,z)=>n+z.qty,0)};delete smartState.holds[b.dataset.smartRelease];smartSave();smartBuild();render()}if(b.dataset.smartRestore){if(b.dataset.smartRestore!==key)throw Error('Mở đúng phiếu trước khi nạp');if(!confirm('Thay số thực gửi hiện tại?'))return;transferDrafts.clear();for(const z of smartState.holds[key].lines)transferDrafts.set(z.id,String(z.qty));render()}}catch(err){toast(err.message,true)}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(b.id==='smartSuggest'){const gs=personalGroups().filter(g=>g.from===transferFrom&&g.pending>0&&!smartState.holds[g.key]);smartState.selected=gs.slice(0,2).map(g=>g.key);smartSave();smartBuild();render()}if(b.id==='smartBuild'){smartBuild();render()}if(b.id==='smartApply'){smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key&&!r.error);if(!rows.length)throw Error('Chọn phiếu đang mở trong danh sách so sánh');if(!confirm('Thay số thực gửi của phiếu đang mở bằng gợi ý?'))return;transferDrafts.clear();for(const r of rows)transferDrafts.set(r.x.id,String(r.qty));render()}if(b.id==='smartHold'){prepConfirmHold(key)}if(b.dataset.smartRelease){if(!confirm('Chỉ xác nhận nếu HRV đã trừ đủ số hàng này hoặc đã trả toàn bộ hàng về kệ. Tiếp tục?'))return;smartState.closed[b.dataset.smartRelease]={total:smartState.holds[b.dataset.smartRelease].lines.reduce((n,z)=>n+z.qty,0),lines:smartState.holds[b.dataset.smartRelease].lines.map(z=>({...z})),at:smartState.holds[b.dataset.smartRelease].at};delete smartState.holds[b.dataset.smartRelease];smartSave();smartBuild();render()}if(b.dataset.smartRestore){if(b.dataset.smartRestore!==key)throw Error('Mở đúng phiếu trước khi nạp');if(!confirm('Thay số thực gửi hiện tại?'))return;transferDrafts.clear();for(const z of smartState.holds[key].lines)transferDrafts.set(z.id,String(z.qty));render()}}catch(err){toast(err.message,true)}});
 const smartObserver=new MutationObserver(()=>{if($('smartTotal')&&!$('smartTotal').textContent)smartTotal()});smartObserver.observe($('content'),{childList:true});
 
 
@@ -4415,10 +4574,70 @@ smartState.active ||= {}; smartState.closed ||= {};
 function currentPrepKey(){return JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch])}
 function savePrepDraft(){const k=currentPrepKey();if(smartState.active[k]){smartState.active[k].draft=[...transferDrafts];smartSave()}}
 function loadPrepDraft(k){for(const [id,v] of smartState.active[k]?.draft||[])transferDrafts.set(id,v)}
-function prepDefaults(batch){const out=new Map();if(!batch.length||!isOnlineWarehouse(batch[0].from)||prepStatus(smartKey(batch[0]))==='Đã soạn'||batch.some(x=>transferTrackSent(x)>0||x.sourceSentPresent===true))return out;const left=new Map();for(const x of batch){const k=smartSku(x),m=transferResolved(x);if(!k||m.available==null||!Number.isFinite(Number(m.available)))continue;if(!left.has(k))left.set(k,Math.max(0,Math.floor(Number(m.available)*.3)-smartHeld(k,smartKey(x))));const q=Math.min(left.get(k),transferInt(x.proposed));out.set(x.id,q);left.set(k,left.get(k)-q)}return out}
-function prepValue(x,defaults){if(transferDrafts.has(x.id))return transferDrafts.get(x.id);const h=smartState.holds[smartKey(x)];if(h)return String(h.lines.find(z=>z.id===x.id)?.qty??0);return String(defaults.get(x.id)??transferTrackSent(x))}
-function prepMaterialize(){const batch=transferBatchRows(),defaults=prepDefaults(batch);for(const x of batch)if(!transferDrafts.has(x.id)&&defaults.has(x.id))transferDrafts.set(x.id,String(defaults.get(x.id)))}
-function simplePrepPanel(){const key=currentPrepKey(),h=smartState.holds[key],done=prepStatus(key)==='Đã soạn',gs=personalGroups().filter(g=>g.from===transferFrom&&prepStatus(g.key)!=='Đã soạn'&&g.key!==key);return `<section class="panel"><div class="flex"><b id="smartTotal"></b><button id="prepStart" ${done||!transferBatchRows().length?'disabled':''}>${smartState.active[key]?'Đang soạn':'Bắt đầu soạn'}</button><button id="smartHold" class="primary" ${done||!transferBatchRows().length?'disabled':''}>${done?'✓ Đã soạn':'Đã soạn'}</button></div>${Object.entries(smartState.holds).map(([k,v])=>`<div class="flex"><small>${esc(JSON.parse(k).slice(1,3).join(' · '))}: giữ ${v.lines.reduce((n,z)=>n+z.qty,0)} SP</small><button data-smart-release="${esc(k)}">HRV đã trừ / trả hàng</button></div>`).join('')}</section>`}
+function prepDefaults(batch,mode){
+ const out=new Map();if(!batch.length||prepStatus(smartKey(batch[0]))==='Đã soạn')return out;
+ const imported=transferAppTicket(batch);
+ if(!imported&&(!isOnlineWarehouse(batch[0].from)||batch.some(x=>transferTrackSent(x)>0||x.sourceSentPresent===true)))return out;
+ const chosenMode=imported?(mode||transferAppInfo(batch[0]).mode):'hrv',left=new Map();
+ for(const x of batch){
+  const info=transferAppInfo(x),k=smartSku(x),m=transferResolved(x);
+  const known=k&&m.available!=null&&Number.isFinite(Number(m.available));
+  if(known&&!left.has(k))left.set(k,Math.max(0,Math.floor(Number(m.available)*.3)-smartHeld(k,smartKey(x))));
+  let qty;
+  if(chosenMode==='file'&&info&&info.suggested!==null)qty=info.suggested;
+  else if(known)qty=Math.min(left.get(k),transferInt(x.proposed));
+  else continue;
+  out.set(x.id,qty);if(known)left.set(k,Math.max(0,left.get(k)-qty));
+ }
+ return out;
+}
+function prepValue(x,defaults){
+ if(transferAppInfo(x)){const qty=transferConfirmedQty(x);if(qty!==null)return String(qty)}
+ if(transferDrafts.has(x.id))return transferDrafts.get(x.id);
+ const prior=smartState.active?.[smartKey(x)]?.draft?.find(([id])=>id===x.id);if(prior)return String(prior[1]);
+ const h=smartState.holds[smartKey(x)];if(h)return String(h.lines.find(z=>z.id===x.id)?.qty??0);
+ return String(defaults.get(x.id)??transferTrackSent(x))
+}
+function prepQuantity(raw,x){
+ const v=String(raw??'').trim(),label=x.code+'/'+x.size;
+ if(v==='')return 0;
+ if(!/^\d+$/.test(v)||!Number.isSafeInteger(Number(v)))throw Error('Số thực gửi không hợp lệ tại '+label+'. Nhập số nguyên từ 0 trở lên.');
+ return Number(v);
+}
+function prepConfirmHold(key){
+ if(prepStatus(key)==='Đã soạn')return;
+ const batch=transferBatchRows();
+ if(!batch.length)throw Error('Hãy chọn phiếu cần soạn.');
+ const defaults=prepDefaults(batch),lines=[],bySku=new Map(),warnings=[],values=new Map();
+ for(const x of batch){
+  const qty=prepQuantity(prepValue(x,defaults),x),label=x.code+'/'+x.size,proposed=transferInt(x.proposed);
+  values.set(x.id,String(qty));
+  if(qty>proposed)warnings.push(label+': thực gửi '+qty+', đề xuất '+proposed+' (vượt '+(qty-proposed)+' SP)');
+  const m=transferResolved(x),k=smartSku(x);
+  if(!qty){if(transferAppInfo(x)&&(!k||m.available==null))warnings.push(label+': chưa khớp SKU hoặc thiếu tồn HRV; đang xác nhận 0 SP.');continue;}
+  if(!k)throw Error(label+': '+m.status+'. '+(transferAppInfo(x)?'Kiểm tra SKU '+x.sourceSku+' trong file tồn HRV trước khi xác nhận.':'Chọn đúng SKU trước khi xác nhận.'));
+  if(m.available==null||m.available===''||!Number.isFinite(Number(m.available)))throw Error(label+': chưa có tồn khả dụng HRV. Hãy cập nhật file tồn trước khi xác nhận.');
+  lines.push({id:x.id,k,qty});
+  const group=bySku.get(k)||{label,qty:0,available:Number(m.available)};
+  group.qty+=qty;group.available=Math.min(group.available,Number(m.available));bySku.set(k,group);
+ }
+ for(const [k,g] of bySku){
+  const held=smartHeld(k,key),left=Math.max(0,g.available-held);
+  if(g.qty>left)throw Error(g.label+': thực gửi '+g.qty+' SP, chỉ còn '+left+' SP khả dụng sau khi trừ '+held+' SP đã soạn phiếu khác (HRV: '+g.available+'). Kiểm tra lại số lượng hoặc cập nhật tồn.');
+  if(g.qty+held>Math.floor(g.available*smartState.pct/100))warnings.push(g.label+': vượt mức gợi ý '+smartState.pct+'% tồn.');
+ }
+ const total=lines.reduce((n,z)=>n+z.qty,0);
+ const detail=warnings.length?'\n\nLưu ý:\n'+warnings.slice(0,12).join('\n')+(warnings.length>12?'\n… và '+(warnings.length-12)+' lưu ý khác.':''):'';
+ if(!confirm('Xác nhận đã soạn '+total+' SP cho phiếu này?'+(total===0?'\nPhiếu sẽ được đánh dấu đã soạn với 0 SP.':'')+detail+'\n\nLưu theo số lượng thực tế bạn đã nhập.'))return;
+ const previousActive=smartState.active[key];
+ smartState.holds[key]={lines,at:new Date().toISOString()};
+ delete smartState.active[key];
+ try{smartSave()}catch(err){delete smartState.holds[key];if(previousActive)smartState.active[key]=previousActive;throw Error('Không lưu được trạng thái Đã soạn trên thiết bị: '+err.message)}
+ for(const [id,value] of values)transferDrafts.set(id,value);
+ smartBuild();render();toast('Đã soạn '+total+' SP theo số thực gửi.');
+}
+function prepMaterialize(){const batch=transferBatchRows(),defaults=prepDefaults(batch);for(const x of batch)if(!transferDrafts.has(x.id)&&defaults.has(x.id))transferDrafts.set(x.id,String(prepValue(x,defaults)))}
+function simplePrepPanel(){const key=currentPrepKey(),h=smartState.holds[key],done=prepStatus(key)==='Đã soạn',gs=personalGroups().filter(g=>g.from===transferFrom&&prepStatus(g.key)!=='Đã soạn'&&g.key!==key);return `<section class="panel"><div class="flex"><b id="smartTotal"></b><button id="prepStart" ${done||!transferBatchRows().length?'disabled':''}>${smartState.active[key]?'Đang soạn':'Bắt đầu soạn'}</button><button id="smartHold" class="primary" ${done||!transferBatchRows().length?'disabled':''}>${done?'✓ Đã soạn':'Đã soạn'}</button></div><p class="note">Số thực gửi có thể lớn hoặc nhỏ hơn đề xuất (kể cả 0). WorkHub chỉ cảnh báo khi vượt đề xuất hoặc mức gợi ý, đồng thời kiểm tra tồn còn lại.</p>${Object.entries(smartState.holds).map(([k,v])=>`<div class="flex"><small>${esc(JSON.parse(k).slice(1,3).join(' · '))}: giữ ${v.lines.reduce((n,z)=>n+z.qty,0)} SP</small><button data-smart-release="${esc(k)}">HRV đã trừ / trả hàng</button></div>`).join('')}</section>`}
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id==='prepStart'){smartState.active[currentPrepKey()] ||= {draft:[]};savePrepDraft();render()}});
 document.addEventListener('input',e=>{if(e.target.dataset.transferDraft)savePrepDraft()});
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='simpleFill')return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(!transferBatchRows().length||smartState.holds[key])return;smartState.pct=30;smartState.selected=[key,...smartState.selected.filter(k=>k!==key&&JSON.parse(k)[0]===transferFrom&&!smartState.holds[k])];smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key);if(!rows.length)throw Error('Không có hàng cần soạn');if(transferDrafts.size&&!confirm('Thay số thực gửi bằng gợi ý 30%?'))return;transferDrafts.clear();for(const r of rows)if(!r.error)transferDrafts.set(r.x.id,String(r.qty));smartSave();render();if(rows.some(r=>r.error))toast('Một số mã chưa xác định được tồn hoặc SKU; hãy nhập thủ công.',true)}catch(err){toast(err.message,true)}});
