@@ -2,7 +2,7 @@
 <html lang="vi" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133a34">
-<meta name="google" content="notranslate"><title>WorkHub 6.5 — File Transfer Workspace</title>
+<meta name="google" content="notranslate"><title>WorkHub 6.5.1 — File Transfer Workspace</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
@@ -1968,6 +1968,10 @@ html body[data-wh-look=focus][data-theme]:not(#_):not(#__) #mobileNav>:nth-child
 html body[data-wh-look=focus][data-theme]:not(#_):not(#__) #mobileNav>:nth-child(3){order:2} html body[data-wh-look=focus][data-theme]:not(#_):not(#__) #mobileNav>:nth-child(-n+2){order:1} html body[data-wh-look=focus][data-theme]:not(#_):not(#__) #mobileNav>:nth-child(5){order:4}}
 }
 </style>
+<style id="wh-transfer-651">
+.transfer-compact .panel{margin-bottom:12px}.transfer-compact .transfer-file-controls{grid-template-columns:minmax(0,1fr) auto!important;align-items:end}.transfer-compact .personal-tools select{width:auto;min-width:120px}.transfer-compact .personal-tools label{white-space:nowrap}.transfer-compact .wh-selected-transfer td{background:rgba(20,160,140,.10)!important}.transfer-compact .personal-hub #personalList{max-height:300px;overflow:auto}.transfer-compact .transfer-prep-table{min-width:620px;table-layout:fixed}.transfer-compact .transfer-prep-table th:nth-child(1){width:19%}.transfer-compact .transfer-prep-table th:nth-child(2){width:33%}.transfer-compact .transfer-prep-table th:nth-child(3){width:13%}.transfer-compact .transfer-prep-table th:nth-child(4){width:19%}.transfer-compact .transfer-prep-table th:nth-child(5){width:16%}.transfer-compact .transfer-prep-table input{width:100%;max-width:105px}.transfer-compact .wh-compact-actions{flex-wrap:wrap;gap:10px;margin-top:14px}.transfer-compact .wh-compact-actions label{display:flex;align-items:center;gap:8px}.transfer-compact .wh-compact-actions input{width:auto}.transfer-compact details>summary{cursor:pointer;padding:10px 0;font-weight:650}.transfer-compact .transfer-batch-evidence{margin-top:0}.transfer-compact .wh-compact-holds .flex{margin-top:8px;justify-content:space-between}.transfer-compact .transfer-three-numbers{margin:12px 0}.transfer-compact .transfer-prep-heading{gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.transfer-compact .transfer-file-controls{grid-template-columns:1fr!important}.transfer-compact .personal-tools{flex-wrap:wrap}.transfer-compact .personal-tools select{flex:1}.transfer-compact .personal-tools>input{min-width:150px}.transfer-compact .transfer-prep-table{min-width:0!important}.transfer-compact .transfer-prep-table td:nth-child(3)::before{content:'SL xin'!important}.transfer-compact .transfer-prep-table td:nth-child(4)::before{content:'Tồn còn lấy'!important}.transfer-compact .transfer-prep-table td:nth-child(5)::before{content:'SL soạn'!important}.transfer-compact .transfer-prep-table input{max-width:none!important}}
+</style>
 </head>
 <body>
 <div class="app"><aside class="side">
@@ -1978,7 +1982,7 @@ html body[data-wh-look=focus][data-theme]:not(#_):not(#__) #mobileNav>:nth-child
   <header class="topbar"><div class="headline"><div class="overline" id="todayLabel">WORKHUB WMS <span class="ref-crumb">/</span> <strong>TRUNG TÂM VẬN HÀNH</strong></div><h1 id="pageTitle">Tổng quan</h1><p id="pageSub">Tác vụ kho · Công việc · Dữ liệu</p></div><div class="topright"><button class="wh-command" type="button" data-action="quick-open" title="Tìm nhanh chức năng · Ctrl+K" aria-label="Mở tìm nhanh">⌕ <span>Tìm nhanh...</span><kbd>⌘K</kbd></button><button class="wh-universal-scan" type="button" data-action="universal-scan" aria-label="Mở trung tâm quét barcode hoặc QR">▣ <span>Quét mã</span></button><button class="reminder-bell" type="button" data-action="reminder-open" aria-label="Xem nhắc việc"><span class="bell-glyph" aria-hidden="true">🔔</span> <span class="bell-label">Nhắc việc</span><span class="hidden" id="reminderCount">0</span></button><button class="ref-theme" type="button" data-action="theme" aria-label="Đổi giao diện sáng tối" title="Chuyển sáng / tối">☾</button><button class="cloud-pill warning" id="cloudTopStatus" data-action="cloud-connect" type="button" title="Bấm để kết nối Google ngay, không cần vào Cài đặt">↗ Kết nối Google</button><button class="primary" id="quickAdd" data-action="add" data-kind="tasks">+ Tạo công việc</button></div></header>
   <div id="globalBanner" class="banner warn">Chưa kết nối Google.</div>
   <div id="content"></div>
-  <div class="footerline">WorkHub 6.5 · File Transfer Workspace</div>
+  <div class="footerline">WorkHub 6.5.1 · File Transfer Workspace</div>
 </main></div>
 <div id="moreMenu" class="more-menu hidden" aria-label="Các mục WorkHub khác"><div class="more-menu-title">Đi đến</div><div class="more-menu-grid"><button data-page="count">Kiểm kho</button><button data-page="mistakes">Giao sai / PIC</button><button data-page="reports">Báo cáo</button><button data-page="settings">Cài đặt</button></div></div><nav id="mobileNav" class="mobile-nav" aria-label="Thanh điều hướng điện thoại"></nav>
 <dialog class="modal" id="modal"><div class="modalinner"><div class="modalhead"><h2 id="modalTitle">Thông tin</h2><button class="small" type="button" data-action="close-modal">✕</button></div><form id="editForm"><div id="modalFields" class="form-grid"></div><div class="modalfoot"><button class="danger" type="button" id="deleteBtn" data-action="delete-record">Xóa</button><div class="flex"><button type="button" data-action="close-modal">Hủy</button><button type="submit" class="primary">Lưu thông tin</button></div></div></form></div></dialog>
@@ -2634,7 +2638,8 @@ function transferRoutes(){const all=(data.transfers||[]);const origins=[...new S
  const batches=[...new Set(selected.map(x=>x.batch))].sort((a,b)=>a.localeCompare(b,'vi'));if(transferBatch==='__init'||(transferBatch&&!batches.includes(transferBatch)))transferBatch=batches[0]||'';
  return {origins,availableTos,dates,batches};}
 function transferCurrentRows(){transferRoutes();let all=(data.transfers||[]).filter(x=>(!transferFrom||x.from===transferFrom)&&(!transferTo||x.to===transferTo)&&(!transferRequestDate||x.date===transferRequestDate)&&(!transferBatch||x.batch===transferBatch));const s=stockKey(transferSearch);if(s)all=all.filter(x=>[x.batch,x.code,x.product,x.size,x.from,x.to,x.resolvedSku].some(v=>stockKey(v).includes(s)));if(transferHistoryMode==='pending')all=all.filter(x=>transferTrackPending(x)>0);else if(transferHistoryMode==='done')all=all.filter(x=>transferTrackPending(x)===0);return all}
-function transferBatchRows(){transferRoutes();return (data.transfers||[]).filter(x=>x.batch===transferBatch&&x.from===transferFrom&&x.to===transferTo&&x.date===transferRequestDate)}
+function transferOrderedRows(rows){return transferAppTicket(rows)?rows.sort((a,b)=>transferAppInfo(a).stt-transferAppInfo(b).stt):rows}
+function transferBatchRows(){transferRoutes();return transferOrderedRows((data.transfers||[]).filter(x=>x.batch===transferBatch&&x.from===transferFrom&&x.to===transferTo&&x.date===transferRequestDate))}
 function transferDuplicateKey(x){return stockKey(x.code)+'|'+stockKey(x.size)}
 function transferDuplicateKeys(rows){const n=new Map();for(const x of rows){const k=transferDuplicateKey(x);n.set(k,(n.get(k)||0)+1)}return new Set([...n].filter(([,count])=>count>1).map(([k])=>k))}
 
@@ -2952,29 +2957,23 @@ function transferHistoryFiltered(){
  return transferAllSentHistory().filter(h=>(!transferHistoryDate||h.date===transferHistoryDate)&&(!transferHistoryShop||h.from===transferHistoryShop||h.to===transferHistoryShop)&&(!q||stockKey([h.date,h.to,h.from,h.batch,...h.rows.flatMap(y=>[y.x.code,y.x.size,y.x.product])].join(' ')).includes(q)));
 }
 function renderTransfers(){
- const {origins,availableTos,dates,batches}=transferRoutes();
- const batch=transferBatchRows(),duplicateKeys=transferDuplicateKeys(batch),defaults=prepDefaults(batch);
+ const batch=transferFocusRows(),key=currentPrepKey();
  if(!transferDispatchDate)transferDispatchDate=today();
- const prop=batch.reduce((n,x)=>n+transferInt(x.proposed),0),sent=batch.reduce((n,x)=>n+transferTrackSent(x),0);
- const ref=batch.length?transferAutoNumber(batch[0]):'';
- return `<div class="transfer-workspace transfer-v574">${transferFileImportPanel()}${personalTransferPanel()}${simplePrepPanel()}
- <section class="panel transfer-simple-hero"><div class="panel-head"><div><span class="panel-eyebrow">LUÂN CHUYỂN ONLINE ↔ CỬA HÀNG</span><h2>Luân chuyển hàng</h2></div><span class="badge info">${number((data.transfers||[]).length)} mã đề xuất</span></div>
- 
- <div class="transfer-selector-grid"><label>Kho xuất<select id="transferFrom">${transferOpt(origins,transferFrom)}</select></label><label>Kho nhận<select id="transferTo">${transferOpt(availableTos,transferTo)}</select></label><label>Ngày đề xuất<select id="transferRequestDate">${transferOpt(dates,transferRequestDate,viDate)}</select></label><label>Phiếu / Nhóm đề xuất<select id="transferBatch">${transferOpt(batches,transferBatch,v=>v.startsWith('TAM-')?'Đề xuất ngày '+viDate(transferRequestDate):v)}</select></label></div>
- </section>
- ${!(data.transfers||[]).length?'<section class="panel"><div class="empty">Chưa có phiếu đề xuất. Hãy chọn file phiếu soạn hàng xuất từ app công ty và bấm Nhập phiếu.</div></section>':`
- <section class="panel transfer-prepare"><div class="transfer-section-heading"><div><span class="panel-eyebrow">PHIẾU ĐANG SOẠN</span><h2>${esc(transferFrom)} → ${esc(transferTo)}</h2><p class="note">${esc(viDate(transferRequestDate))} · ${esc(ref)}</p></div><button type="button" class="primary" data-action="transfer-pdf">${whIcon('download',17)} In phiếu soạn</button></div>
- ${transferAppTicket(batch)?`<div class="transfer-file-options"><small>Phiếu gốc: <b>${esc(batch[0].batch)}</b> · SL soạn file: <b>${number(batch.reduce((n,x)=>n+(transferAppInfo(x).suggested??0),0))} SP</b></small><div class="flex">${prepStatus(currentPrepKey())!=='Đã soạn'?'<button type="button" data-action="transfer-preset-hrv">Dùng gợi ý 30%</button><button type="button" data-action="transfer-preset-file">Dùng SL soạn file</button>':'<button type="button" data-action="transfer-export-result">Xuất Excel kết quả</button>'}</div></div>`:''}
- ${wh575StockNotice()}<div class="transfer-three-numbers"><div><small>Đề xuất</small><b>${number(prop)} SP</b></div><div><small>Thực gửi đang nhập</small><b id="whLiveSent">${number(batch.reduce((n,x)=>n+(Number(prepValue(x,defaults))||0),0))} SP</b></div><div><small>Trạng thái</small><b>${prepStatus(currentPrepKey())}</b></div></div>
- 
- <div class="transfer-prep-heading"><h3>Mã hàng cần soạn <span class="muted">(${number(batch.length)} dòng)</span></h3><label>Ngày thực gửi <input id="transferDispatchDate" type="date" value="${esc(transferDispatchDate)}"></label></div>
- <div class="tablewrap transfer-prep-wrap wh-no-auto-page"><table class="transfer-prep-table"><thead><tr><th>Mã / Size</th><th>Sản phẩm</th><th>SL đề xuất</th><th>Khả dụng HRV</th><th>Đã soạn phiếu khác</th><th>Thực gửi</th></tr></thead><tbody>${batch.map(x=>{const m=transferResolved(x),num=transferTrackPending(x),value=prepValue(x,defaults),duplicated=duplicateKeys.has(transferDuplicateKey(x));return `<tr class="${duplicated?'transfer-duplicate':''}"><td><b>${esc(x.code)}</b>${duplicated?'<small class="transfer-duplicate-label">⚠ Mã / size trùng trong phiếu</small>':''}<small>Size ${esc(x.size)}</small><small>${esc(m.chosen?.sku||x.sourceSku||'')}</small></td><td><b>${esc(m.chosen?.product||x.product||'Sản phẩm chưa rõ')}</b><small>${esc(x.variantHint||'')}</small>${m.choices.length>1?`<label class="transfer-ambiguous">Chọn SKU đúng<select data-transfer-sku="${esc(x.id)}"><option value="">Chưa chọn (${m.choices.length} SKU)</option>${transferOpt(m.choices.map(y=>y.sku),x.resolvedSku||'')}</select></label>`:''}</td><td class="transfer-number">${number(x.proposed)}${transferAppInfo(x)?`<small class="note">File soạn: ${transferAppInfo(x).suggested===null?'—':number(transferAppInfo(x).suggested)}</small>`:''}</td><td class="transfer-number">${m.available===null?'<span class="transfer-unmatched" title="'+esc(m.status)+'">'+esc(m.status)+'</span>':number(m.available)}</td><td class="${smartSku(x)&&smartHeld(smartSku(x),currentPrepKey())>0?'wh-held':''}">${smartSku(x)?smartHeld(smartSku(x),currentPrepKey()):"—"}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-transfer-draft="${esc(x.id)}" value="${esc(value)}" ${transferAppInfo(x)&&prepStatus(currentPrepKey())==='Đã soạn'?'readonly':''} placeholder="0" aria-label="Thực gửi ${esc(x.code)} size ${esc(x.size)}"></td></tr>`}).join('')}</tbody></table></div>
- <div class="transfer-batch-evidence"><div class="transfer-evidence-heading"><div><span class="transfer-label-icon">${whIcon('count',18)}</span><div><h3>Ảnh phiếu của đợt</h3><p>Chụp các trang đã điền · Không cần nhập Thực gửi</p></div></div><span class="transfer-count-bubble">${number(transferBatchPhotos(batch).length)} ảnh đã lưu</span></div>
+ const defaults=prepDefaults(batch),duplicateKeys=transferDuplicateKeys(batch),done=batch.length&&prepStatus(key)==='Đã soạn',app=transferAppTicket(batch),stats=transferDraftStats(batch,defaults);
+ const prop=batch.reduce((n,x)=>n+transferInt(x.proposed),0),ref=batch.length?(app?batch[0].batch:transferAutoNumber(batch[0])):'';
+ return `<div class="transfer-workspace transfer-v574 transfer-compact">${transferFileImportPanel()}${personalTransferPanel()}
+ ${!batch.length?'':`<section class="panel transfer-prepare">
+ <div class="transfer-section-heading"><div><span class="panel-eyebrow">${app?'PHIẾU SOẠN TỪ APP CÔNG TY':'PHIẾU CŨ'}</span><h2>${esc(transferFrom)} → ${esc(transferTo)}</h2><p class="note">${esc(ref)} · ${esc(viDate(transferRequestDate))} · ${esc(prepStatus(key))}</p></div><button type="button" class="primary" data-action="transfer-pdf">${whIcon('download',17)} Xuất PDF</button></div>
+ ${wh575StockNotice()}
+ <div class="transfer-three-numbers"><div><small>SL xin</small><b>${number(prop)} SP</b></div><div><small>SL soạn đã nhập</small><b id="whLiveSent">${stats.entered?number(stats.total)+' SP':'—'}</b></div><div><small>Dòng đã nhập</small><b id="whFillProgress">${stats.entered}/${batch.length}</b></div></div>
+ <div class="transfer-prep-heading"><h3>Danh sách soạn</h3><small class="note">${done?'Đã xác nhận số lượng.':'Tự nhập SL soạn; ô trống vẫn để trống trên PDF.'}</small></div>
+ <div class="tablewrap transfer-prep-wrap wh-no-auto-page"><table class="transfer-prep-table"><thead><tr><th>Mã / Size</th><th>Sản phẩm</th><th>SL xin</th><th>Tồn còn lấy</th><th>SL soạn</th></tr></thead><tbody>${batch.map(x=>{const m=transferResolved(x),sku=smartSku(x),held=sku?smartHeld(sku,key):0,known=m.available!==null&&m.available!==''&&Number.isFinite(Number(m.available)),value=prepValue(x,defaults),duplicated=duplicateKeys.has(transferDuplicateKey(x));return `<tr class="${duplicated?'transfer-duplicate':''}"><td><b>${esc(x.code)}</b><small>Size ${esc(x.size)}</small><small>${esc(x.sourceSku||m.chosen?.sku||'')}</small>${duplicated?'<small class="transfer-duplicate-label">Mã/size trùng</small>':''}</td><td><b>${esc(x.product||m.chosen?.product||'Sản phẩm chưa rõ')}</b><small>${esc(x.variantHint||'')}</small>${m.choices.length>1?`<label class="transfer-ambiguous">Chọn SKU đúng<select data-transfer-sku="${esc(x.id)}" ${done?'disabled':''}><option value="">Chưa chọn (${m.choices.length} SKU)</option>${transferOpt(m.choices.map(y=>y.sku),x.resolvedSku||'')}</select></label>`:''}</td><td class="transfer-number">${number(x.proposed)}</td><td class="transfer-number">${known?`<b class="${Number(m.available)-held<=0?'wh-minus':''}">${number(Math.max(0,Number(m.available)-held))}</b>${held?`<small class="wh-held">HRV ${number(m.available)} · giữ ${held}</small>`:''}`:`<span class="transfer-unmatched" title="${esc(m.status)}">${esc(m.status)}</span>`}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-transfer-draft="${esc(x.id)}" value="${esc(value)}" ${done?'readonly':''} placeholder="—" aria-label="SL soạn ${esc(x.code)} size ${esc(x.size)}"></td></tr>`}).join('')}</tbody></table></div>
+ <div class="transfer-savebar wh-compact-actions">${done?`<span class="badge info">✓ Đã soạn</span><label>Ngày thực gửi <input id="transferDispatchDate" type="date" value="${esc(transferDispatchDate)}"></label>${app?`<button type="button" data-action="transfer-export-result">Xuất Excel</button><button type="button" class="primary" data-action="transfer-send" ${transferSaving?'disabled':''}>${transferAppSavedRows(batch)?'Đã lưu · Lưu lại':'Lưu số thực gửi'}</button>`:'<button type="button" class="primary" data-action="transfer-send">Lưu số thực gửi</button>'}`:`<small class="note">Có thể xuất PDF trước khi nhập số.</small><button id="smartHold" type="button" class="primary">${whIcon('check',17)} Đã soạn</button>`}</div>
+ <details data-lite-fold="transfer-photos" ${transferPrepPhotos.length||liteOpen.has('transfer-photos')?'open':''}><summary>Ảnh phiếu · ${transferBatchPhotos(batch).length} ảnh đã lưu</summary><div class="transfer-batch-evidence">
  ${transferPhotoThumbs(transferBatchPhotos(batch))}
- <div class="transfer-evidence-controls"><label class="transfer-photo-choose">${whIcon('plus',16)} Chọn ảnh<input type="file" id="transferPrepPhotoInput" accept="image/*" multiple aria-label="Chọn nhiều ảnh phiếu giấy của cùng một đợt"></label><small id="transferPrepSelection">${transferPrepPhotos.length?transferPrepPhotos.length+' ảnh chờ tải':'Có thể chọn nhiều trang cùng lúc'}</small>${transferPrepPhotos.length?'<button type="button" class="small" data-action="transfer-photo-clear">Bỏ chọn</button>':''}<button type="button" class="primary" data-action="transfer-photo-batch" ${transferPhotoUploading?'disabled':''}>${whIcon('cloud',17)} Lưu ảnh lên Drive</button></div>
- <small id="transferPhotoState" class="transfer-photo-state" role="status">${esc(transferPhotoProgress||'Ảnh được lưu riêng theo đợt đề xuất, không làm thay đổi số lượng hàng.')}</small></div>
-  <div class="transfer-savebar"><span class="note">${transferAppTicket(batch)?'Lưu kết quả đã xác nhận vào WorkHub riêng, không cộng dồn. Không ghi ngược app công ty.':'Lưu lịch sử thực gửi phiếu cũ vào WorkHub riêng.'}</span><button type="button" class="primary" data-action="transfer-send" ${transferSaving?'disabled':''}>${whIcon('check',17)} Lưu số thực gửi</button></div></section>`}
-</div>`;
+ <div class="transfer-evidence-controls"><label class="transfer-photo-choose">${whIcon('plus',16)} Chọn ảnh<input type="file" id="transferPrepPhotoInput" accept="image/*" multiple aria-label="Chọn ảnh phiếu giấy"></label><small id="transferPrepSelection">${transferPrepPhotos.length?transferPrepPhotos.length+' ảnh chờ tải':'Chọn nhiều trang cùng lúc'}</small>${transferPrepPhotos.length?'<button type="button" class="small" data-action="transfer-photo-clear">Bỏ chọn</button>':''}<button type="button" class="primary" data-action="transfer-photo-batch" ${transferPhotoUploading?'disabled':''}>${whIcon('cloud',17)} Lưu ảnh lên Drive</button></div>
+ <small id="transferPhotoState" class="transfer-photo-state" role="status">${esc(transferPhotoProgress||'Ảnh được lưu theo phiếu, không đổi số lượng.')}</small></div></details>
+ </section>`}${simplePrepPanel()}</div>`;
 }
 
 /* 6.3.2: Stable source comparisons; no phantom transfer saves on read-only refresh. */
@@ -3120,7 +3119,7 @@ async function transferRecordDispatch(){
 // WorkHub 6.5: App company export -> local WorkHub request queue.
 // Metadata is stored as a source-file proof, never a shipment, using the existing
 // shipments JSON column so legacy Sheets, backup and photo management retain it.
-let transferImportFiles=[],transferImportMode='hrv',transferImportReport=null,transferAppCommitBusy=false;
+let transferImportFiles=[],transferImportMode='manual',transferImportReport=null,transferAppCommitBusy=false;
 function transferAppInfo(x){return transferBatchProofEntries(x).find(e=>e.kind==='company-file')?.fileInfo||null}
 function transferAppTicket(batch){return batch.length>0&&batch.every(x=>!!transferAppInfo(x))}
 function transferAppKey(v){return String(v??'').trim().toUpperCase()}
@@ -3143,7 +3142,7 @@ function transferFileDate(v){
 function transferCompanyHeader(rows){
  return rows.findIndex(r=>{const h=r.map(v=>stockKey(v));return ['STT','MA SP','TEN SAN PHAM','SIZE','SKU','SL XIN','SL SOAN'].every(v=>h.includes(v))});
 }
-function transferParseCompanyFile(rows,filename,mode='hrv'){
+function transferParseCompanyFile(rows,filename,mode='manual'){
  if(rows.slice(0,4).some(r=>r.some(v=>stockKey(v).includes('KET QUA SOAN HANG WORKHUB'))))throw Error('Đây là file kết quả WorkHub. Hãy nhập file phiếu xin hàng gốc từ app công ty.');
  const head=transferCompanyHeader(rows);if(head<0)throw Error('Không thấy dòng tiêu đề phiếu soạn hàng (STT, Mã SP, Tên sản phẩm, Size, SKU, SL xin, SL soạn).');
  const meta=new Map();
@@ -3171,7 +3170,7 @@ function transferParseCompanyFile(rows,filename,mode='hrv'){
   const proposed=transferFileQuantity(read(r,'SL XIN'),'SL xin dòng '+(i+1)),suggested=transferFileQuantity(read(r,'SL SOAN'),'SL soạn dòng '+(i+1),true);
   const occ=(skuCount.get(sku)||0)+1;skuCount.set(sku,occ);
   const id='LCAPP-'+encodeURIComponent(transferAppKey(batch))+'-'+encodeURIComponent(sku)+'-'+occ;
-  const fileInfo={version:1,filename,created,stt:n,barcode,suggested,mode:mode==='file'?'file':'hrv'};
+  const fileInfo={version:1,filename,created,stt:n,barcode,suggested,mode:['file','hrv'].includes(mode)?mode:'manual'};
   const x={id,batch,date,receivedDate:'',from,to,code,size,variantHint:color,product,sourceSku:sku,proposed,sourceSent:0,received:0,sent:0,requester:'',notes:String(read(r,'GHI CHU')??'').trim(),resolvedSku:sku,updatedAt:'',shipments:JSON.stringify([{id:'source-'+id,type:'batch-proof',kind:'company-file',fileInfo}])};
   found.push(x);
  }
@@ -3203,11 +3202,9 @@ function transferPlanCompanyImport(tickets,existing){
 }
 function transferFileImportPanel(){
  const report=transferImportReport;
- return `<section class="panel transfer-file-panel"><div class="panel-head"><div><h2>Nhập phiếu luân chuyển</h2><p class="note">Xuất Excel từ app công ty · Chọn một hoặc nhiều file <b>Phiếu soạn hàng</b></p></div><span class="badge info">Excel</span></div>
- <div class="transfer-file-controls"><label>File phiếu soạn hàng<input id="transferFile" type="file" accept=".xlsx,.xls" multiple ${transferSourceBusy?'disabled':''}></label><label>Số thực gửi ban đầu<select id="transferImportMode" ${transferSourceBusy?'disabled':''}><option value="hrv" ${transferImportMode==='hrv'?'selected':''}>Gợi ý 30% tồn HRV</option><option value="file" ${transferImportMode==='file'?'selected':''}>SL soạn trong file</option></select></label><button type="button" data-action="transfer-import" class="primary" ${transferSourceBusy?'disabled':''}>${whIcon('plus',17)} ${transferSourceBusy?'Đang đọc...':'Nhập phiếu'}</button></div>
+ return `<section class="panel transfer-file-panel"><div class="panel-head"><h2>Nhập phiếu soạn hàng</h2></div><div class="transfer-file-controls"><label>File Excel từ app công ty<input id="transferFile" type="file" accept=".xlsx,.xls" multiple ${transferSourceBusy?'disabled':''}></label><button type="button" data-action="transfer-import" class="primary" ${transferSourceBusy?'disabled':''}>${whIcon('plus',17)} ${transferSourceBusy?'Đang đọc...':'Nhập phiếu'}</button></div>
  <p class="note" id="transferFileSelection">${transferImportFiles.length?esc(transferImportFiles.length+' file đã chọn: '+transferImportFiles.map(f=>f.name).join(', ')):'Chưa chọn file'}</p>
- ${report?`<div class="transfer-import-report" role="status"><b>${esc(report.summary)}</b>${report.details.length?`<details open><summary>Chi tiết nhập file</summary><ul>${report.details.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:''}</div>`:''}
- <p class="note">Không đọc hoặc ghi Sheet đề xuất cũ. Phiếu cũ và lịch sử vẫn được giữ. Phiếu mới không tự đánh dấu đã soạn. Giữ tồn khi soạn được lưu trên trình duyệt; lưu số thực gửi để đồng bộ lịch sử Google riêng.</p></section>`;
+ ${report?`<div class="transfer-import-report" role="status"><b>${esc(report.summary)}</b>${report.details.length?`<details><summary>Chi tiết</summary><ul>${report.details.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:''}</div>`:''}</section>`;
 }
 function transferImportGuard(){
  if(transferSaving||transferPhotoUploading||cloudSyncBusy||cloudRefreshBusy||cloudBusy)throw Error('Đang lưu hoặc đồng bộ. Hãy hoàn tất trước khi nhập phiếu.');
@@ -3217,7 +3214,7 @@ async function transferImport(){
  const files=transferImportFiles.length?[...transferImportFiles]:[...($('transferFile')?.files||[])];
  if(!files.length)throw Error('Chọn một hoặc nhiều file Excel phiếu soạn hàng.');
  if(files.length>50||files.reduce((n,f)=>n+f.size,0)>60*1024*1024)throw Error('Tối đa 50 file và 60 MB mỗi lần nhập.');
- transferImportGuard();transferSourceBusy=true;const mode=transferImportMode;render();
+ transferImportGuard();transferSourceBusy=true;const mode='manual';render();
  try{
   if(!window.XLSX)await loadJs('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
   const tickets=[],errors=[];
@@ -3236,7 +3233,7 @@ async function transferImport(){
   const details=[...plan.duplicates.map(t=>'Bỏ qua phiếu trùng '+t.batch+' — giữ số đã soạn.'),...plan.conflicts.map(t=>'Không cập nhật '+t.batch+' — mã phiếu đã tồn tại nhưng nội dung khác. Giữ nguyên phiếu cũ để tránh mất dữ liệu.'),...errors];
   const count=plan.accepted.reduce((n,t)=>n+t.rows.length,0),asked=plan.accepted.reduce((n,t)=>n+t.asked,0);
   if(!plan.accepted.length){transferImportReport={summary:'Không có phiếu mới · '+plan.duplicates.length+' trùng · '+(errors.length+plan.conflicts.length)+' cần kiểm tra',details};toast('Không có phiếu mới. Xem chi tiết nhập file.',true);return}
-  const msg='Nhập '+plan.accepted.length+' phiếu mới · '+count+' dòng · '+asked+' SP xin?\n'+plan.accepted.slice(0,10).map(t=>t.batch+' · '+t.from+' → '+t.to+' · '+t.asked+' SP xin'+(t.missing?' · '+t.missing+' dòng thiếu SL soạn':'')).join('\n')+(plan.accepted.length>10?'\n…':'')+'\n\nNguồn số thực gửi: '+(mode==='file'?'SL soạn trong file (dòng trống dùng gợi ý HRV)':'Gợi ý 30% tồn HRV')+(details.length?'\nBỏ qua '+details.length+' file/phiếu cần kiểm tra.':'')+'\nGiữ nguyên toàn bộ phiếu cũ.';
+  const msg='Nhập '+plan.accepted.length+' phiếu mới · '+count+' dòng · '+asked+' SP xin?\n'+plan.accepted.slice(0,10).map(t=>t.batch+' · '+t.from+' → '+t.to+' · '+t.asked+' SP xin'+(t.missing?' · '+t.missing+' dòng thiếu SL soạn':'')).join('\n')+(plan.accepted.length>10?'\n…':'')+'\n\nNguồn số thực gửi: '+'Tự nhập SL soạn; không tự điền'+(details.length?'\nBỏ qua '+details.length+' file/phiếu cần kiểm tra.':'')+'\nGiữ nguyên toàn bộ phiếu cũ.';
   if(!confirm(msg)){transferImportReport={summary:'Đã hủy nhập',details};return}
   // Append only. Do not reset drafts, active holds, photos or old transfers.
   const previous=data.transfers||[],next=[...previous,...plan.accepted.flatMap(t=>t.rows)];
@@ -3244,7 +3241,7 @@ async function transferImport(){
   cloudMarkDirty('transfers');if(data.settings.cloudSheetId)try{await cloudSaveConfig()}catch(err){details.push('Đã lưu phiếu trên thiết bị; cấu hình đồng bộ Google còn chờ: '+err.message)}
   if(!transferDrafts.size&&!transferPrepPhotos.length&&!transferArchivePhotos.length&&!smartState?.active?.[currentPrepKey()]){
    const t=[...plan.accepted].sort((a,b)=>b.date.localeCompare(a.date)||String(transferAppInfo(b.rows[0]).created).localeCompare(String(transferAppInfo(a.rows[0]).created))||b.batch.localeCompare(a.batch))[0];
-   [transferFrom,transferTo,transferRequestDate,transferBatch]=[t.from,t.to,t.date,t.batch];
+   personalScope='app';personalOnlyPending=true;personalFilter='';[transferFrom,transferTo,transferRequestDate,transferBatch]=[t.from,t.to,t.date,t.batch];
   }
   transferImportFiles=[];transferImportReport={summary:'Đã nhập '+plan.accepted.length+' phiếu · '+count+' dòng · '+asked+' SP xin',details:[...plan.accepted.map(t=>t.batch+' — '+t.rows.length+' dòng · xin '+t.asked+' SP · SL soạn file '+t.suggested+' SP'+(t.missing?' ('+t.missing+' dòng trống)':'')),...details]};
   toast(transferImportReport.summary,!!details.length);
@@ -3252,7 +3249,7 @@ async function transferImport(){
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='transferFile'){transferImportFiles=[...(e.target.files||[])];const el=$('transferFileSelection');if(el)el.textContent=transferImportFiles.length?transferImportFiles.length+' file đã chọn: '+transferImportFiles.map(f=>f.name).join(', '):'Chưa chọn file'}
- if(e.target.id==='transferImportMode')transferImportMode=e.target.value==='file'?'file':'hrv';
+
 });
 // Prepared quantities are distinct from imported suggested quantities.
 function transferAppSavedRows(batch){return transferAppTicket(batch)&&batch.every(x=>transferShipmentEntries(x).some(e=>e.type==='app-file-result'))}
@@ -3333,87 +3330,89 @@ async function transferRefresh(){throw Error('Hãy xuất phiếu mới từ app
 async function transferAutoCheck(force=false){return false}
 async function transferSave(){if(!transferPendingEdits)return;await persist('transfers');transferPendingEdits=false;toast('Đã lưu lựa chọn SKU và đồng bộ Google.');render()}
 // Independent browser print fallback. Native print paginates the table and preserves Vietnamese text.
+// Company template: keep source IDs and blank quantities, never turn a blank
+// draft into a printed zero. The print fallback and PDF share the same fields.
+function transferPrintQuantity(raw,x){
+ return String(raw??'').trim()===''?null:prepQuantity(raw,x);
+}
+function transferPrintFields(r,index){
+ const {x,m,qty}=r,info=transferAppInfo(x);
+ const sku=info?String(x.sourceSku||''):String(m.chosen?.sku||x.sourceSku||'');
+ const barcode=info?String(info.barcode||''):String(m.chosen?.barcode||'');
+ return [info?.stt??index+1,String(x.code||''),String(info?x.product||'':m.chosen?.product||x.product||''),String(x.size||''),String(info?x.variantHint||'':x.variantHint||m.chosen?.variant||''),sku,barcode,transferInt(x.proposed),qty===null?'':qty,String(x.notes||'')];
+}
+const transferPrintHeaders=['STT','Mã SP','Tên sản phẩm','Size','Màu','SKU','Barcode','SL xin','SL soạn','Ghi chú'];
+const transferPrintWidths=[20,28,126,24,47,61,61,31,37,57];
+function transferPrintModel(rows,code,from,to,requestDate,sendDate,dispatchOnly){
+ const original=transferAppInfo(rows[0].x),asked=rows.reduce((n,r)=>n+transferInt(r.x.proposed),0),complete=rows.every(r=>r.qty!==null),actual=complete?rows.reduce((n,r)=>n+transferInt(r.qty),0):null;
+ return {title:dispatchOnly?'LIBÉ  |  PHIẾU HÀNG ĐÃ GỬI':'LIBÉ  |  PHIẾU SOẠN HÀNG',code:original?rows[0].x.batch:code,from,to,date:original?.created||requestDate,sendDate,dispatchOnly,asked,actual,count:rows.length,fields:rows.map(transferPrintFields)};
+}
 function transferPrintableDocument(rows,code,from,to,requestDate,sendDate,dispatchOnly){
- const duplicateKeys=transferDuplicateKeys(rows.map(r=>r.x));
- const tableRows=rows.map(({x,qty,m},i)=>`<tr class="${duplicateKeys.has(transferDuplicateKey(x))?'duplicate':''}"><td class="center">${i+1}</td><td><strong>${esc(m.chosen?.sku||x.sourceSku||x.code)}</strong><small>Mã ${esc(x.code)}</small></td><td><strong>${esc(m.chosen?.product||x.product||'Chưa xác định')}</strong><small>${esc(m.chosen?.variant||x.variantHint||'')} · Size ${esc(x.size)}</small></td><td class="center"><strong>${number(x.proposed)}</strong></td><td class="center">${m.available===null?'—':number(m.available)}</td><td class="center">${qty===null?'&nbsp;':number(qty)}</td></tr>`).join('');
- const total=rows.reduce((n,r)=>n+transferInt(r.x.proposed),0);
- return `<!DOCTYPE html><html lang="vi" translate="no" class="notranslate"><head><meta charset="utf-8"><title>${esc(code)}</title><style>
- @page{size:A4 portrait;margin:13mm 12mm 15mm}html,body{margin:0;padding:0;background:#fff;color:#182637;font-family:Arial,"Segoe UI",sans-serif;font-size:10pt;line-height:1.4}
- .brand{font-size:9pt;font-weight:750;color:#43546c;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
- h1{font-size:17pt;margin:13px 0 14px;font-weight:800;color:#172c45}h2{font-size:11pt;margin:7px 0}
- .route{display:table;width:100%;border-collapse:collapse;margin-bottom:12px}.route>div{display:table-cell;width:50%;border:1px solid #cbd5e1;padding:9px 10px}.route b{font-size:10.5pt}.route small{font-size:8pt;color:#506179;display:block;margin-bottom:3px}
- .dates{display:flex;justify-content:space-between;gap:12px;color:#334155;font-size:9pt;margin-bottom:13px}
- table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:9pt}col.c0{width:6%}col.c1{width:20%}col.c2{width:36%}col.c3{width:12%}col.c4{width:14%}col.c5{width:12%}
- th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:top;overflow-wrap:anywhere;word-wrap:break-word}th{background:#223552!important;color:#fff!important;font-size:8.5pt;text-align:left}td strong{font-size:9pt}td small{display:block;font-size:7.5pt;color:#53657c;margin-top:3px}.center{text-align:center}tbody tr:nth-child(even){background:#f7f9fc!important}tbody tr.duplicate{background:#fff0cc!important}thead{display:table-header-group}tfoot{display:table-footer-group}tr{break-inside:avoid;page-break-inside:avoid}
- .note{font-size:8pt;color:#475569;line-height:1.5;margin:13px 0}.sum{font-size:10pt;font-weight:800;margin:13px 0}.sign{display:flex;justify-content:space-around;text-align:center;margin-top:25px;page-break-inside:avoid}.sign>div{width:30%;font-size:9pt;font-weight:750;height:83px}.sign small{display:block;color:#64748b;font-weight:400;font-size:8pt;margin-top:4px}
- @media screen{body{max-width:794px;margin:22px auto;padding:30px 36px;box-shadow:0 2px 20px #0002}.help{padding:9px 12px;background:#ecfdf5;color:#14532d;margin-bottom:18px;border-radius:7px}}
+ const m=transferPrintModel(rows,code,from,to,requestDate,sendDate,dispatchOnly),totalW=transferPrintWidths.reduce((a,b)=>a+b,0);
+ const cell=(v,i)=>`<td class="c${i}">${v===''?'&nbsp;':esc(v)}</td>`;
+ return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(m.code)}</title><style>
+ @page{size:A4 portrait;margin:9mm 6.35mm 9mm}
+ *{box-sizing:border-box}html,body{margin:0;padding:0;background:white;color:#222;font-family:Arial,"Segoe UI",sans-serif;font-size:9pt;line-height:1.2}
+ h1{font-size:16pt;margin:0 0 7pt;font-weight:700}
+ .meta{font-size:9pt;font-weight:700;margin:0 0 5pt;display:flex;align-items:flex-start;gap:8pt;justify-content:space-between}.meta span{flex:1;overflow-wrap:anywhere}.meta span:last-child:not(:first-child){text-align:right}
+ table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:7.5pt;line-height:1.17;margin-top:7pt}
+ th,td{border:.5pt solid #999;padding:2.5pt 3pt;vertical-align:middle;overflow-wrap:anywhere;word-wrap:break-word}
+ th{background:#222!important;color:#fff!important;text-align:center;font-size:7.6pt;font-weight:bold}
+ tbody td{height:22pt}td.c0,td.c1,td.c3,td.c4,td.c7,td.c8{text-align:center}
+ td.c5,td.c6{font-size:7pt;font-variant-numeric:tabular-nums}td.c8{background:#eee!important;font-weight:700}
+ thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
+ .total td{background:#eee!important;font-weight:700;text-align:center;height:18pt}
+ .sign{display:flex;justify-content:space-between;gap:18pt;margin-top:19pt;font-size:9pt;font-weight:700;break-inside:avoid;page-break-inside:avoid}.sign span{flex:1}
+ .help{padding:9px 12px;margin-bottom:12px;background:#f1f5f9;border-radius:5px;font-size:9pt;color:#334155}
+ @media screen{body{max-width:794px;margin:18px auto;padding:24px;box-shadow:0 2px 18px #0002}}
  @media print{.help{display:none}body{padding:0}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
- 
-
-/* WorkHub 10.0 – contrast and semantic hierarchy */
-body[data-theme=dark] .wh-day,body[data-theme=dark] .wh-day>summary{background:#122139!important;color:#e7f1ff!important}body[data-theme=dark] .wh-day:nth-child(even)>summary{background:#172841!important}body[data-theme=dark] .wh-day-date b,body[data-theme=dark] .wh-day-date small{color:#e2eafa!important}body[data-theme=dark] .wh-day-chip{filter:saturate(.85)}body[data-theme=dark] .wh-day>summary:hover{background:#233651!important}body[data-theme=dark] .wh-day-detail{background:#182b43!important;color:#d1e1f3!important}.wh99-report .wh98-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}.wh99-cancel{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:12px;padding-top:17px;border-top:1px solid #283950}.wh99-cancel>div{display:grid;gap:5px;align-content:center}.wh99-cancel>div:not(:first-child){background:#13283a;padding:14px;border-radius:11px}.wh99-cancel strong{font-size:14px;color:#f1f7ff}.wh99-cancel span{font-size:12px;color:#b2cce0}.wh99-cancel b{font-size:24px;color:#eafcff}.wh99-cancel small{font-size:10px;color:#84a4bd}.wh99-report .wh98-stat{background:#172a42!important;border-color:#314762!important}.wh99-report .wh98-stat strong{color:#fff!important}body[data-theme=dark] #content .wh99-report button{background:#16456b!important;color:#ecf6ff!important;border-color:#30648d!important}body[data-theme=dark] #content .wh99-report .wh98-export{background:#05bd93!important;color:#042d26!important;border-color:#05bd93!important}@media(max-width:1080px){.wh99-cancel{grid-template-columns:repeat(2,1fr)}.wh99-report .wh98-metrics{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.wh99-cancel,.wh99-report .wh98-metrics{grid-template-columns:1fr 1fr}.wh99-report .wh98-metrics .wh98-stat:last-child{grid-column:1/-1}}
-</style><style>.chip-cell-input input{padding-right:42px!important;box-sizing:border-box!important}.chip-input-wrap em{pointer-events:none;right:8px!important}.personal-hub #personalList{max-height:340px;overflow:auto}</style><style>.clear-work{max-width:1100px;margin-inline:auto}.clear-head,.clear-search{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.clear-search input{flex:1;min-width:160px}.clear-row{display:flex!important;width:100%;justify-content:space-between;text-align:left;gap:16px;padding:14px!important;margin:4px 0;white-space:normal!important}.clear-row span{min-width:0;overflow-wrap:anywhere}.clear-row small{display:block;opacity:.75;margin-top:5px}.clear-detail{border:1px solid #8885;border-radius:12px;padding:16px;margin:16px 0}.clear-detail details{padding:10px 0;border-bottom:1px solid #8884}.clear-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0;padding:12px;border:1px solid #8884;border-radius:8px}.clear-fields dt{font-size:12px;opacity:.75}.clear-fields dd{margin:4px 0;overflow-wrap:anywhere}.clear-warn{color:#b7791f;font-weight:600}.clear-legacy{margin-top:16px}.clear-legacy summary,.clear-detail summary{cursor:pointer;font-weight:600;padding:10px}</style></head><body><div class="help">Chọn máy in <b>Lưu dưới dạng PDF (Save as PDF)</b>, khổ A4. Đây là phiếu soạn hàng; cột Thực gửi đã điền theo số đang hiển thị trên WorkHub.</div>
- <div class="brand"><span>LIBÉ · WORKHUB</span><span>${esc(code)}</span></div><h1>${dispatchOnly?'PHIẾU HÀNG ĐÃ GỬI':'PHIẾU SOẠN HÀNG LUÂN CHUYỂN'}</h1>
- <div class="route"><div><small>KHO XUẤT</small><b>${esc(from)}</b></div><div><small>KHO NHẬN</small><b>${esc(to)}</b></div></div>
- <div class="dates"><span>Ngày đề xuất: <b>${esc(viDate(requestDate))}</b></span><span>${dispatchOnly?'Ngày gửi: <b>'+esc(viDate(sendDate))+'</b>':'Ngày soạn: ...... / ...... / ........'}</span></div>
- <table><colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup><thead><tr><th>STT</th><th>SKU / Mã</th><th>Sản phẩm / Size</th><th>Đề xuất</th><th>Khả dụng HT</th><th>Thực gửi</th></tr></thead><tbody>${tableRows}</tbody><tfoot><tr style="background:#dbeafe!important;font-weight:800"><td colspan="3">${dispatchOnly?'TỔNG THỰC GỬI':'TỔNG ĐỀ XUẤT'}</td><td class="center">${number(dispatchOnly?rows.reduce((n,r)=>n+transferInt(r.qty),0):total)}</td><td></td><td class="center">${number(rows.reduce((n,r)=>n+transferInt(r.qty),0))}</td></tr></tfoot></table>
- <div class="sum">${dispatchOnly?'Tổng thực gửi: '+number(rows.reduce((n,r)=>n+transferInt(r.qty),0)):'Tổng đề xuất: '+number(total)} sản phẩm</div>
- <p class="note">Khả dụng HT là số liệu Haravan tại ${esc(data.settings.stockUpdated||'lần cập nhật gần nhất')}, không phải số kiểm thực tế. Phiếu này không tự trừ tồn.</p>
- <div class="sign"><div>NGƯỜI SOẠN<small>(Ký, ghi rõ họ tên)</small></div><div>NGƯỜI GIAO<small>(Ký, ghi rõ họ tên)</small></div><div>NGƯỜI NHẬN<small>(Ký, ghi rõ họ tên)</small></div></div></body></html>`;
+ </style></head><body>
+ <div class="help">Chọn máy in hoặc Lưu dưới dạng PDF, khổ A4 dọc. Ô SL soạn chưa nhập được để trống.</div>
+ <h1>${esc(m.title)}</h1>
+ <div class="meta"><span>Mã phiếu: ${esc(m.code)}</span></div>
+ <div class="meta"><span>Kho xuất: ${esc(m.from)}</span><span>Kho nhận: ${esc(m.to)}</span></div>
+ <div class="meta"><span>Ngày tạo: ${esc(m.date)}</span><span>Tổng xin: ${number(m.asked)} SP · ${m.count} dòng</span></div>
+ ${dispatchOnly?`<div class="meta"><span>Ngày gửi: ${esc(viDate(sendDate))}</span></div>`:''}
+ <table><colgroup>${transferPrintWidths.map(w=>`<col style="width:${(w/totalW*100).toFixed(4)}%">`).join('')}</colgroup>
+ <thead><tr>${transferPrintHeaders.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
+ <tbody>${m.fields.map(r=>`<tr>${r.map(cell).join('')}</tr>`).join('')}<tr class="total"><td colspan="7">TỔNG SỐ LƯỢNG</td><td>${number(m.asked)}</td><td>${m.actual===null?'&nbsp;':number(m.actual)}</td><td></td></tr></tbody></table>
+ <div class="sign"><span>Người soạn hàng: ____________________</span><span>Người kiểm tra: ____________________</span></div>
+ </body></html>`;
 }
 function transferPrintFallback(rows,code,from,to,requestDate,sendDate,dispatchOnly){
- const w=window.open('','_blank');if(!w)throw new Error('Trình duyệt đang chặn cửa sổ in. Hãy cho phép popup rồi thử lại.');
- w.document.open();w.document.write(transferPrintableDocument(rows,code,from,to,requestDate,sendDate,dispatchOnly));w.document.close();
- w.focus();setTimeout(()=>{try{w.print()}catch(err){console.warn('Print preview',err)}},350);
+ const w=window.open('','_blank');if(!w)throw Error('Trình duyệt chặn cửa sổ in. Hãy cho phép popup rồi thử lại.');
+ w.document.open();w.document.write(transferPrintableDocument(rows,code,from,to,requestDate,sendDate,dispatchOnly));w.document.close();w.focus();setTimeout(()=>{try{w.print()}catch(err){console.warn('Print preview',err)}},350);
 }
-// PDF is generated from text/table cells, not screenshots; long Vietnamese names wrap automatically.
+function transferCompanyPdfDoc(model){
+ const cell=(v,i,style={})=>({text:String(v??''),fontSize:i===5||i===6?7.1:7.5,alignment:[0,1,3,4,7,8].includes(i)?'center':'left',bold:i===8,...style});
+ const body=[transferPrintHeaders.map(h=>({text:h,fontSize:7.6,bold:true,color:'#fff',alignment:'center',margin:[0,2,0,2]})),...model.fields.map(r=>r.map((v,i)=>cell(v,i,{margin:[0,2,0,2]})))];
+ body.push([{text:'TỔNG SỐ LƯỢNG',colSpan:7,alignment:'center',bold:true,margin:[0,2,0,2]},...Array.from({length:6},()=>({})),cell(model.asked,7,{bold:true}),cell(model.actual,8,{bold:true}),cell('',9)]);
+ const meta=(a,b)=>({columns:[{text:a,width:'*',bold:true,fontSize:9},...(b?[{text:b,width:'*',bold:true,fontSize:9,alignment:'right'}]:[])],margin:[0,0,0,5]});
+ return {pageSize:'A4',pageOrientation:'portrait',pageMargins:[18,25,18,25],info:{title:'Phiếu soạn hàng '+model.code,author:'WorkHub'},defaultStyle:{font:'Roboto',fontSize:7.5,color:'#222222'},
+ footer:(p,n)=>n>1?{text:p+' / '+n,alignment:'right',fontSize:7,color:'#777',margin:[18,6,18,0]}:'',
+ content:[{text:model.title,fontSize:16,bold:true,margin:[0,0,0,8]},meta('Mã phiếu: '+model.code),meta('Kho xuất: '+model.from,'Kho nhận: '+model.to),meta('Ngày tạo: '+model.date,'Tổng xin: '+model.asked+' SP · '+model.count+' dòng'),...(model.dispatchOnly?[meta('Ngày gửi: '+viDate(model.sendDate))]:[]),
+ {table:{headerRows:1,dontBreakRows:true,keepWithHeaderRows:1,widths:transferPrintWidths,heights:i=>i===0?17:i===body.length-1?17:20,body},layout:{fillColor:(row,node,col)=>row===0?'#222222':row===body.length-1||col===8?'#EEEEEE':null,hLineWidth:()=>.5,vLineWidth:()=>.5,hLineColor:()=> '#999999',vLineColor:()=> '#999999',paddingLeft:()=>3,paddingRight:()=>3,paddingTop:()=>2,paddingBottom:()=>2},margin:[0,4,0,0]},
+ {unbreakable:true,columns:[{text:'Người soạn hàng: ____________________',bold:true,fontSize:9},{text:'Người kiểm tra: ____________________',bold:true,fontSize:9,alignment:'right'}],margin:[0,18,0,12]}]};
+}
 async function transferPdf(dispatchOnly=false){
- let rows=[],code='',requestDate='',sendDate='',from='',to='',total=0;
+ let rows=[],code='',requestDate='',sendDate='',from='',to='';
  if(dispatchOnly){
-  const h=transferAllSentHistory().find(v=>v.id===transferHistorySelected);if(!h)throw new Error('Hãy chọn một lần gửi trong Lịch sử.');
-  ({from,to}=h);requestDate=h.requestDate;sendDate=h.date;code=transferAutoNumber(h.rows[0].x,{date:h.date,id:h.id});
-  rows=h.rows.map(({x,entry})=>({x,qty:transferInt(entry.qty),m:transferResolved(x)}));
+  const h=transferAllSentHistory().find(v=>v.id===transferHistorySelected);if(!h)throw Error('Chọn lần gửi trong lịch sử trước.');
+  ({from,to}=h);requestDate=h.requestDate;sendDate=h.date;code=transferAutoNumber(h.rows[0].x,{date:h.date,id:h.id});rows=h.rows.map(({x,entry})=>({x,qty:transferInt(entry.qty),m:transferResolved(x)}));
  }else{
-  const batch=transferBatchRows();if(!batch.length)throw new Error('Hãy chọn kho, ngày đề xuất và phiếu trước.');
+  const batch=transferBatchRows();if(!batch.length)throw Error('Chọn phiếu trước khi xuất PDF.');
   from=batch[0].from;to=batch[0].to;requestDate=batch[0].date;code=transferAutoNumber(batch[0]);
-  const defaults=prepDefaults(batch);rows=batch.map(x=>({x,qty:prepQuantity(prepValue(x,defaults),x),m:transferResolved(x)}));
+  const defaults=prepDefaults(batch);rows=batch.map(x=>({x,qty:transferPrintQuantity(prepValue(x,defaults),x),m:transferResolved(x)}));
  }
- if(!rows.length)throw new Error('Phiếu không có sản phẩm để xuất.');
- total=rows.reduce((n,r)=>n+transferInt(r.x.proposed),0);
- // pdfmake provides native text layout and automatic page breaks; avoids HTML canvas overlap.
+ if(!rows.length)throw Error('Phiếu không có sản phẩm.');
+ const model=transferPrintModel(rows,code,from,to,requestDate,sendDate,dispatchOnly);
  try{
   if(!window.pdfMake){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js')}
-  if(!window.pdfMake?.createPdf)throw new Error('Không tải được thư viện PDF');
-  const cell=(str,bold=false,align='left',color='#1e293b')=>({text:String(str??''),bold,alignment:align,color,fontSize:9,margin:[0,3,0,3]});
-  const th=(name,align='center')=>({text:name,bold:true,alignment:align,color:'#ffffff',fontSize:9,margin:[0,3,0,3]});
-  const body=[[th('STT'),th('SKU / Mã'),th('Sản phẩm / Size','left'),th('Đề xuất'),th('Khả dụng HT'),th('Thực gửi')]];
-  for(let i=0;i<rows.length;i++){
-   const {x,m,qty}=rows[i],name=m.chosen?.product||x.product||'Chưa xác định',variant=m.chosen?.variant||x.variantHint||'';
-   body.push([cell(i+1,false,'center'),{stack:[cell(m.chosen?.sku||x.sourceSku||x.code,true),{text:'Mã '+x.code,fontSize:8,color:'#64748b'}]},
-    {stack:[cell(name,true),{text:(variant?variant+' · ':'')+'Size '+x.size,fontSize:8,color:'#536478'}]},
-    cell(x.proposed,true,'center'),cell(m.available===null?'—':m.available,true,'center'),
-    qty===null?{text:'',margin:[0,3,0,3]}:cell(qty,true,'center')]);
-  }
-  const dupPdf=transferDuplicateKeys(rows.map(r=>r.x));
-  body.push([{text:dispatchOnly?'TỔNG THỰC GỬI':'TỔNG ĐỀ XUẤT',colSpan:3,bold:true,color:'#173252',margin:[0,5,0,5]}, {}, {}, cell(dispatchOnly?rows.reduce((n,r)=>n+transferInt(r.qty),0):total,true,'center'),cell(''),cell(rows.reduce((n,r)=>n+transferInt(r.qty),0),true,'center')]);
-  const head=[{columns:[{text:'LIBÉ  /  WORKHUB',bold:true,color:'#475569',fontSize:10},{text:code,bold:true,color:'#334155',fontSize:9,alignment:'right'}],margin:[0,0,0,10]},
-   {text:dispatchOnly?'PHIẾU HÀNG ĐÃ GỬI':'PHIẾU SOẠN HÀNG LUÂN CHUYỂN',fontSize:17,bold:true,color:'#14263b',margin:[0,0,0,12]},
-   {table:{widths:['*','*'],body:[[{stack:[{text:'KHO XUẤT',fontSize:8,bold:true,color:'#64748b'},cell(from,true)]},{stack:[{text:'KHO NHẬN',fontSize:8,bold:true,color:'#64748b'},cell(to,true)]}]]},layout:{hLineColor:()=> '#dbe3ed',vLineColor:()=> '#dbe3ed',paddingLeft:()=>9,paddingRight:()=>9,paddingTop:()=>6,paddingBottom:()=>6},margin:[0,0,0,8]},
-   {columns:[{text:'Ngày đề xuất: '+viDate(requestDate),fontSize:9,color:'#334155'}, {text:dispatchOnly?'Ngày gửi: '+viDate(sendDate):'Ngày soạn: ........ / ........ / ........',fontSize:9,alignment:'right',color:'#334155'}],margin:[0,2,0,9]}];
-  const doc={pageSize:'A4',pageOrientation:'portrait',pageMargins:[28,32,28,38],info:{title:'Phiếu luân chuyển '+code,author:'WorkHub'},
-   defaultStyle:{font:'Roboto',fontSize:9,color:'#1e293b'},
-   footer:(p,count)=>({columns:[{text:'WorkHub · Phiếu '+code,fontSize:8,color:'#64748b'},{text:'Trang '+p+' / '+count,fontSize:8,alignment:'right',color:'#64748b'}],margin:[28,12,28,0]}),
-   content:[...head,{table:{headerRows:1,dontBreakRows:true,keepWithHeaderRows:1,widths:[25,105,'*',49,55,51],body},layout:{fillColor:(i)=>i===0?'#21314c':i===body.length-1?'#dbeafe':dupPdf.has(transferDuplicateKey(rows[i-1]?.x||{}))?'#fff0cc':i%2===0?'#f5f7fa':null,hLineColor:()=> '#cbd5e1',vLineColor:()=> '#dbe3ea',paddingLeft:()=>5,paddingRight:()=>5,paddingTop:()=>4,paddingBottom:()=>4}},
-   {text:dispatchOnly?'Số lượng thực gửi trong lần này: '+number(rows.reduce((n,r)=>n+transferInt(r.qty),0))+' SP':'Tổng đề xuất: '+number(total)+' SP  ·  Tổng thực gửi: '+number(rows.reduce((n,r)=>n+transferInt(r.qty),0))+' SP.',bold:true,color:'#1e293b',fontSize:9,margin:[0,12,0,8]},
-   {text:'Khả dụng HT được đối chiếu từ bản tồn Haravan tại '+(data.settings.stockUpdated||'lần nhập gần nhất')+'. Đây là tồn hệ thống, không phải số kiểm thực tế. Phiếu này không tự trừ tồn.',fontSize:8,color:'#536478',margin:[0,0,0,16]},
-   {columns:['NGƯỜI SOẠN','NGƯỜI GIAO','NGƯỜI NHẬN'].map(t=>({stack:[{text:t,bold:true,fontSize:9,alignment:'center'},{text:'(Ký, ghi rõ họ tên)',fontSize:8,alignment:'center',color:'#64748b'}]})),margin:[0,8,0,35]}]};
-  await new Promise((resolve,reject)=>{try{pdfMake.createPdf(doc).download('Luan_Chuyen_'+code+'.pdf',resolve)}catch(err){reject(err)}});
-  toast('Đã xuất PDF '+code+' · '+rows.length+' dòng');
- }catch(err){
-  // CDN blocked or PDF generator failed: native print is safer than a blank/corrupt PDF.
-  toast('Không tải được công cụ PDF trực tiếp. Đang mở cửa sổ in để bạn chọn Lưu dưới dạng PDF.',true);
-  transferPrintFallback(rows,code,from,to,requestDate,sendDate,dispatchOnly);
- }
+  if(!window.pdfMake?.createPdf)throw Error('Không tải được thư viện PDF');
+  const doc=transferCompanyPdfDoc(model),filename=model.code.replace(/[^A-Za-z0-9_-]/g,'_')+(dispatchOnly?'-DaGui':'-SoanHang')+'.pdf';
+  await new Promise((resolve,reject)=>{try{pdfMake.createPdf(doc).download(filename,resolve)}catch(err){reject(err)}});
+  toast('Đã xuất PDF '+model.code+' · '+rows.length+' dòng');
+ }catch(err){toast('Không tải được công cụ PDF trực tiếp. Mở cửa sổ in cùng mẫu, chọn Lưu dưới dạng PDF.',true);transferPrintFallback(rows,code,from,to,requestDate,sendDate,dispatchOnly)}
 }
 
 function transferCsv(){const rows=transferBatchRows();if(!rows.length)throw new Error('Không có phiếu để xuất');const headers=['Mã phiếu tự tạo','Ngày đề xuất','Kho xuất','Kho nhận','Mã 4 số','Size','SKU','Sản phẩm','SL đề xuất','Khả dụng HT kho xuất','Thực gửi hiện tại','SL gửi trên file nguồn','Còn chờ','Chi tiết lần gửi'];const body=rows.map(x=>{const s=transferResolved(x);return [transferAutoNumber(x),x.date,x.from,x.to,x.code,x.size,s.chosen?.sku||'',s.chosen?.product||x.product,x.proposed,s.available??'',transferTrackSent(x),x.sourceSent||0,transferTrackPending(x),transferEntriesWithLegacy(x).map(e=>e.date+': '+e.qty+(e.ref?' ('+e.ref+')':'')).join('; ')]});body.push(['TỔNG ĐỀ XUẤT','','','','','','','',rows.reduce((n,x)=>n+transferInt(x.proposed),0),'','','','','']);const escCsv=x=>{let s=String(x??'');if(/^[=+@-]/.test(s.trimStart()))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};download('\uFEFF'+[headers,...body].map(r=>r.map(escCsv).join(',')).join('\r\n'),'WorkHub_LuanChuyen_'+today()+'.csv','text/csv;charset=utf-8')}
@@ -3436,7 +3435,7 @@ function transferOnInput(e){const t=e.target;
  if(t.id==='transferDispatchRef'){transferDispatchRef=t.value;return true}
  if(t.id==='transferPdfDispatch'){transferPdfDispatch=t.value;return true}
  if(t.id==='transferPrintRef'){transferPrintRef=t.value;return true}
- if(t.dataset.transferDraft){const q=t.validity?.badInput?'INVALID':t.value;if(q&&(!/^\d+$/.test(q)||!Number.isSafeInteger(Number(q)))){t.setCustomValidity('Nhập số nguyên từ 0 trở lên')}else t.setCustomValidity('');transferDrafts.set(t.dataset.transferDraft,q);if(transferAppTicket(transferBatchRows())&&prepStatus(currentPrepKey())!=='Đã soạn'){smartState.active[currentPrepKey()]||={draft:[]};try{savePrepDraft()}catch(e){toast('Không lưu được bản nháp trên thiết bị: '+e.message,true)}}smartTotal();return true}
+ if(t.dataset.transferDraft){const q=t.validity?.badInput?'INVALID':t.value;if(q&&(!/^\d+$/.test(q)||!Number.isSafeInteger(Number(q)))){t.setCustomValidity('Nhập số nguyên từ 0 trở lên')}else t.setCustomValidity('');transferDrafts.set(t.dataset.transferDraft,q);if(prepStatus(currentPrepKey())!=='Đã soạn'){smartState.active[currentPrepKey()]||={draft:[]};try{savePrepDraft()}catch(e){toast('Không lưu được bản nháp trên thiết bị: '+e.message,true)}}smartTotal();return true}
  if(t.dataset.transferSku){const x=(data.transfers||[]).find(v=>v.id===t.dataset.transferSku);if(x){x.resolvedSku=t.value;x.updatedAt=new Date().toISOString();transferPendingEdits=true;render()}return true}return false;
 }
 async function wh575ChangeHistory(mode){
@@ -4532,8 +4531,8 @@ async function whBackendUpload(blob,fileName,onProgress,returnId){
 
 
 // Personal workspace: read-only shortcuts, no changes to source data.
-let personalFilter='', personalOnlyPending=true, personalPdfBusy=false;
-function personalGroups(){const groups=new Map();for(const x of data.transfers||[]){if(!x.from||!x.to||!x.date||!x.batch)continue;const key=JSON.stringify([x.from,x.to,x.date,x.batch]);if(!groups.has(key))groups.set(key,{key,from:x.from,to:x.to,date:x.date,batch:x.batch,rows:0,proposed:0,sent:0,pending:0});const g=groups.get(key);g.rows++;g.sent+=transferTrackSent(x);g.proposed+=transferInt(x.proposed);g.pending+=transferTrackPending(x)}return [...groups.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.to).localeCompare(String(b.to),'vi'))}
+let personalFilter='', personalOnlyPending=true, personalPdfBusy=false,personalScope='app',personalLimit=30;
+function personalGroups(){const groups=new Map();for(const x of data.transfers||[]){if(!x.from||!x.to||!x.date||!x.batch)continue;const key=JSON.stringify([x.from,x.to,x.date,x.batch]);if(!groups.has(key))groups.set(key,{key,from:x.from,to:x.to,date:x.date,batch:x.batch,rows:0,proposed:0,sent:0,pending:0,app:!!transferAppInfo(x),created:transferAppInfo(x)?.created||x.date});const g=groups.get(key);g.app=g.app&&!!transferAppInfo(x);g.rows++;g.sent+=transferTrackSent(x);g.proposed+=transferInt(x.proposed);g.pending+=transferTrackPending(x)}return [...groups.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.created).localeCompare(String(a.created))||String(b.batch).localeCompare(String(a.batch),'vi'))}
 function prepStatus(k){
  if(smartState.holds[k]||smartState.closed?.[k])return 'Đã soạn';
  if(transferAppSavedKeys().has(k))return 'Đã soạn';
@@ -4542,12 +4541,34 @@ function prepStatus(k){
 let transferAppSavedSnapshot=null,transferAppSavedKeySet=new Set();
 function transferAppSavedKeys(){if(transferAppSavedSnapshot===data.transfers)return transferAppSavedKeySet;const groups=new Map();for(const x of data.transfers||[]){const k=smartKey(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}transferAppSavedKeySet=new Set([...groups].filter(([,rows])=>transferAppSavedRows(rows)).map(([k])=>k));transferAppSavedSnapshot=data.transfers;return transferAppSavedKeySet}
 
-function personalList(){const q=stockKey(personalFilter);const groups=personalGroups().filter(g=>isOnlineWarehouse(g.from)&&!isOnlineWarehouse(g.to)&&(!personalOnlyPending||prepStatus(g.key)!=='Đã soạn')&&(!q||stockKey([g.from,g.to,g.date,g.batch].join(' ')).includes(q)));return `<div class="tablewrap"><table><thead><tr><th>Phiếu</th><th>Tổng đề xuất</th><th>Tổng thực gửi</th><th>Trạng thái</th></tr></thead><tbody>${groups.map(g=>`<tr><td><button data-personal-route="${esc(g.key)}">${esc(g.from)} → ${esc(g.to)}<small style="display:block">${esc(viDate(g.date))} · ${esc(g.batch)}</small></button></td><td>${g.proposed}</td><td>${smartState.holds[g.key]?.lines.reduce((n,z)=>n+z.qty,0)??smartState.closed?.[g.key]?.total??g.sent}</td><td>${prepStatus(g.key)}</td></tr>`).join('')}</tbody></table></div>`}
-function personalTransferPanel(){return `<section class="panel personal-hub"><h2>Phiếu soạn từ Kho ONL</h2><div class="flex personal-tools"><input id="personalFilter" placeholder="Tìm kho, ngày hoặc mã phiếu…" value="${esc(personalFilter)}"><label><input type="checkbox" id="personalPending" ${personalOnlyPending?'checked':''}> Ẩn phiếu đã soạn</label></div><div id="personalList">${personalList()}</div></section>`}
-document.addEventListener('input',e=>{if(e.target.id==='personalFilter'){personalFilter=e.target.value;const el=$('personalList');if(el)el.innerHTML=personalList()}});
-document.addEventListener('change',e=>{if(e.target.id==='personalPending'){personalOnlyPending=e.target.checked;const el=$('personalList');if(el)el.innerHTML=personalList()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-personal-route]');if(!b)return;const g=personalGroups().find(g=>g.key===b.dataset.personalRoute);if(!g)return;if((transferDrafts.size||transferPrepPhotos.length)&&!confirm('Đổi phiếu sẽ bỏ số gửi hoặc ảnh chưa lưu. Tiếp tục?'))return;savePrepDraft();transferDrafts.clear();transferPrepPhotos=[];transferPrepBatchKey='';[transferFrom,transferTo,transferRequestDate,transferBatch]=JSON.parse(g.key);loadPrepDraft(g.key);render();document.querySelector('.transfer-prepare')?.scrollIntoView({block:'start',behavior:'smooth'})});
-
+function personalMatchesScope(g){return personalScope==='all'||(personalScope==='app'?g.app:!g.app)}
+function transferSelectGroup(g){
+ if(!g||g.key===currentPrepKey())return true;
+ if(transferSaving||transferPhotoUploading){toast('Đang lưu phiếu. Vui lòng đợi.',true);return false}
+ if(transferPrepPhotos.length&&!confirm('Đổi phiếu sẽ bỏ ảnh chưa tải lên. Tiếp tục?'))return false;
+ if(transferDrafts.size&&prepStatus(currentPrepKey())!=='Đã soạn')smartState.active[currentPrepKey()]||={draft:[]};
+ try{savePrepDraft()}catch(err){toast('Không lưu được bản nháp: '+err.message,true);return false}
+ transferDrafts.clear();transferPrepPhotos=[];transferPrepBatchKey='';
+ [transferFrom,transferTo,transferRequestDate,transferBatch]=JSON.parse(g.key);loadPrepDraft(g.key);return true;
+}
+function transferFocusRows(){
+ const groups=personalGroups().filter(personalMatchesScope);
+ let g=groups.find(g=>g.key===currentPrepKey());
+ if(!g){g=groups.find(g=>prepStatus(g.key)!=='Đã soạn')||(!personalOnlyPending?groups[0]:null);if(!g||!transferSelectGroup(g))return []}
+ return transferOrderedRows((data.transfers||[]).filter(x=>smartKey(x)===g.key));
+}
+function personalList(){
+ const q=stockKey(personalFilter),groups=personalGroups().filter(g=>personalMatchesScope(g)&&(!personalOnlyPending||prepStatus(g.key)!=='Đã soạn')&&(!q||stockKey([g.from,g.to,g.date,g.batch].join(' ')).includes(q)));
+ if(!groups.length)return '<div class="empty">Không có phiếu phù hợp.</div>';
+ return `<div class="tablewrap"><table><thead><tr><th>Phiếu</th><th>SL xin</th><th>SL soạn</th><th>Trạng thái</th></tr></thead><tbody>${groups.slice(0,personalLimit).map(g=>{const status=prepStatus(g.key),draft=smartState.active?.[g.key]?.draft||[],entered=draft.filter(([,v])=>/^\d+$/.test(String(v))),qty=smartState.holds[g.key]?.lines.reduce((n,z)=>n+z.qty,0)??smartState.closed?.[g.key]?.total??(status==='Đã soạn'?g.sent:entered.length?entered.reduce((n,[,v])=>n+Number(v),0):!g.app&&g.sent>0?g.sent:null);return `<tr class="${g.key===currentPrepKey()?'wh-selected-transfer':''}"><td><button type="button" data-personal-route="${esc(g.key)}">${esc(g.from)} → ${esc(g.to)}<small style="display:block">${esc(viDate(g.date))} · ${esc(g.batch)}</small></button></td><td>${number(g.proposed)}</td><td>${qty===null?'—':number(qty)}</td><td><span class="badge ${status==='Đã soạn'?'ok':status==='Đang soạn'?'info':''}">${status}</span></td></tr>`}).join('')}</tbody></table></div>${groups.length>personalLimit?`<button type="button" data-personal-more>Xem thêm · ${groups.length-personalLimit} phiếu</button>`:''}`;
+}
+function personalTransferPanel(){return `<section class="panel personal-hub"><div class="panel-head"><h2>Danh sách phiếu</h2></div><div class="flex personal-tools"><select id="personalScope" aria-label="Nguồn phiếu">${[['app','App mới'],['old','Phiếu cũ'],['all','Tất cả']].map(([v,l])=>`<option value="${v}" ${personalScope===v?'selected':''}>${l}</option>`).join('')}</select><input id="personalFilter" placeholder="Tìm kho, ngày hoặc mã phiếu…" value="${esc(personalFilter)}"><label><input type="checkbox" id="personalPending" ${personalOnlyPending?'checked':''}> Ẩn đã soạn</label></div><div id="personalList">${personalList()}</div></section>`}
+document.addEventListener('input',e=>{if(e.target.id==='personalFilter'){personalFilter=e.target.value;personalLimit=30;const el=$('personalList');if(el)el.innerHTML=personalList()}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='personalPending'){personalOnlyPending=e.target.checked;render()}
+ if(e.target.id==='personalScope'){const next=e.target.value;if(transferPrepPhotos.length||transferSaving||transferPhotoUploading){e.target.value=personalScope;toast('Hãy lưu hoặc bỏ ảnh đang chờ trước khi đổi nguồn.',true);return}personalScope=next;personalFilter='';personalLimit=30;personalOnlyPending=next==='app';render()}
+});
+document.addEventListener('click',e=>{if(e.target.closest('[data-personal-more]')){personalLimit+=30;const el=$('personalList');if(el)el.innerHTML=personalList();return}const b=e.target.closest('[data-personal-route]');if(!b)return;const g=personalGroups().find(g=>g.key===b.dataset.personalRoute);if(!g||!transferSelectGroup(g))return;render();document.querySelector('.transfer-prepare')?.scrollIntoView({block:'start',behavior:'smooth'})});
 
 const smartStore='wh.personal.allocation.v1';let smartState={holds:{},selected:[],pct:30},smartPlan=[];try{const v=JSON.parse(localStorage.getItem(smartStore)||'null');if(v&&v.holds&&Array.isArray(v.selected))smartState=v}catch(e){}
 function smartSave(){localStorage.setItem(smartStore,JSON.stringify(smartState))}
@@ -4559,7 +4580,8 @@ function smartBuild(){const buckets=new Map();smartPlan=[];for(const x of smartR
 const liteOpen=new Set();
 document.addEventListener("toggle",e=>{const k=e.target.dataset?.liteFold;if(k){if(e.target.open)liteOpen.add(k);else liteOpen.delete(k)}},true);
 function smartPanel(){const groups=personalGroups(),key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);return `<section class="panel"><div class="panel-head"><h2>Soạn hàng thông minh</h2><span class="note">Giữ tồn trên trình duyệt này · không sửa HRV</span></div><div class="flex"><label>Ngân sách gửi / SKU (%)<input id="smartPct" type="number" min="0" max="100" value="${esc(smartState.pct)}"></label><button id="smartSuggest">Chọn 2 phiếu gần nhất cùng kho</button><button id="smartBuild" class="primary">So sánh / chia đều</button></div><div style="max-height:220px;overflow:auto;margin:12px 0">${groups.filter(g=>g.pending>0||smartState.holds[g.key]).map(g=>`<label style="display:flex;align-items:center;gap:8px;padding:5px"><input style="width:auto;min-height:0" type="checkbox" data-smart-select="${esc(g.key)}" ${smartState.selected.includes(g.key)?'checked':''} ${smartState.holds[g.key]?'disabled':''}>${esc(g.from)} → ${esc(g.to)} · ${esc(g.date)} · ${g.pending} SP ${smartState.holds[g.key]?' · ĐÃ SOẠN':''}</label>`).join('')}</div><div class="tablewrap"><table><thead><tr><th>Kho nhận</th><th>Mã / size</th><th>HRV</th><th>Đã giữ</th><th>Xin</th><th>Gợi ý</th></tr></thead><tbody>${smartPlan.map(r=>`<tr><td>${esc(r.x.to)}</td><td>${esc(r.x.code+'/'+r.x.size)}</td><td>${r.stock??'?'}</td><td>${r.k?smartHeld(r.k):'?'}</td><td>${transferTrackPending(r.x)}</td><td>${r.error?'Chọn SKU / tải tồn':r.qty}</td></tr>`).join('')}</tbody></table></div><div class="flex" style="margin-top:12px"><button id="smartApply">Điền gợi ý vào phiếu đang mở</button><button id="smartHold" class="primary" ${smartState.holds[key]?'disabled':''}>Đã soạn phiếu đang mở</button><b id="smartTotal"></b></div><p class="note">30% là ngân sách chung của các phiếu chưa đối soát, làm tròn xuống. Có thể sửa thực gửi. Chỉ giải phóng giữ tồn khi HRV đã trừ hoặc hàng đã trả lại kệ.</p>${Object.entries(smartState.holds).map(([k,h])=>`<div class="flex"><span>${esc(JSON.parse(k).join(' · '))} — giữ ${h.lines.reduce((n,z)=>n+z.qty,0)} SP</span><button data-smart-release="${esc(k)}">Đối soát / trả hàng</button><button data-smart-restore="${esc(k)}">Nạp lại số đã soạn</button></div>`).join('')}</section>`}
-function smartTotal(){const defaults=prepDefaults(transferBatchRows());const el=$('smartTotal');if(el)el.textContent='Tổng thực gửi: '+transferBatchRows().reduce((n,x)=>{const v=Number(prepValue(x,defaults));return n+(Number.isSafeInteger(v)&&v>0?v:0)},0)+' SP';const live=$('whLiveSent');if(live&&el)live.textContent=el.textContent.replace('Tổng thực gửi: ','')}
+function transferDraftStats(batch,defaults){let entered=0,total=0;for(const x of batch){const raw=String(prepValue(x,defaults)??'');if(/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))){entered++;total+=Number(raw)}}return {entered,total}}
+function smartTotal(){const batch=transferBatchRows(),stats=transferDraftStats(batch,prepDefaults(batch)),value=stats.entered?number(stats.total)+' SP':'—';const el=$('smartTotal');if(el)el.textContent='Tổng thực gửi: '+value;const live=$('whLiveSent');if(live)live.textContent=value;const progress=$('whFillProgress');if(progress)progress.textContent=stats.entered+'/'+batch.length;const list=$('personalList');if(list){const scroll=list.scrollTop;list.innerHTML=personalList();list.scrollTop=scroll}}
 document.addEventListener('change',e=>{try{const t=e.target;if(t.dataset.smartSelect){smartState.selected=smartState.selected.filter(k=>k!==t.dataset.smartSelect);if(t.checked)smartState.selected.push(t.dataset.smartSelect);smartPlan=[];smartSave()}if(t.id==='smartPct'){const n=Number(t.value);if(t.value===''||!Number.isInteger(n)||n<0||n>100)throw Error('Nhập tỷ lệ 0–100');smartState.pct=n;smartPlan=[];smartSave();render()}}catch(err){toast(err.message,true)}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(b.id==='smartSuggest'){const gs=personalGroups().filter(g=>g.from===transferFrom&&g.pending>0&&!smartState.holds[g.key]);smartState.selected=gs.slice(0,2).map(g=>g.key);smartSave();smartBuild();render()}if(b.id==='smartBuild'){smartBuild();render()}if(b.id==='smartApply'){smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key&&!r.error);if(!rows.length)throw Error('Chọn phiếu đang mở trong danh sách so sánh');if(!confirm('Thay số thực gửi của phiếu đang mở bằng gợi ý?'))return;transferDrafts.clear();for(const r of rows)transferDrafts.set(r.x.id,String(r.qty));render()}if(b.id==='smartHold'){prepConfirmHold(key)}if(b.dataset.smartRelease){if(!confirm('Chỉ xác nhận nếu HRV đã trừ đủ số hàng này hoặc đã trả toàn bộ hàng về kệ. Tiếp tục?'))return;smartState.closed[b.dataset.smartRelease]={total:smartState.holds[b.dataset.smartRelease].lines.reduce((n,z)=>n+z.qty,0),lines:smartState.holds[b.dataset.smartRelease].lines.map(z=>({...z})),at:smartState.holds[b.dataset.smartRelease].at};delete smartState.holds[b.dataset.smartRelease];smartSave();smartBuild();render()}if(b.dataset.smartRestore){if(b.dataset.smartRestore!==key)throw Error('Mở đúng phiếu trước khi nạp');if(!confirm('Thay số thực gửi hiện tại?'))return;transferDrafts.clear();for(const z of smartState.holds[key].lines)transferDrafts.set(z.id,String(z.qty));render()}}catch(err){toast(err.message,true)}});
 const smartObserver=new MutationObserver(()=>{if($('smartTotal')&&!$('smartTotal').textContent)smartTotal()});smartObserver.observe($('content'),{childList:true});
@@ -4575,7 +4597,7 @@ function currentPrepKey(){return JSON.stringify([transferFrom,transferTo,transfe
 function savePrepDraft(){const k=currentPrepKey();if(smartState.active[k]){smartState.active[k].draft=[...transferDrafts];smartSave()}}
 function loadPrepDraft(k){for(const [id,v] of smartState.active[k]?.draft||[])transferDrafts.set(id,v)}
 function prepDefaults(batch,mode){
- const out=new Map();if(!batch.length||prepStatus(smartKey(batch[0]))==='Đã soạn')return out;
+ const out=new Map();if(!mode||!batch.length||prepStatus(smartKey(batch[0]))==='Đã soạn')return out;
  const imported=transferAppTicket(batch);
  if(!imported&&(!isOnlineWarehouse(batch[0].from)||batch.some(x=>transferTrackSent(x)>0||x.sourceSentPresent===true)))return out;
  const chosenMode=imported?(mode||transferAppInfo(batch[0]).mode):'hrv',left=new Map();
@@ -4596,7 +4618,8 @@ function prepValue(x,defaults){
  if(transferDrafts.has(x.id))return transferDrafts.get(x.id);
  const prior=smartState.active?.[smartKey(x)]?.draft?.find(([id])=>id===x.id);if(prior)return String(prior[1]);
  const h=smartState.holds[smartKey(x)];if(h)return String(h.lines.find(z=>z.id===x.id)?.qty??0);
- return String(defaults.get(x.id)??transferTrackSent(x))
+ const closed=smartState.closed?.[smartKey(x)];if(closed?.lines)return String(closed.lines.find(z=>z.id===x.id)?.qty??0);
+ return defaults.has(x.id)?String(defaults.get(x.id)):''
 }
 function prepQuantity(raw,x){
  const v=String(raw??'').trim(),label=x.code+'/'+x.size;
@@ -4609,6 +4632,7 @@ function prepConfirmHold(key){
  const batch=transferBatchRows();
  if(!batch.length)throw Error('Hãy chọn phiếu cần soạn.');
  const defaults=prepDefaults(batch),lines=[],bySku=new Map(),warnings=[],values=new Map();
+ const blanks=batch.filter(x=>String(prepValue(x,defaults)??'').trim()==='').length;if(blanks===batch.length)throw Error('Chưa nhập SL soạn. Nếu không gửi SP nào, nhập 0 ít nhất một dòng rồi xác nhận.');
  for(const x of batch){
   const qty=prepQuantity(prepValue(x,defaults),x),label=x.code+'/'+x.size,proposed=transferInt(x.proposed);
   values.set(x.id,String(qty));
@@ -4628,7 +4652,7 @@ function prepConfirmHold(key){
  }
  const total=lines.reduce((n,z)=>n+z.qty,0);
  const detail=warnings.length?'\n\nLưu ý:\n'+warnings.slice(0,12).join('\n')+(warnings.length>12?'\n… và '+(warnings.length-12)+' lưu ý khác.':''):'';
- if(!confirm('Xác nhận đã soạn '+total+' SP cho phiếu này?'+(total===0?'\nPhiếu sẽ được đánh dấu đã soạn với 0 SP.':'')+detail+'\n\nLưu theo số lượng thực tế bạn đã nhập.'))return;
+ if(!confirm('Xác nhận đã soạn '+total+' SP cho phiếu này?'+(total===0?'\nPhiếu sẽ được đánh dấu đã soạn với 0 SP.':'')+(blanks?'\n'+blanks+' dòng chưa nhập sẽ ghi 0 SP khi xác nhận.':'')+detail+'\n\nLưu theo số lượng thực tế bạn đã nhập.'))return;
  const previousActive=smartState.active[key];
  smartState.holds[key]={lines,at:new Date().toISOString()};
  delete smartState.active[key];
@@ -4637,7 +4661,7 @@ function prepConfirmHold(key){
  smartBuild();render();toast('Đã soạn '+total+' SP theo số thực gửi.');
 }
 function prepMaterialize(){const batch=transferBatchRows(),defaults=prepDefaults(batch);for(const x of batch)if(!transferDrafts.has(x.id)&&defaults.has(x.id))transferDrafts.set(x.id,String(prepValue(x,defaults)))}
-function simplePrepPanel(){const key=currentPrepKey(),h=smartState.holds[key],done=prepStatus(key)==='Đã soạn',gs=personalGroups().filter(g=>g.from===transferFrom&&prepStatus(g.key)!=='Đã soạn'&&g.key!==key);return `<section class="panel"><div class="flex"><b id="smartTotal"></b><button id="prepStart" ${done||!transferBatchRows().length?'disabled':''}>${smartState.active[key]?'Đang soạn':'Bắt đầu soạn'}</button><button id="smartHold" class="primary" ${done||!transferBatchRows().length?'disabled':''}>${done?'✓ Đã soạn':'Đã soạn'}</button></div><p class="note">Số thực gửi có thể lớn hoặc nhỏ hơn đề xuất (kể cả 0). WorkHub chỉ cảnh báo khi vượt đề xuất hoặc mức gợi ý, đồng thời kiểm tra tồn còn lại.</p>${Object.entries(smartState.holds).map(([k,v])=>`<div class="flex"><small>${esc(JSON.parse(k).slice(1,3).join(' · '))}: giữ ${v.lines.reduce((n,z)=>n+z.qty,0)} SP</small><button data-smart-release="${esc(k)}">HRV đã trừ / trả hàng</button></div>`).join('')}</section>`}
+function simplePrepPanel(){const holds=Object.entries(smartState.holds);if(!holds.length)return '';return `<section class="panel wh-compact-holds"><details data-lite-fold="transfer-holds" ${liteOpen.has('transfer-holds')?'open':''}><summary>Đang giữ tồn · ${holds.length} phiếu · ${holds.reduce((n,[,h])=>n+h.lines.reduce((a,z)=>a+z.qty,0),0)} SP</summary><p class="note">Chỉ giải phóng khi HRV đã trừ hàng hoặc đã trả hàng về kệ.</p>${holds.map(([k,h])=>`<div class="flex"><small>${esc(JSON.parse(k).slice(1).join(' · '))} · ${h.lines.reduce((n,z)=>n+z.qty,0)} SP</small><button data-smart-release="${esc(k)}">HRV đã trừ / trả hàng</button></div>`).join('')}</details></section>`}
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id==='prepStart'){smartState.active[currentPrepKey()] ||= {draft:[]};savePrepDraft();render()}});
 document.addEventListener('input',e=>{if(e.target.dataset.transferDraft)savePrepDraft()});
 document.addEventListener('click',e=>{if(e.target.closest('button')?.id!=='simpleFill')return;try{const key=JSON.stringify([transferFrom,transferTo,transferRequestDate,transferBatch]);if(!transferBatchRows().length||smartState.holds[key])return;smartState.pct=30;smartState.selected=[key,...smartState.selected.filter(k=>k!==key&&JSON.parse(k)[0]===transferFrom&&!smartState.holds[k])];smartBuild();const rows=smartPlan.filter(r=>smartKey(r.x)===key);if(!rows.length)throw Error('Không có hàng cần soạn');if(transferDrafts.size&&!confirm('Thay số thực gửi bằng gợi ý 30%?'))return;transferDrafts.clear();for(const r of rows)if(!r.error)transferDrafts.set(r.x.id,String(r.qty));smartSave();render();if(rows.some(r=>r.error))toast('Một số mã chưa xác định được tồn hoặc SKU; hãy nhập thủ công.',true)}catch(err){toast(err.message,true)}});
@@ -4811,7 +4835,7 @@ const sixOldReport=renderReports;renderReports=function(){return sixReports()+`<
 function sixRefreshReport(full=true){if(page!=='reports'||!$('sixReportPanel'))return;if(full)$('sixReportPanel').outerHTML=sixReports();else $('sixReportResults').innerHTML=sixReportTable(sixReportSource)}
 function sixOpenOrder(id){if(!id)return;go('returns');if(page!=='returns')return;returnSub=sixCompany[sixReportSource]||'Kho_NhanHang';returnTabUpdate();flowQuery=id;reviewQueryType='o';if($('returnLinkQuery'))$('returnLinkQuery').value=id;if($('returnLinkedDetail'))$('returnLinkedDetail').innerHTML=studioReady()?clearDetail():'<p class="note">Kết nối công ty để xem hồ sơ Sheet.</p>';if(!flowFull()&&!studio.busy&&studioReady())studioLoad('all')}
 function sixOpenReport(k,q=''){sixReportSource=k;sixReportPage=0;delete sixFilters['report:'+k];sixFilter('report:'+k).q=q;go('reports');if(page==='reports')sixRefreshReport()}
-function sixOpenRow(r){if(!r)return;if(r.order)return sixOpenOrder(r.id);if(r.stock){go('stock');if(page==='stock'){stockQuery=r.id;if($('stockSearch'))$('stockSearch').value=r.id;renderStockRows()}return}if(r.rfid){go('rfid');if(page==='rfid'){whRfidTab='recon';whRecon.q=r.id;whRecon.filter='all';render()}return}if(r.countKey){go('count');if(page==='count'){dateView('counts').mode='all';countBatch=r.countKey;render()}return}if(r.transferKey){go('transfers');if(page==='transfers'){[transferFrom,transferTo,transferRequestDate,transferBatch]=JSON.parse(r.transferKey);render()}return}if(r.localVideo){go('returns');if(page==='returns'){returnSub='video';ui.returnHistoryFilter=r.id;dateView('returns').mode='all';render()}}}
+function sixOpenRow(r){if(!r)return;if(r.order)return sixOpenOrder(r.id);if(r.stock){go('stock');if(page==='stock'){stockQuery=r.id;if($('stockSearch'))$('stockSearch').value=r.id;renderStockRows()}return}if(r.rfid){go('rfid');if(page==='rfid'){whRfidTab='recon';whRecon.q=r.id;whRecon.filter='all';render()}return}if(r.countKey){go('count');if(page==='count'){dateView('counts').mode='all';countBatch=r.countKey;render()}return}if(r.transferKey){const g=personalGroups().find(g=>g.key===r.transferKey);if(!g)return;if(!transferSelectGroup(g))return;personalScope=g.app?'app':'old';personalOnlyPending=false;go('transfers');if(page==='transfers')render();return}if(r.localVideo){go('returns');if(page==='returns'){returnSub='video';ui.returnHistoryFilter=r.id;dateView('returns').mode='all';render()}}}
 function sixHealth(){const rows=[['Google cá nhân',cloudIsConnected()?'Đã đăng nhập':'Chưa đăng nhập',cloudIsConnected()],['Lưu trữ Google cá nhân',cloudIsReady()?'Đã cấu hình':'Chưa sẵn sàng / cần kiểm tra',cloudIsReady()],['Sheet công ty',studioReady()?'Đã kết nối':'Chưa kết nối',studioReady()],...flowNames.map(n=>[studioLabels[n],studio.failures[n]?'Lỗi · '+studio.failures[n]:studio.rows[n]?'Đã tải '+studio.rows[n].rows.length+' dòng':'Chưa tải',!!studio.rows[n]&&!studio.failures[n]]),['IndexedDB',db?'Đã mở cơ sở dữ liệu':'Chưa mở',!!db],['Tồn HRV',data.stock.length?(data.settings.stockUpdated||'Có dữ liệu, không rõ thời điểm'):'Chưa upload',!!data.stock.length],['RFID',reconSaved?'Có bản lưu trên thiết bị':'Chưa xác nhận bản lưu',!!reconSaved],['Excel / PDF',`${window.XLSX?'Excel đã nạp':'Excel nạp khi cần'} · ${window.pdfMake?'PDF đã nạp':'PDF nạp khi cần'}`,null]];return `<section class="panel six-panel"><div class="six-head"><div><h2>Sức khỏe hệ thống</h2><p class="note">Trạng thái hiện tại · không phải kiểm thử trực tiếp Drive, camera hoặc máy in.</p></div><button data-six-refresh>Kiểm tra nguồn công ty</button></div><div class="six-health">${rows.map(([l,s,ok])=>`<div><b>${esc(l)}</b><span class="${ok===true?'six-ok':ok===false?'six-warntext':''}">${esc(s)}</span></div>`).join('')}</div></section>`}
 function sixWork(){const ready=studioReady(),fresh=n=>ready&&!!studio.rows[n]&&!studio.failures[n];const kho=fresh('Kho_NhanHang')?new Set(flowRows('Kho_NhanHang').filter(r=>r[1]&&returnAlerts('Kho_NhanHang',r).some(x=>x[0]==='warn')).map(r=>studioNorm(r[1]))).size:null;const c=fresh('CSKH_DoiTra')?new Set(flowRows('CSKH_DoiTra').filter(r=>r[1]&&!cskhDone(r)&&studioNorm(r[12])==='KHO').map(r=>studioNorm(r[1]))).size:null;const groups=personalGroups().filter(r=>isOnlineWarehouse(r.from)&&prepStatus(r.key)!=='Đã soạn');const tasks=data.tasks.filter(r=>r.status!=='Hoàn thành');const late=tasks.filter(r=>r.due&&r.due<today()).length;const rf=whRecon.hrv?whRecon.rows.filter(r=>whDiff(r).d!==0&&whRecon.notes[r.sku]?.status!=='resolved').length:null;const stats=[['Kho cần đối chiếu',kho,'pending','#8b5cf6','Đơn có cảnh báo đã biết'],['CSKH chờ Kho',c,'CSKH_DoiTra','#a855f7','Đơn đang chờ bộ phận Kho'],['Phiếu ONL chưa soạn xong',groups.length,'transfers','#0284c7','Theo trạng thái soạn'],['Công việc chưa xong',tasks.length,'tasks','#6366f1',late+' việc quá hạn'],['RFID cần xem lại',rf,'rfid','#059669','Theo cặp file gần nhất']];return `<section class="panel six-panel six-work"><div class="six-head"><div><h2>Việc cần xử lý</h2><p class="note">Tổng hợp trực tiếp, không tạo công việc trùng.${!fresh('Check đơn trả hàng')||!fresh('CSKH_DoiTra')?' · Chưa đủ nguồn đối chiếu':''}</p></div><button data-page="reports">Báo cáo & tra cứu ↗</button></div><div class="six-workgrid">${stats.map(([l,v,k,c,d])=>`<button data-six-work="${k}" data-focus-state="${v===null?'missing':v>0?'attention':'clear'}" style="--tile:${c}"><span>${l}</span><strong>${v===null?'—':number(v)}</strong><small>${d}</small><i>↗</i></button>`).join('')}</div></section>`}
 const sixOldRender=render;let sixLastPage='';render=function(){sixOldRender();applyUi();const root=$('content');if(page==='dashboard'){root.querySelector(':scope > .studio-company')?.remove();root.insertAdjacentHTML('afterbegin',sixWork())}if(page==='reports')root.querySelector(':scope > .studio-company')?.remove();if(page==='tasks')root.insertAdjacentHTML('afterbegin',sixWork());if(page==='settings')root.insertAdjacentHTML('afterbegin',sixVisual()+sixHealth());if(page!==sixLastPage){root.classList.remove('six-enter');void root.offsetWidth;root.classList.add('six-enter');sixLastPage=page}};
